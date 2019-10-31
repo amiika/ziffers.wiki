@@ -1,0 +1,215 @@
+# Number notation
+
+Ziffers is a string based musical notation where each character of a string represents something. Melodies are written using numbers 0-9 or characters 'T' 'E' which can be used in chromatic scale (T=10, E=11).
+
+By default melodies are played in C Major. Examples:
+
+```
+# Play 0 1 2 3 sequentially, in key of C its C D E F:
+zplay "0 1 2 3"
+
+# Play 0 and then chord 023:
+zplay "0 023"
+
+# Play the chromatic scale:
+zplay "0 1 2 3 4 5 6 7 8 9 T E", scale: :chromatic
+
+# Play in D Minor:
+zplay "0 023 3 468", key: :d, scale: :minor
+```
+
+# Note lengths
+
+Default note length is a whole note, meaning 1 beat of sleep after the note is played. Note lengths can be changed with characters, list notation or Z notation.
+
+Note length definition is always sticky, meaning you only have to type note length once when you need to change the length of the following melody. For example note lengths in Blue bird song can be defined using characters **w** and **q** for Whole and Quarter notes:
+
+```
+zplay "|q 5 3 5 3 | 5 6 5 3 | 4 2 4 2 | 4 5 4 2 | 5 3 5 3 | 5 6 5 3 | w5 | q5 4 3 2 | w1 |"
+```
+
+## Note length characters
+
+- **m** = Max = 8 beats
+- **l** = Long = 4 beats
+- **d** = Double whole = 2 beats
+- **w** = Whole = 1 beat
+- **h** = Half = 0.5 beat
+- **q** = Quarter = 0.25 beat
+- **e** = Eighth = 0.125 beat
+- **s** = Sixteenth = 0.0625 beat
+- **t** = Thirty-second = 0.03125 beat
+- **f** = Sixty-fourth = 0.015625 beat
+
+## Dotted notes
+
+**.** for dotted notes. First dot increases the duration of the basic note by half of its original value. Second dot half of the half, third dot half of the half of the half ... and so on. For example dots added to Whole note "w." will change the duration to 1.5, second dot "w.." to 1.75, third dot to 1.875.
+
+## List notation
+
+```
+zplay "(5 3 5 3) (5 6 5 3) (4 2 4 2) (4 5 4 2) (5 3 5 3) (5 6 5 3) 5 (5 4 3 2) 1"
+```
+
+List notation divides the previous note length to equal proportions and can be used to create complex patterns:
+```
+zplay "w (1 2 3 4) h (1 2 3 4) q (1 2 3 4) w (1 2(3 4)) h ( 1 ( 2 ( 3 ( 4 ))))"
+```
+
+## Triplets
+
+List notation can be used to play triplets, for example:
+```
+zplay "q 2 6 h (1 3 2) q 5 1 h (4 3 2)"
+```
+
+## Z escape notation
+
+```
+zplay "Z1 5 3 5 3 5 6 5 3 4 2 4 2 4 5 4 2 5 3 5 3 5 6 5 3 Z1 5 Z0.25 5 4 3 2 Z1 1"
+```
+
+## Parameters
+
+Default note length can also be changed via parameter, for example:
+```
+# Plays short e f g notes for 1 note per beat.
+zplay "1 2 3", release:0.25, sleep: 0.25
+```
+
+# Rest or silence
+
+Use **r** to create musical rest in the melodies. r can be combined with note length, meaning it will sleep the length of the r, for example:
+
+```
+# Play quarter note 1 (D) and then sleep half note and then play half note 2 (E)
+zplay "q 1 h r 2", key: :d
+```
+
+# Sharp and flat
+
+- **\&** is flat
+- **\#** is sharp
+
+Sharps and flats are not sticky so you have to use it every time before the note number. For example in key of C: \#0 = C#
+
+# Octave change ^ _
+
+To create higher notes during the melody you can use ^ which makes the note go one octave higher, for example ^0 is same as 7 in the major scale.
+
+Use _ to change the octave one step lower.
+
+Octave change is sticky, meaning after _ you have to use ^ to come back to the original octave, for example:  
+
+```
+zplay "|: q0 1 2 0 :|: q2 3 h4 :|: e4 5 4 3 q2 0 :|: q0 _4 ^h0 :|", key: :e, scale: :major
+```
+
+# Negative degrees
+
+Using negative degrees is other way to play lower notes. Consider a scale as number line from negative to positive:
+
+```
+zplay "-9 -8 -7 -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 7 8 9"
+```
+
+In most cases it is more intuitive to use -3 than \_4, for example:
+
+```
+zplay "|: q0 1 2 0 :|: q2 3 h4 :|: e4 5 4 3 q2 0 :|: q0 -3 h0 :|", key: :e, scale: :major
+```
+
+# Escaping degrees using =
+
+In some cases it might be easier to escape the digits that require more characters than one. To do this you can use the **=** character.
+
+**=** character evaluates the characters between the **=** and the next empty space:
+
+```
+zplay "=-10 =12 =24"
+zplay "=1*1 =2*2 =3*3 =4*4"
+```
+
+You can also use [ruby string interpolation](https://en.wikibooks.org/wiki/Ruby_Programming/Syntax/Literals#Interpolation) in combination with the **=** character:
+
+```
+# Plays degrees [0, 0, 2, 3, 4, 6, 6, 9, 8, 12, 10, 15, 12, 18, 14, 21, 16, 24, 18, 27]
+10.times do |n|
+  zplay "=#{n*2} =#{n*3} "
+end
+```
+
+## Bars
+
+**|** Bars are just nice
+
+# Repeats
+
+## : Basic repeat
+
+Use **:** as basic repeat, for example in Frere Jacques:
+
+```
+# Repeat every bar
+zplay "|: 1231 :|: 34w5 :|: q5654h31 :|: 1_5^w1 :|"
+```
+
+## Alternative sections or numbered endings
+
+Use **;** in repeats for alternative sections, like "|: 123 ; 432 ; 543 :|".
+
+Alternative endings in ievan polkka:
+
+```
+zplay "|:q1e11q12| q3113 |;q2_77^2 |q31h1;q.5e4q32|q31h1:|"\
+      "|:q5e55q43|q2_77^2|;q4e44q32|q3113;q4e44q32|q31h1:|", :g, :minor
+```
+
+## D.S repeat
+
+Use **@ ... @** to repeat multiple sections. For example this play row row row your boat 2 times and then the last section 2 times at the end:
+
+```
+zplay "|:.1.1|1q2h.3|3q2h3q4|w.5|@q888555333111|5q4h3q2|w.1:@|"
+```
+
+## Jump repeat, D.C:ish
+
+Use **\*** to start from beginning and continue until first **\***. If & is at the end it works like D.C, otherwise the song will continue after the & character. For example:
+
+```
+zplay "| 7162 *| 6354 |*"
+```
+
+# Control characters
+
+Capitalized letters are used as control characters, to change properties of following degrees/notes.
+
+List of control characters:
+
+- **A** = :amp
+- **E** = :env_curve
+- **C** = :attack
+- **P** = :pan
+- **D** = :decay
+- **S** = :sustain
+- **R** = :release
+- **Z** = :sleep
+- **X** = :chordSleep
+- **I** = :pitch
+- **K** = :key
+
+## Pan
+
+Use P1, P1 or P-1
+
+# Slide
+
+**~** starts and ends the slide. Remeber to add slide speed or/and space after the first slide marker.
+
+For example:
+```
+zplay "~ 123456789"
+# Note slide set to 0.4
+zplay "~0.4 12321 "
+```
