@@ -1,5 +1,7 @@
 # Randomization and generation
 
+Note that this page is already be out of date and syntax for random and generative melodies is most likely to change at some point.
+
 With randomization you can create random or semirandom melodies, for example:
 
 ```

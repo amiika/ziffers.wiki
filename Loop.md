@@ -1,0 +1,73 @@
+## zloop
+
+zloop is just a shorthand for **live_loop** and can be played with the same parameters. By default ziffers syntax is preparsed before the loop is started, meaning the same melody will repeat. Alternatively you can use the *seed* parameter to define the random seed for the loop, which will also randomize the content for the every run.
+
+Other than being short and cool, **zloop** and **z0-20** also work better with Markov chains and lsystem **rules**.
+
+Example loops:
+```
+zloop :bass, "(r D r (D D))", D: :bass_woodsy_c
+zloop :beat, "(B H (B B) H)", B: :drum_bass_soft, H: :drum_cymbal_closed, sync: :bass
+
+```
+is equivalent to:
+```
+live_loop :beat do
+  zloop :bass, "(r D r (D D))", D: :bass_woodsy_c
+end
+live_loop :beat, sync: :beat do
+  zplay "(B H (B B) H)", B: :drum_bass_soft, H: :drum_cymbal_closed
+end
+```
+
+Creating randomizing loop with seed:
+```
+zloop :rnd, "q [1324,2435,4657] e (1..8)?", seed: 1, groups: false
+```
+
+Loops can be stopped by commenting out the content like:
+```
+zloop :foo, "//4 3 2 1"
+```
+
+It is also possible to use predefined mapping with **use** parameter and predefined loops **z0-z20**.
+
+Example
+```
+s = { B: :bd_fat, H: :drum_cymbal_closed, C: :bass_voxy_hit_c } # Predefined sample mappings
+
+zloop :beat, "q B H (B B) H", use: s # Named loop
+
+z1 "q B H (B B) H", use: s # Predefined loop :z1
+
+z2 "(r (C C) r (C C) )", use: s # Predefined loop :z2
+```
+
+## z0 - z20
+
+There are 20 prenamed loops **z0** to **z20** which are just shorthands for **zloop** (Because you need shorthands for shorthands).
+
+Example:
+```
+z1 "| h (BH r H) (H r BH) | (BS H S) (HB r (H H)) |", B: :drum_bass_hard, H: :drum_cymbal_closed, S: :drum_snare_soft
+```
+
+## Sync, cue and wait
+
+Ziffers loops can be controlled using cue, sync and wait. Syncing is required to sync new loops while live coding.
+
+If you forget sync while live coding things will get south!
+
+Sync example:
+```
+z1 "q 1 2 3 4"
+# Uncomment following row later to sync z2 with z1
+# z2 "q 3 4 5 6", sync: :z1
+```
+
+Cues can be assingned with characters assignation in the middle of the melody. This way other loops may wait for the cues and only play partial melody and wait for the next cue:
+
+```
+z1 "q 1 3 2 4 C 4 3 2 1 4 3 2 1", C: {cue: :foo}
+z2 "q 6 6 6 6", wait: :foo
+```

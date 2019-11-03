@@ -1,0 +1,104 @@
+# Run with Effects
+
+Ziffers methods like **zplay**, **zloop**, **z1** etc. can be run with Sonic Pi FX effects (and some other blocks) by defining **run** array.
+
+Run works with effects and following block. See parameters from Sonic Pi:s documentation.
+
+* with_fx
+* with_bpm
+* with_swing
+* with_cent_tuning
+* with_octave
+
+Example:
+```
+zplay "|:q1234 8 4321:|", run: [
+  {with_bpm: 120},
+  {with_fx: :echo},
+  {with_fx: :bitcrusher, bits: 5 }
+]
+```
+
+Effects can also be applied to single samples:
+```
+z1 "B K (B B) K",
+  run: [{with_bpm: 120}],
+  use: {
+    B: :bd_fat,
+    K: { sample: :drum_snare_soft, run: [{with_fx: :echo}] }
+  }
+```
+
+Or all of the samples:
+```
+z1 "B K (B B) K",
+  run: [{with_bpm: 120}],
+use: {
+  B: :bd_fat,
+  K: { sample: :drum_snare_soft },
+  run: [{with_fx: :echo}]
+}
+```
+
+# Adjust parameters
+
+Parameters can be adjusted on the fly using **adjust** and **zrange**. Adjust parameter takes in array or ring. Array is used for fade in and fade out. Ring can be used to continuously adjust some parameter like **pan**.
+
+Examples:
+```
+
+z1 "1234567", adjust: {amp: range(0,1,step:0.1).to_a}
+
+z1 "1234567", adjust: {amp: zrange(:linear,0,1,20)}
+
+z1 "1234567", adjust: {pan: zrange(:cubic,-1,1,10).ring}
+
+z1 "q1234567", adjust: {pan: zrange(:expo,-1,1,10).ring.mirror
+```
+
+## Lambdas
+
+Alternatively use labdas to change any parameter.
+
+Examples:
+```
+zplay "q 0 1 3 2 4 5 6 7 8 9", adjust: ->(ziff){ ziff[:pan] = rrand_i(-1,1) }
+zplay "q 0 1 3 2 4 5 6 7 8 9", adjust: { pan: ->(){rrand_i(-1,1)} }
+```
+
+# zrange
+
+**zrange** creates array that can be used in fading etc.
+
+Available easing / fading functions:
+
+:sine, :quad, :cubic, :quart, :quint, :expo, :circ, :back, :bounce
+
+For visual aid see [easings.net](https://easings.net/).
+
+Examples:
+
+```
+quad = (zrange :quad,-1,1,10).ring.mirror
+expo = (zrange :expo,0,10,30).ring.mirror
+sine = (zrange :cubic,0,30,100).ring.mirror
+quint = (zrange :quint,0,20,40).ring.mirror
+
+live_loop :beat do
+  with_fx :pan, pan: quad.tick do
+    play 60+expo.look
+    play 30+sine.look
+    play 70+quint.look, amp: 0.1
+    sleep 0.1
+  end
+end
+```
+
+# Detune
+
+Detune can be used to alter the tuning of the synths with hz offset. This can be used to produce dissonance or for example binaural frequencies:
+
+```
+z1 "P1 q1234", detune: 10
+z2 "P-1 q1234"
+```

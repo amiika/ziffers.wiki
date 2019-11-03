@@ -151,7 +151,7 @@ Use **:** as basic repeat, for example in Frere Jacques:
 
 ```
 # Repeat every bar
-zplay "|: 1231 :|: 34w5 :|: q5654h31 :|: 1_5^w1 :|"
+zplay "|: q0 1 2 0 :|: q2 3 h4 :|: e4 5 4 3 q2 0 :|: q0 _4 ^h0 :|", key: :e, scale: :major
 ```
 
 ## Alternative sections or numbered endings
@@ -161,8 +161,8 @@ Use **;** in repeats for alternative sections, like "|: 123 ; 432 ; 543 :|".
 Alternative endings in ievan polkka:
 
 ```
-zplay "|:q1e11q12| q3113 |;q2_77^2 |q31h1;q.5e4q32|q31h1:|"\
-      "|:q5e55q43|q2_77^2|;q4e44q32|q3113;q4e44q32|q31h1:|", :g, :minor
+zplay "|:q0 e0 0 q0 1| q2 0 0 2 |;q1 _6 6 ^1 |q2 0 h0 ; q. 4 e3 q2 1|q2 0 h0:|"\
+  "|:q4 e4 4 q3 2|q1 _6 6 ^1|;q3 e3 3 q2 1|q2 0 0 2;q3 e3 3 q2 1|q2 0 h0:|", key: :g, scale: :minor
 ```
 
 ## D.S repeat
@@ -170,7 +170,7 @@ zplay "|:q1e11q12| q3113 |;q2_77^2 |q31h1;q.5e4q32|q31h1:|"\
 Use **@ ... @** to repeat multiple sections. For example this play row row row your boat 2 times and then the last section 2 times at the end:
 
 ```
-zplay "|:.1.1|1q2h.3|3q2h3q4|w.5|@q888555333111|5q4h3q2|w.1:@|"
+zplay "|:q .0 .0|q0 e1 q.2|2 e1 q2 e3|h.4|e7 7 7 4 4 4 2 2 2 0 0 0|q4 e3 q2 e1|h.0:|"
 ```
 
 ## Jump repeat, D.C:ish
@@ -178,7 +178,7 @@ zplay "|:.1.1|1q2h.3|3q2h3q4|w.5|@q888555333111|5q4h3q2|w.1:@|"
 Use **\*** to start from beginning and continue until first **\***. If & is at the end it works like D.C, otherwise the song will continue after the & character. For example:
 
 ```
-zplay "| 7162 *| 6354 |*"
+zplay "q | 7 1 6 2 *| 6 3 5 4 |*"
 ```
 
 # Control characters
@@ -205,11 +205,12 @@ Use P1, P1 or P-1
 
 # Slide
 
-**~** starts and ends the slide. Remeber to add slide speed or/and space after the first slide marker.
+**~** starts the slide. Remeber to add slide speed or/and space after the first slide marker.
 
-For example:
+Slides the next note to next note or group of notes, for example:
 ```
-zplay "~ 123456789"
+zplay "q ~ 0 9"
+zplay "q ~ 0 123456789"
 # Note slide set to 0.4
-zplay "~0.4 12321 "
+zplay "q ~0.4 0 1210 "
 ```

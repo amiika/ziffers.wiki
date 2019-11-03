@@ -1,25 +1,35 @@
-# Fractal melodies
+# Rules
 
-Ziffers can be used to generate fractal melodies using L-system based approach. Define transformation **rules** as hash object and use **gen** parameter to define amount of generations the rules are run against.
+Ziffers rule mechanism is L-system, Markov chain and regular expressions inspired string replacement algorithm. Rules can be used to generate fractal melodies, automatas or anything imaginable in terms of Ziffers syntax.
+
+Define transformation **rules** as hash object and use **gen** parameter to define amount of generations the rules are run against. Rules can also be used in a loop where current cycle is considered as generation.
 
 Matched values are defined as hash keys and replacements as hash value. For example:
 ```
-zplay "1", rules: {"1"=>"13","3"=>"6431"}, gen: 3
+zplay "q1", rules: {"1"=>"1 3","3"=>"6 4 3 1"}, gen: 3
 ```
 
 Key can be string or regular expression that represents the string to be matched and replaced. You can feed back the matched string with $ or ${1-9} if using regexp groups. Use single quotes to evaluate the calculations:
 
 ```
-zplay "1", rules: {/(3)1/=>"q'$1+1'1'$1+2'",/[1-7]/=>"e313"}, gen: 4
+zplay "1", rules: {/(3)1/=>"q'$1+1'1'$1+2'",/[1-7]/=>"e313"}, gen: 4, groups:  false
 sleep 2
-zplay "123", rules: {/[1-9]/=>"'$*1' [e,q] '$*2'"}, gen: 4
+zplay "123", rules: {/[1-9]/=>"'$*1' [e,q] '$*2'"}, gen: 4, groups: false
+```
+
+Rules can also be combined with loops:
+```
+z2 "q0", synth: :dull_bell, scale: :gong, rules: {
+  /e([0-6])e([0-6])/ => "q'$1+2'q'$2+1'",
+  /(q\d){3}/ => "q(0,5)",
+  /q[0-5]/ => "e0e(2,4)"
+}
 ```
 
 ## Stochastic rules
 
 Stochastic rules can be written using the ziffers **random syntax** or **variable syntax** to define different chance of replacement. This way you can vary the replaced matches when using alternative random seeds:
 ```
-
 zplay "q1234", rules: {"1"=>"<0.2%a=(1..9)?6!=1>a"}, gen: 9
 zplay "q1234", rules: {/[1-7]/=>"<0.2%a=(1..7)?!=$>a"}, gen: 3
 ```
@@ -35,12 +45,26 @@ Use Array or Ring to indicate which generation the rules will affect, for exampl
 
 Rules for first and third generations only:
 ```
-zplay "1234", rules: {"3"=>["73",nil,"94"]}, gen: 6
+zplay "1234", rules: {"3"=>["73",nil,"94"]}, gen: 6, groups: false
 ```
 
 Rules for every third generation:
 ```
-zplay "1234", rules: {"3"=>(ring nil, nil,"123")}, gen: 6
+zplay "1234", rules: {"3"=>(ring nil, nil,"123")}, gen: 6, groups: false
+```
+
+## Lambdas
+
+TBD!
+
+## Replace
+
+Replace is a shorthand for singular **rules** replacement. It can be used to achieve many things, for example dividing melody to separate parts:
+
+```
+melody = "|:q0 1 2 0:|:q 2 3 h4:|@:e4 5 4 3 q2 0:|:q0 _4 ^h0:@|"
+z1 melody, synth: :dsaw, replace: {"2"=>"r","4"=>"r","5"=>"r"}
+z2 melody, synth: :blade, replace: {"1"=>"r","3"=>"r","0"=>"r"}
 ```
 
 ## Markov chains and automata rules
@@ -64,23 +88,11 @@ Example with reset:
 ```
 use_synth :chipbass
 
-z1 "q12e3456", reset: true, seed: 3, rules: {
-  "1"=>"[2,4]",
-  "2"=>"[1,5]",
-  "3"=>"5",
-  "4"=>"3",
-  "5"=>"[1,3]"
+z1 "q0 1 e2 3 4 5", reset: true, seed: 3, rules: {
+  "0"=>"[1,3]",
+  "1"=>"[0,4]",
+  "2"=>"4",
+  "3"=>"2",
+  "4"=>"[0,2]"
 }
-```
-
-Same thing can also be done using **lsystem** and live_loop:
-```
-use_synth :chipbass
-
-n = lsystem("12e3456",{"1"=>"[2,4]","2"=>"[1,5]","3"=>"5","4"=>"3","5"=>"[1,3]"},10).ring
-
-live_loop :p do
-  sample :bd_tek
-  zplay n.tick
-end
 ```

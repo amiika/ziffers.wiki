@@ -43,14 +43,16 @@ zplay "%-2 vii %-1 iii vi %0 ii v %1 i %2 iv", chord_sleep: 1, key: :d, scale: :
 
 ## Arpeggios
 
-You can also create melodies by playing chord arpeggios using G character and chords. You can use subset of ziffers notation to denote chord notes and note lengths (other than that will probably break horribly). Arpeggio subset can be escaped using **'** right after the **G** character. Escaping is useful especially if combined with the note grouping.
+You can also create melodies by playing chord arpeggios using G character and chords. You can use subset of ziffers notation to denote chord notes and note lengths (other than that might not work as expected).
+
+Arpeggio subset can be escaped using **'** right after the **G** character. Escaping is useful especially if combined with the note grouping. Alternatively **groups** parameter can be set to false.
 
 Examples:
 
 ```
-zplay "Gq1231 i ii iii iv v vi vii"
+zplay "Gq1231 i ii iii iv v vi vii", groups: false
 
-zplay "Gq12e^3212 |: i^7 :3||: %-1 iv^dim7 :3|", key: :d4, scale: :mixolydian
+zplay "G'q0 1 e^2 1 0 1' |: i^7 :3||: %-1 iv^dim7 :3|", key: :d4, scale: :mixolydian
 
-zplay "G'q1 234' |: i^7 :4||: %-1 iv :4|", groups: true # Plays root from the chord and then rest of the chord
+zplay "G'q0 123' |: i^7 :4||: %-1 iv :4|", groups: true # Plays root from the chord and then rest of the chord
 ```
