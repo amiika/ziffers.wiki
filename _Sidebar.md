@@ -6,9 +6,9 @@
 
 # Notation
 
-[Melody](Syntax)
+[Melody](Melody)
 
-[Chords](Chors)
+[Chords](Chords)
 
 [Generative syntax](Generative_syntax)
 
