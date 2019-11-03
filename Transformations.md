@@ -1,17 +1,17 @@
 # Transforming melodies
 
-Ziffers melodies can be changed using during "compile" using **phase**, **inverse**, **offset** or **retrograde**. Some changes can also be done "realtime" during playing, like **detune**.
+Melody transformations alter the parsed melody. Transformations can be used with **zplay** or **zloop**.
 
-Inverse, offset and add is guaranteed to work only with the zero based notation. Documentation TBD.
+Transformations can be executed to the current melody in a loop using **cycle**. Alternatively transformations can be stored to the cycles of the loop using **store: true**.
 
 ## Phase
 
-Phase can be used to alter the start of the melody causing phasing effect when multiple loops are playing.
+Phase will force the loop to go out of sync causing the phasing effect when multiple loops are playing.
 
 Example:
 ```
 z1 "q 1234"
-z2 "q 1234", sync: :z1, phase: 0.1
+z2 "q 1234", sync: :z1, phase: 0.1 # Sleeps 0.1 before each cycle
 ```
 
 ## Retrograde
@@ -41,7 +41,16 @@ zplay "1 2 3 4", swap: [1,3]
 
 # Augment
 
-TBD!
+Augment will alter the melody by adding values to the degrees and parsing the new note for that degree.
+
+```
+z1 "q .0 .0|q0 e1 q.2|2 e1 q2 e3|h.4|e7 7 7 4 4 4 2 2 2 0 0 0|q4 e3 q2 e1|h.0", augment: {
+  1=>"3",
+  2=>"#",
+  3=>->(){rrand_i 1,4},
+  4=>->(){rrand_i 1,2}
+}
+```
 
 # Flex
 
