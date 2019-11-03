@@ -24,8 +24,39 @@ Splitted melody **retrograde: 3** where value is the number of parts the melody 
 
 # Rotate
 
+Rotate the melody
+
+```
+z1 "132435", rotate: 1
+```
+
 # Swap
+
+Swap places of degrees
+
+```
+zplay "1 2 3 4", swap: 1
+zplay "1 2 3 4", swap: [1,3]
+```
 
 # Augment
 
+TBD!
+
 # Flex
+
+Flex will multiply or shorten the length of the melody
+
+```
+zplay "q 1 2 3 4"
+zplay "q 1 2 3 4", flex: 1
+zplay "q 1 2 3 4", flex: -0.5
+```
+
+# Group by division
+
+Groups the melody using mod
+
+```
+z1 "q 0 1 2 3 4 5 6", division: 2
+```
