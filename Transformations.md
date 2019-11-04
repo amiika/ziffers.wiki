@@ -62,6 +62,14 @@ zplay "q 1 2 3 4", flex: 1
 zplay "q 1 2 3 4", flex: -0.5
 ```
 
+# Compound
+
+Adds compound interval
+
+```
+zplay "q 9 8 7 6 5 4 3 2 1 0", compound: 3
+```
+
 # Group by division
 
 Groups the melody using mod
