@@ -1,6 +1,6 @@
 ## zloop
 
-zloop is just a shorthand for **live_loop** and can be played with the same parameters. By default ziffers syntax is preparsed before the loop is started, meaning the same melody will repeat. Alternatively you can use the *seed* parameter to define the random seed for the loop, which will also randomize the content for the every run.
+zloop is just a shorthand for the **live_loop** and can be played with the same parameters, meaning you can use the *seed* parameter to define the random seed for the loop. If you want to loop the same randomized melody use **parse: true** or parse the melody using **zparse**.
 
 Other than being short and cool, **zloop** and **z0-20** also work better with Markov chains and lsystem **rules**.
 
