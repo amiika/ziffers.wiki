@@ -39,19 +39,6 @@ zplay "1 2 3 4", swap: 1
 zplay "1 2 3 4", swap: [1,3]
 ```
 
-# Augment
-
-Augment will alter the melody by adding values to the degrees and parsing the new note for that degree.
-
-```
-z1 "q .0 .0|q0 e1 q.2|2 e1 q2 e3|h.4|e7 7 7 4 4 4 2 2 2 0 0 0|q4 e3 q2 e1|h.0", augment: {
-  1=>"3",
-  2=>"#",
-  3=>->(){rrand_i 1,4},
-  4=>->(){rrand_i 1,2}
-}
-```
-
 # Flex
 
 Flex will multiply or shorten the length of the melody
@@ -62,12 +49,45 @@ zplay "q 1 2 3 4", flex: 1
 zplay "q 1 2 3 4", flex: -0.5
 ```
 
-# Compound
+# Augment
 
-Adds compound interval
+Intervallic augmentation will alter the melody by adding intervals to the degrees and parsing new note for that degree.
+
+Example:
+```
+z1 "q .0 .0|q0 e1 q.2|2 e1 q2 e3|h.4|e7 7 7 4 4 4 2 2 2 0 0 0|q4 e3 q2 e1|h.0", augment: {
+  1=>"3",
+  2=>"#",
+  3=>->(){rrand_i 1,4},
+  4=>->(){rrand_i 1,2}
+}
+```
+Note that augmenting is done by means of intervals, meaning **2=>1** will do nothing (1 = unison).
+
+# Harmonize
+
+Harmonizes existing melody by adding intervals.
 
 ```
-zplay "q 9 8 7 6 5 4 3 2 1 0", compound: 3
+zplay "1 3 2 5", harmonize: 3
+zplay "-3 -2 -1 0 1 2 3", harmonize: [3,5]
+zplay "1 3 2 4", harmonize: [2,"#5","b4"]
+zplay "1 3 2 4", harmonize: {1=>3,4=>5}
+zplay "1 3 2 4", harmonize: {1=>[3,5],4=>[2,3,4]}
+
+# Harmonize creates chords so you could also play arpeggios from that and invert those chords
+zplay "G'e1 2 3' q 9 8 7 6 5 4 3 2 1 0", harmonize: [-3,-5], chord_invert: -2
+```
+
+Note that harmonization is done by means of intervals, meaning **1=>1** will do nothing (1 = unison).
+
+## Compound
+
+Adds compound interval to the harmonization, added note is one octave up or down.
+
+```
+zplay "q 9 8 7 6 5 4 3 2 1 0", harmonize: 3, compound: 1
+zplay "q 9 8 7 6 5 4 3 2 1 0", harmonize: -3, compound: 1
 ```
 
 # Group by division
