@@ -88,7 +88,7 @@ zplay "q 1 h r 2", key: :d
 
 # Sharp and flat
 
-- **\&** is flat
+- **\b** is flat
 - **\#** is sharp
 
 Sharps and flats are not sticky so you have to use it every time before the note number. For example in key of C: \#0 = C#
@@ -175,7 +175,7 @@ zplay "|:q .0 .0|q0 e1 q.2|2 e1 q2 e3|h.4|e7 7 7 4 4 4 2 2 2 0 0 0|q4 e3 q2 e1|h
 
 ## Jump repeat, D.C:ish
 
-Use **\*** to start from beginning and continue until first **\***. If & is at the end it works like D.C, otherwise the song will continue after the & character. For example:
+Use **\*** to start from beginning and continue until first **\***. If * is at the end it works like D.C, otherwise the song will continue after the * character. For example:
 
 ```
 zplay "q | 7 1 6 2 *| 6 3 5 4 |*"
