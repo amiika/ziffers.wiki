@@ -106,3 +106,50 @@ Groups the melody using mod
 ```
 z1 "q 0 1 2 3 4 5 6", division: 2
 ```
+
+# Mirror
+
+Creates mirror from the melody
+
+```
+zplay "1 2 3", mirror: true
+```
+
+# Reflect
+
+Creates reflection from the melody
+
+```
+zplay "1 2 3", reflect: true
+```
+
+# Reverse
+
+Reverses melody
+
+```
+zplay "1 2 3", reverse: true
+```
+
+# Rotate
+
+Rotates the melody
+
+```
+zplay "1 2 3", rotate: 1
+zplay "1 2 3", rotate: 2
+zplay "1 2 3", rotate: -1
+```
+
+# Subset
+
+Creates subset from the melody
+
+```
+zplay "1 2 3 4 5", subset: 3
+zplay "1 2 3 4 5", subset: 1..2
+```
+
+# Unique
+
+TBD! Not working.
