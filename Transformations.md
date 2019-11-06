@@ -2,7 +2,16 @@
 
 Melody transformations alter the parsed melody. Transformations can be used with **zplay** or **zloop**.
 
-Transformations can be executed to the current melody in a loop using **cycle**. Alternatively transformations can be stored to the cycles of the loop using **store: true**.
+Transformations can be executed with cycle specific options using using **cycle** or by using lambdas:
+```
+z1 "q 1 3 2 4", cycle: {mod: 2, harmonize: 3 }
+z2 "q 5 3 4 2", release:->(i){i%3}, X: :bd_haus, H: :elec_cymbal
+```
+
+Transformations can also be stored to the next cycles of the loop using **store: true**:
+```
+z1 "q 0 1 e 2 3 4 5", store: true, swap:->(i){i}
+```
 
 ## Phase
 

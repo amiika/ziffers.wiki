@@ -1,8 +1,8 @@
 ## zloop
 
-zloop is just a shorthand for the **live_loop** and can be played with the same parameters, meaning you can use the *seed* parameter to define the random seed for the loop. If you want to loop the same randomized melody use **parse: true** or parse the melody using **zparse**.
+zloop is just a shorthand for **live_loop** and can be played with the same parameters. By default ziffers syntax is preparsed before the loop is started, meaning the same melody will repeat. Alternatively you can use the *seed* parameter to define the random seed for the loop.
 
-Other than being short and cool, **zloop** and **z0-20** also work better with Markov chains and lsystem **rules**.
+Other than being short and cool, **zloop** and **z0-20** also work with **rules** making it possible to change the markov chain or lsystem rules on the fly.
 
 Example loops:
 ```
@@ -28,6 +28,12 @@ zloop :rnd, "q [1324,2435,4657] e (1..8)?", seed: 1, groups: false
 Loops can be stopped by commenting out the content like:
 ```
 zloop :foo, "//4 3 2 1"
+```
+
+Alternatively loop can be stopped using **stop**:
+```
+z1 "q 4 3 2 1", stop: true # Stops the loop
+z2 "q 4 3 2 1", stop: 3 # Plays 3 times then stops the loop
 ```
 
 It is also possible to use predefined mapping with **use** parameter and predefined loops **z0-z20**.
