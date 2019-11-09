@@ -75,14 +75,14 @@ Note that augmenting is done by means of intervals, meaning **2=>1** will do not
 
 # Harmonize
 
-Harmonizes existing melody by adding intervals.
+Harmonizes existing melody by creating chords from degrees using intervals.
 
 ```
-zplay "1 3 2 5", harmonize: 3
+zplay "0 2 3 4", harmonize: 3
 zplay "-3 -2 -1 0 1 2 3", harmonize: [3,5]
-zplay "1 3 2 4", harmonize: [2,"#5","b4"]
-zplay "1 3 2 4", harmonize: {1=>3,4=>5}
-zplay "1 3 2 4", harmonize: {1=>[3,5],4=>[2,3,4]}
+zplay "0 2 3 4", harmonize: [2,"#5","b4"]
+zplay "0 2 3 4", harmonize: {1=>3,4=>5}
+zplay "0 2 3 4", harmonize: {1=>[3,5],4=>[2,3,4]}
 
 # Harmonize creates chords so you could also play arpeggios from that and invert those chords
 zplay "G'e1 2 3' q 9 8 7 6 5 4 3 2 1 0", harmonize: [-3,-5], chord_invert: -2
@@ -112,7 +112,7 @@ z1 "q 0 1 2 3 4 5 6", division: 2
 Creates mirror from the melody
 
 ```
-zplay "1 2 3", mirror: true
+zplay "0 1 2 3", mirror: true
 ```
 
 # Reflect
@@ -120,7 +120,7 @@ zplay "1 2 3", mirror: true
 Creates reflection from the melody
 
 ```
-zplay "1 2 3", reflect: true
+zplay "0 1 2 3", reflect: true
 ```
 
 # Reverse
@@ -128,7 +128,7 @@ zplay "1 2 3", reflect: true
 Reverses melody
 
 ```
-zplay "1 2 3", reverse: true
+zplay "0 1 2 3", reverse: true
 ```
 
 # Rotate
@@ -136,9 +136,10 @@ zplay "1 2 3", reverse: true
 Rotates the melody
 
 ```
-zplay "1 2 3", rotate: 1
-zplay "1 2 3", rotate: 2
-zplay "1 2 3", rotate: -1
+zplay "0 1 2 3", rotate: 1
+zplay "0 1 2 3", rotate: 2
+zplay "0 1 2 3", rotate: -1
+z1 "0 1 2 3 4", store: true, rotate: 1 # Stores the rotation for the next cycle
 ```
 
 # Subset
@@ -146,8 +147,8 @@ zplay "1 2 3", rotate: -1
 Creates subset from the melody
 
 ```
-zplay "1 2 3 4 5", subset: 3
-zplay "1 2 3 4 5", subset: 1..2
+zplay "0 1 2 3 4 5", subset: 3
+zplay "0 1 2 3 4 5", subset: 1..2
 ```
 
 # Unique
