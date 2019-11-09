@@ -1,46 +1,4 @@
-# Run with Effects
-
-Ziffers methods like **zplay**, **zloop**, **z1** etc. can be run with Sonic Pi FX effects (and some other blocks) by defining **run** array.
-
-Run works with effects and following block. See parameters from Sonic Pi:s documentation.
-
-* with_fx
-* with_bpm
-* with_swing
-* with_cent_tuning
-* with_octave
-
-Example:
-```
-zplay "|:q1234 8 4321:|", run: [
-  {with_bpm: 120},
-  {with_fx: :echo},
-  {with_fx: :bitcrusher, bits: 5 }
-]
-```
-
-Effects can also be applied to single samples:
-```
-z1 "B K (B B) K",
-  run: [{with_bpm: 120}],
-  use: {
-    B: :bd_fat,
-    K: { sample: :drum_snare_soft, run: [{with_fx: :echo}] }
-  }
-```
-
-Or all of the samples:
-```
-z1 "B K (B B) K",
-  run: [{with_bpm: 120}],
-use: {
-  B: :bd_fat,
-  K: { sample: :drum_snare_soft },
-  run: [{with_fx: :echo}]
-}
-```
-
-# Adjust parameters
+# Adjusting parameters
 
 Parameters can be adjusted on the fly using **adjust** and **zrange**. Adjust parameter takes in array or ring. Array is used for fade in and fade out. Ring can be used to continuously adjust some parameter like **pan**.
 
@@ -92,6 +50,48 @@ live_loop :beat do
     sleep 0.1
   end
 end
+```
+
+# Running with effects
+
+Ziffers methods like **zplay**, **zloop**, **z1** etc. can be run with Sonic Pi FX effects (and some other blocks) by defining **run** array. Benefit of using **run** compared to normal block is that effects with **run** can be changed during the the loop.
+
+Run works with effects and following blocks. See parameters from Sonic Pi:s documentation:
+
+* with_fx
+* with_bpm
+* with_swing
+* with_cent_tuning
+* with_octave
+
+Example:
+```
+zplay "|q1 2 3 4 | 4 3 2 1|", run: [
+  {with_bpm: 120},
+  {with_fx: :echo},
+  {with_fx: :bitcrusher, bits: 5 }
+]
+```
+
+Effects can also be applied to single samples:
+```
+z1 "B K (B B) K",
+  run: [{with_bpm: 120}],
+  use: {
+    B: :bd_fat,
+    K: { sample: :drum_snare_soft, run: [{with_fx: :echo}] }
+  }
+```
+
+Or all of the samples:
+```
+z1 "B K (B B) K",
+  run: [{with_bpm: 120}],
+use: {
+  B: :bd_fat,
+  K: { sample: :drum_snare_soft },
+  run: [{with_fx: :echo}]
+}
 ```
 
 # Detune
