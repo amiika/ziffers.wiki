@@ -1,3 +1,12 @@
+# debug
+
+Get informative debug messages. Example:
+
+```
+Ziffers.debug
+zplay "0 1 2 3", store: true, swap: ->(i){i}
+```
+
 # zparse
 
 The heart of ziffers. Parses string and returns hashmap that contains parameters to play single note
