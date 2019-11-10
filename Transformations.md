@@ -1,6 +1,6 @@
 # Transforming melodies
 
-Melody transformations alter the parsed melody. Transformations can be used with **zplay** or **zloop**.
+Melody [transformations](https://en.wikipedia.org/wiki/Transformation_(music)) alter the parsed melody. Transformations can be used with **zplay** or **zloop**.
 
 Transformations can be executed with cycle specific options using using **cycle** or by using lambdas:
 ```
@@ -27,11 +27,18 @@ Partial melody **retrograde: [2,4]** where first value is the start index and la
 
 Splitted melody **retrograde: 3** where value is the number of parts the melody is splitted before the reverse.
 
+```
+zplay "i 1 2 %-2 vi 3 4", chord_sleep: 0, retrograde: true
+zplay "0 1 2 3 4 5", retrograde: [0,1]
+zplay "0 1 2 3 4 5", retrograde: 2
+```
+
 ## Reverse
 
 Reverses melody including the chords.
 
 ```
+zplay "i 1 2 %-2 vi 3 4", chord_sleep: 0, reverse: true
 zplay "0 1 2 3", reverse: true
 ```
 
@@ -47,7 +54,7 @@ z1 "0 1 2 3 4", store: true, rotate: 1
 
 ## Swap
 
-Swap places of degrees (and notes) in a melody
+Swap places of degrees (and notes) in a melody. Swap in
 
 ```
 zplay "0 1 2 3", swap: 1 # Creates 0 1 2 3
@@ -97,6 +104,75 @@ Creates subset from the melody
 ```
 zplay "0 1 2 3 4 5", subset: 3
 zplay "0 1 2 3 4 5", subset: 1..2
+```
+
+## Inject
+
+TBD! Augemnts the melody by injecting intervals. Bit esoteric at the moment.
+
+```
+zplay "q 0 1", inject: "q 1 2 3 4"
+```
+
+## Zip
+
+Zip will merge another melody to existing one. Zip works like a "zipper" and omits extra notes that cannot be "zipped".
+
+```
+zplay "0 1 2", zip: "3 4 5" # Plays 0 3 1 4 2 5
+zplay "0 1", zip: "6 7 8" # Plays 0 6 1 7
+```
+
+## Append
+
+Appends new notes to melody
+
+```
+zplay "q 0 1", append: "e 8 4" # Plays q 0 1 e 8 4
+```
+
+## Prepend
+
+Prepends new notes to melody
+
+```
+zplay "q 0 1", prepend: "e 8 4" # Plays e 8 4 q 0 1
+```
+
+## Shuffle
+
+Randomizes the melody or part of the melody
+
+```
+zplay "q 0 1 2 3 4", shuffle: true
+z1 "q 0 1 2 3 4", shuffle: 2..3
+```
+
+## Drop
+
+Drops a note or set of notes from a melody
+
+```
+zplay "q 0 1 2 3 4", drop: 2
+zplay "q 0 1 2 3 4", drop: 0..3
+```
+
+## Pop
+
+Drops the last note from the melody
+
+```
+zplay "0 1 2 3 4", pop: true
+z1 "0 1 2 3 4", store: true, pop: true # Drop the last every cycle and stops the loop
+```
+
+## Shift
+
+Removes first note from the melody
+
+```
+zplay "0 1 2 3 4", shift: true
+z1 "0 1 2 3 4", store: true, shift: true # Remove the first every cycle and stops the loop
 ```
 
 ## Unique
