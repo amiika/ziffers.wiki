@@ -5,7 +5,7 @@ Melody [transformations](https://en.wikipedia.org/wiki/Transformation_(music)) a
 Transformations can be executed with cycle specific options using using **cycle** or by using lambdas:
 ```
 z1 "q 0 1 2 3", cycle: {mod: 2, harmonize: 3 }
-z2 "q 3 2 1 0", release:->(i){i%3}, X: :bd_haus, H: :elec_cymbal
+z2 "q 3 2 1 0", release:->(i){i%3}
 ```
 
 Transformations can also be stored to the next cycles of the loop using **store: true**:
@@ -13,7 +13,7 @@ Transformations can also be stored to the next cycles of the loop using **store:
 z1 "q 0 1 e 2 3 4 5", store: true, swap:->(i){i}
 ```
 
-There are three types of transformations: Order transformations, object transformations and loop transformations. Different types of transformations are run ordered separately.
+There are three types of transformations: Order transformations, object transformations and loop transformations.
 
 # Order transformations
 
