@@ -56,10 +56,11 @@ end
 
 Ziffers methods like **zplay**, **zloop**, **z1** etc. can be run with Sonic Pi FX effects (and some other blocks) by defining **run** array. Benefit of using **run** compared to normal block is that effects with **run** can be changed during the the loop.
 
-Run works with effects and following blocks. See parameters from Sonic Pi:s documentation:
+Run works with [fx effects](https://github.com/samaaron/sonic-pi/blob/master/etc/doc/cheatsheets/fx.md) and following blocks. See parameters from Sonic Pi:s documentation:
 
 * with_fx
 * with_bpm
+* density
 * with_swing
 * with_cent_tuning
 * with_octave

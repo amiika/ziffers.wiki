@@ -13,6 +13,16 @@ zplay [[1,1],[2,0.5],[3,0.25]] # Is same as w1h2q3
 
 It can also play samples, use samples as synths and send MIDI out messages. Run [examples](https://raw.githubusercontent.com/amiika/ziffers/master/play_tests.rb) in buffer to see various ways to use zplay.
 
+## Change synths
+
+Change [synths](https://github.com/samaaron/sonic-pi/blob/master/etc/doc/cheatsheets/synths.md) using **synth** parameter or **use_synth** before the zplay method.
+
+```
+use_synth :blade
+zplay "q 0 1 2 3"
+zplay "q 0 1 2 3", synth: :chipbass
+```
+
 ## MIDI out for virtual or external synths and keyboards
 
 Use **port** and **channel** parameters to play external keyboards or virtual synths.

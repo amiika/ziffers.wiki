@@ -175,6 +175,23 @@ zplay "0 1 2 3 4", shift: true
 z1 "0 1 2 3 4", store: true, shift: true # Remove the first every cycle and stops the loop
 ```
 
+## Pick
+
+Pick notes from the melody with duplicates. The chances of getting more duplicates will be greater with long melodies. Same method as in Sonic Pi.
+
+```
+zplay "q 0 1 2 3 4", pick: 2
+z1 "q 0 1 2 3 4", pick: 4
+```
+
+## Stretch
+
+Streches the notes given amount of times. Same method as in Sonic Pi.
+
+```
+zplay "q 0 1 2", stretch: 2 # Plays 0 0 1 1 2 2
+```
+
 ## Unique
 
 TBD! Not working.
