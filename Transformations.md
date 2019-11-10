@@ -108,7 +108,7 @@ zplay "0 1 2 3 4 5", subset: 1..2
 
 ## Inject
 
-TBD! Augemnts the melody by injecting intervals. Bit esoteric at the moment.
+Augments the melody by injecting intervals. Bit esoteric at the moment.
 
 ```
 zplay "q 0 1", inject: "q 1 2 3 4"
@@ -191,10 +191,6 @@ Streches the notes given amount of times. Same method as in Sonic Pi.
 ```
 zplay "q 0 1 2", stretch: 2 # Plays 0 0 1 1 2 2
 ```
-
-## Unique
-
-TBD! Not working.
 
 # Object transformations
 

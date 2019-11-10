@@ -7,7 +7,7 @@ zplay "e 0 1 2 3 4 5 6 7 8 9 E T", scale: :chromatic, permutation: 12 # This wou
 
 Created combinations can be also be transformed using **Transformations**, like reverse, retrograde etc.
 
-Whole enumeration can also be transformed using **transform_enum: true**, but it will try to create an array of arrays from the enumeration which can lead to program failure if the enumeration is too big to fit into the memory. When transformin enumerations it is also possible to disable other combination spesific transformations using **transform_singe: true**.
+Whole enumeration can also be transformed using **transform_enum: true**, but it will try to create an array of arrays from the enumeration which can lead to program failure if the enumeration is too big to fit into the memory. When transforming enumerations it is also possible to disable other combination spesific transformations using **transform_singe: true**.
 
 ## Permutation
 
