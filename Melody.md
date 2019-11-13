@@ -181,6 +181,16 @@ Use **\*** to start from beginning and continue until first **\***. If * is at t
 zplay "q | 7 1 6 2 *| 6 3 5 4 |*"
 ```
 
+## Repeat notes or sections
+
+Use **+** to repeat note given times or **/** to divide note to given number of subnotes:
+
+```
+zplay "1 2+3" # Plays 1 2 2 2
+zplay "1 2/3" # Plays 1 (2 2 2)
+zplay "1 {2 025}+3" # Plays 1 2 025 2 025 2 025
+``` 
+
 # Control characters
 
 Capitalized letters are used as control characters, to change properties of following degrees/notes.
