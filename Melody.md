@@ -20,7 +20,15 @@ zplay "0 023 3 468", key: :d, scale: :minor
 
 # Note lengths
 
-Default note length is a whole note, meaning 1 beat of sleep after the note is played. Note lengths can be changed with characters, list notation or Z notation.
+Default note length is a whole note **w**, meaning 1 beat of sleep after the note is played. Note lengths can be changed with characters, list notation or Z notation.
+
+Most common note length are:
+
+- **w** = Whole (Semibreve)
+- **h** = Half (Minim)
+- **q** = Quarter (Crotchet)
+- **e** = Eight (Quaver)
+- **s** = Sixteenth (Semiquaver)
 
 Note length definition is always sticky, meaning you only have to type note length once when you need to change the length of the following melody. For example note lengths in Blue bird song can be defined using characters **w** and **q** for Whole and Quarter notes:
 
@@ -28,18 +36,30 @@ Note length definition is always sticky, meaning you only have to type note leng
 zplay "|q 5 3 5 3 | 5 6 5 3 | 4 2 4 2 | 4 5 4 2 | 5 3 5 3 | 5 6 5 3 | w5 | q5 4 3 2 | w1 |"
 ```
 
-## Note length characters
+## List of all note length characters
 
-- **m** = Max = 8 beats
-- **l** = Long = 4 beats
-- **d** = Double whole = 2 beats
-- **w** = Whole = 1 beat
-- **h** = Half = 0.5 beat
-- **q** = Quarter = 0.25 beat
-- **e** = Eighth = 0.125 beat
-- **s** = Sixteenth = 0.0625 beat
-- **t** = Thirty-second = 0.03125 beat
-- **f** = Sixty-fourth = 0.015625 beat
+- **m** = Max = 15360 ticks = 8 beat
+- **n** = Max triplet = 10240 ticks = 5,333 beat
+- **l** = Long = 7680 ticks = 4 beats
+- **k** = Long triplet = 5120 ticks = 2,666 beat
+- **d** = Double whole = 3840 ticks = 2 beat
+- **x** = Double whole triplet = 2560 ticks = 1,333 beat
+- **w** = Whole = 1920 ticks = 1 beat
+- **y** = Whole triplet = 1280 = 0,666 beat
+- **h** = Half = 960 ticks = 0.5 beat
+- **u** = Half triplet = 640 ticks = 0.333 beats
+- **q** = Quarter = 480 ticks = 0.25 beat
+- **i** = Quarter triplet = 320 ticks = 0,1666 beat
+- **e** = Eighth = 240 ticks = 0.125 beat
+- **o** = Eight triplet = 160 ticks = 0,08333 beat
+- **s** = Sixteenth = 120 ticks = 0.0625 beat
+- **p** = Sixteenth triplet = 80 ticks = 0,041666 beat
+- **t** = Thirty-second = 60 ticks = 0.03125 beat
+- **j** = Thirty-second triplet = 40 ticks = 0,0208333 beat
+- **f** = Sixty-fourth = 30 ticks = 0.015625 beat
+- **k** = Sixty-fourth triplet = 20 ticks = 0,01041666 beat
+
+Note that **b** (flat) is an exception to a rule that all lower letters are note lengths!
 
 ## Dotted notes
 
@@ -65,8 +85,16 @@ zplay "q 2 6 h (1 3 2) q 5 1 h (4 3 2)"
 
 ## Z escape notation
 
+Z escape notation can be used to define the note length manually using beats or ticks.
+
+Floats and integers smaller than 20 are interpreted as beats:
 ```
-zplay "Z1 5 3 5 3 5 6 5 3 4 2 4 2 4 5 4 2 5 3 5 3 5 6 5 3 Z1 5 Z0.25 5 4 3 2 Z1 1"
+zplay "Z1 5 3 5 3 5 6 5 3 4 2 4 2 4 5 4 2 5 3 5 3 5 6 5 3 5 Z0.25 5 4 3 2 Z1 Z30.0 1"
+```
+
+Integers bigger than 20 are interpreted as ticks (tick / 1920):
+```
+zplay "Z960 5 3 5 3 5 6 5 3 4 2 4 2 4 5 4 2 5 3 5 3 5 6 5 3 5 Z480 5 4 3 2 Z960 1"
 ```
 
 ## Parameters
@@ -189,7 +217,7 @@ Use **+** to repeat note given times or **/** to divide note to given number of 
 zplay "1 2+3" # Plays 1 2 2 2
 zplay "1 2/3" # Plays 1 (2 2 2)
 zplay "1 {2 025}+3" # Plays 1 2 025 2 025 2 025
-``` 
+```
 
 # Control characters
 
