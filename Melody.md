@@ -39,25 +39,25 @@ zplay "|q 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | w4 | q4 3 
 ## List of all note length characters
 
 - **m** = Max = 15360 ticks = 8 beat
-- **n** = Max triplet = 10240 ticks = 5,333 beat
+- **k** = Max triplet = 10240 ticks = 5,333 beat
 - **l** = Long = 7680 ticks = 4 beats
-- **k** = Long triplet = 5120 ticks = 2,666 beat
+- **p** = Long triplet = 5120 ticks = 2,666 beat
 - **d** = Double whole = 3840 ticks = 2 beat
-- **x** = Double whole triplet = 2560 ticks = 1,333 beat
+- **c** = Double whole triplet = 2560 ticks = 1,333 beat
 - **w** = Whole = 1920 ticks = 1 beat
-- **y** = Whole triplet = 1280 = 0,666 beat
+- **x** = Whole triplet = 1280 = 0,666 beat
 - **h** = Half = 960 ticks = 0.5 beat
-- **u** = Half triplet = 640 ticks = 0.333 beats
+- **n** = Half triplet = 640 ticks = 0.333 beats
 - **q** = Quarter = 480 ticks = 0.25 beat
-- **i** = Quarter triplet = 320 ticks = 0,1666 beat
+- **a** = Quarter triplet = 320 ticks = 0,1666 beat
 - **e** = Eighth = 240 ticks = 0.125 beat
-- **o** = Eight triplet = 160 ticks = 0,08333 beat
+- **f** = Eight triplet = 160 ticks = 0,08333 beat
 - **s** = Sixteenth = 120 ticks = 0.0625 beat
-- **p** = Sixteenth triplet = 80 ticks = 0,041666 beat
+- **u** = Sixteenth triplet = 80 ticks = 0,041666 beat
 - **t** = Thirty-second = 60 ticks = 0.03125 beat
-- **j** = Thirty-second triplet = 40 ticks = 0,0208333 beat
+- **y** = Thirty-second triplet = 40 ticks = 0,0208333 beat
 - **f** = Sixty-fourth = 30 ticks = 0.015625 beat
-- **k** = Sixty-fourth triplet = 20 ticks = 0,01041666 beat
+- **g** = Sixty-fourth triplet = 20 ticks = 0,01041666 beat
 
 Note that **b** (flat) is an exception to a rule that all lower letters are note lengths!
 
@@ -81,7 +81,10 @@ zplay "w (1 2 3 4) h (1 2 3 4) q (1 2 3 4) w (1 2(3 4)) h ( 1 ( 2 ( 3 ( 4 ))))"
 List notation can be used to play triplets, for example:
 ```
 zplay "q 2 6 h (1 3 2) q 5 1 h (4 3 2)"
+zplay "q 2 6 n 1 3 2 q 5 1 n 4 3 2"
 ```
+
+
 
 ## Z escape notation
 
