@@ -33,7 +33,7 @@ Most common note length are:
 Note length definition is always sticky, meaning you only have to type note length once when you need to change the length of the following melody. For example note lengths in Blue bird song can be defined using characters **w** and **q** for Whole and Quarter notes:
 
 ```
-zplay "|q 5 3 5 3 | 5 6 5 3 | 4 2 4 2 | 4 5 4 2 | 5 3 5 3 | 5 6 5 3 | w5 | q5 4 3 2 | w1 |"
+zplay "|q 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | w4 | q4 3 2 1 | w0 |"
 ```
 
 ## List of all note length characters
@@ -68,7 +68,7 @@ Note that **b** (flat) is an exception to a rule that all lower letters are note
 ## List notation
 
 ```
-zplay "(5 3 5 3) (5 6 5 3) (4 2 4 2) (4 5 4 2) (5 3 5 3) (5 6 5 3) 5 (5 4 3 2) 1"
+zplay "(4 2 4 2) (4 5 4 2) (3 1 3 1) (3 4 3 1) (4 2 4 2) (4 5 4 2) 4 (4 3 2 1) 0"
 ```
 
 List notation divides the previous note length to equal proportions and can be used to create complex patterns:
@@ -89,12 +89,12 @@ Z escape notation can be used to define the note length manually using beats or 
 
 Floats and integers smaller than 20 are interpreted as beats:
 ```
-zplay "Z1 5 3 5 3 5 6 5 3 4 2 4 2 4 5 4 2 5 3 5 3 5 6 5 3 5 Z0.25 5 4 3 2 Z1 Z30.0 1"
+zplay "Z0.25 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | Z1 4 |Z0.25 4 3 2 1 | Z30.0 0"
 ```
 
 Integers bigger than 20 are interpreted as ticks (tick / 1920):
 ```
-zplay "Z960 5 3 5 3 5 6 5 3 4 2 4 2 4 5 4 2 5 3 5 3 5 6 5 3 5 Z480 5 4 3 2 Z960 1"
+zplay "Z480 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | Z1920 4 | Z480 4 3 2 1 Z1920 0"
 ```
 
 ## Parameters
