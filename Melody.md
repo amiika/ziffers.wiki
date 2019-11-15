@@ -59,7 +59,7 @@ zplay "|q 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | w4 | q4 3 
 - **f** = Sixty-fourth = 30 ticks = 0.015625 beat
 - **g** = Sixty-fourth triplet = 20 ticks = 0,01041666 beat
 
-Note that **b** (flat) is an exception to a rule that all lower letters are note lengths!
+Note that **i**, **v** (chords) and **b** (flat) are exceptions to a rule that all lower letters are note lengths!
 
 ## Dotted notes
 
@@ -78,13 +78,15 @@ zplay "w (1 2 3 4) h (1 2 3 4) q (1 2 3 4) w (1 2(3 4)) h ( 1 ( 2 ( 3 ( 4 ))))"
 
 ## Triplets
 
-List notation can be used to play triplets, for example:
+Triplets can be defined using note characters or by list notation, for example:
+
 ```
+# Triplets with note characters
+zplay "q 2 6 a 1 3 2 q 5 1 a 4 3 2"
+
+# Triplets with list notation
 zplay "q 2 6 h (1 3 2) q 5 1 h (4 3 2)"
-zplay "q 2 6 n 1 3 2 q 5 1 n 4 3 2"
 ```
-
-
 
 ## Z escape notation
 
