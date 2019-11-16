@@ -37,7 +37,6 @@ zplay "|q 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | w4 | q4 3 
 ```
 
 ## List of all note length characters
-
 - **m** = Max = 15360 ticks = 8 beat
 - **k** = Max triplet = 10240 ticks = 5,333 beat
 - **l** = Long = 7680 ticks = 4 beats
@@ -45,7 +44,7 @@ zplay "|q 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | w4 | q4 3 
 - **d** = Double whole = 3840 ticks = 2 beat
 - **c** = Double whole triplet = 2560 ticks = 1,333 beat
 - **w** = Whole = 1920 ticks = 1 beat
-- **x** = Whole triplet = 1280 = 0,666 beat
+- **y** = Whole triplet = 1280 = 0,666 beat
 - **h** = Half = 960 ticks = 0.5 beat
 - **n** = Half triplet = 640 ticks = 0.333 beats
 - **q** = Quarter = 480 ticks = 0.25 beat
@@ -53,13 +52,14 @@ zplay "|q 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | w4 | q4 3 
 - **e** = Eighth = 240 ticks = 0.125 beat
 - **f** = Eight triplet = 160 ticks = 0,08333 beat
 - **s** = Sixteenth = 120 ticks = 0.0625 beat
-- **u** = Sixteenth triplet = 80 ticks = 0,041666 beat
+- **x** = Sixteenth triplet = 80 ticks = 0,041666 beat
 - **t** = Thirty-second = 60 ticks = 0.03125 beat
-- **y** = Thirty-second triplet = 40 ticks = 0,0208333 beat
-- **f** = Sixty-fourth = 30 ticks = 0.015625 beat
-- **g** = Sixty-fourth triplet = 20 ticks = 0,01041666 beat
+- **g** = Thirty-second triplet = 40 ticks = 0,0208333 beat
+- **u** = Sixty-fourth = 30 ticks = 0.015625 beat
+- **j** = Sixty-fourth triplet = 20 ticks = 0,01041666 beat
+- **z** = Zero = 0 ticks = 0 beat
 
-Note that **i**, **v** (chords) and **b** (flat) are exceptions to a rule that all lower letters are note lengths!
+Note that **i**, **v** (chords), **r** (rest) and **b** (flat) are exceptions to a rule that all lower letters are note lengths!
 
 ## Dotted notes
 
