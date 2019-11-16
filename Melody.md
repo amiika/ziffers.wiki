@@ -1,6 +1,6 @@
 # Number notation
 
-Ziffers is a string based musical notation where each character of a string represents something. Melodies are written using numbers 0-9 or characters 'T' 'E' which can be used in chromatic scale (T=10, E=11).
+Ziffers is a string based musical notation where each number or character has individual meaning on its own. Melodies are written using numbers 0-9 or characters 'T' 'E' which can be used in chromatic scale (T=10, E=11).
 
 By default melodies are played in C Major. Examples:
 
@@ -226,7 +226,7 @@ zplay "1 {2 025}+3" # Plays 1 2 025 2 025 2 025
 
 # Control characters
 
-Capitalized letters are used as control characters, to change properties of following degrees/notes.
+By default capitalized letters are used as control characters. Control characters are used to change different properties during the melody. Control characters can also be overwritten for different purposes.
 
 List of control characters:
 
@@ -256,4 +256,34 @@ zplay "q ~ 0 9"
 zplay "q ~ 0 123456789"
 # Note slide set to 0.4
 zplay "q ~0.4 0 1210 "
+```
+
+# Melodic patterns
+
+Melodic patterns can also be combined from parameters (A-Z):
+
+```
+zplay "AABAB", A: "q 1 3 2 4", B: "q 5 3 4 1"
+```
+
+# Alternative degree notation
+
+Ziffers default 0-based notation is based on a musical set theory. Degree based notation can be more intuitive or familiar in some cases:
+
+```
+# Play single line using degrees
+zplay "z135 2 4 3 1", degrees: true
+
+# Set degree numbers as a default
+Ziffers.set_degree_based true
+
+zplay "135 468"
+zplay "0 1" # Note that 0 and 1 are the same in this mode
+```
+
+Degree based notation can be configured as a default, add this line to: "~/.sonic-pi/init.rb":
+
+```
+require '~/ziffers/ziffers.rb'
+Ziffers.set_degree_based true
 ```
