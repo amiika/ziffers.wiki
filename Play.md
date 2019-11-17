@@ -39,11 +39,6 @@ Plays midi notes using space separated midi notation:
 zplay "|: q 53 53 53 57 h 60 q 53 53 ; h 55 q 60 60 h 57 q 53 53 ; q 55 55 57 55 w 53 :|", midi: true
 ```
 
-Midi can also be sent to virtual synths to play melody or drums, for example:
-```
-zplay "|: q 12 90 e 12 12 q 90 :6|", midi: true, port: "loopmidi", channel: 1
-```
-
 ## Parse degrees from note names
 
 You can also use notation based on note names to parse melody the ziffers notation. In order to use note names you have to use **Z** control character or list notation to define note lengths.
@@ -79,28 +74,6 @@ zplay "q4 4 3 e4 5 | 0 1 2 1 2 3 4 5 | q 2 2 3 | e4 5 e6 4 5 3 4 2 3 2", cut: 1.
 # Rate based compared to pitch based
 zplay "|:q0 1 2 0:|:q 2 3 h4:|@:e4 5 4 3 q2 0:|:q0 _4 ^h0:@|", sample: :ambi_drone, key: "c1", sustain: 0.25, rate_based: true
 zplay "|:q0 1 2 0:|:q 2 3 h4:|@:e4 5 4 3 q2 0:|:q0 _4 ^h0:@|", sample: :ambi_drone, key: "c1", sustain: 0.25
-```
-
-## Playing with custom character mapping
-
-Ziffers *zplay* can also play rhythms and melodies using custom samples or midi mapping. All capital characters can be assigned for sample use in root level or via **use** parameter. Note that some characters may overwrite other control characters like 'A', but it doesnt matter if you are not using that control character.
-
-```
-zplay "|: X O e XX q O :4|", X: :bd_tek, O: :drum_snare_soft # Assign X and O for samples
-
-zplay "|: X O e XX q O :4|", use: {"X": :bd_tek, "O": :drum_snare_soft} # Same using **use** parameter
-
-zplay "|: O q X X X X :4|", X: :bd_tek, O: {sample: :ambi_choir, rate: 0.3, sleep: 0} # Sleep and other sample opts can be defined in hash
-
-n = {
-  B: :bd_tek,
-  K: :drum_snare_soft,
-  H: {sample: :drum_cymbal_closed, amp: 0.2}
-}
-
-zplay "(B H) (B (H H)) (BK H) ((BK B) H)", groups: true, use: n # Reuse existing sample or midi mapping
-
-zplay "(B H) (B (H H)) (BK H) ((BK B) H)", B: 60, H: 70, K: 90, groups: true, port: "loopmidi" # Use midi mapping
 ```
 
 ## Custom Samples

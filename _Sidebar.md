@@ -10,6 +10,8 @@
 
 [Chords](Chords)
 
+[Rhythm](Rhythm)
+
 [Generative syntax](Generative_syntax)
 
 # Methods
