@@ -270,7 +270,7 @@ z2 "q 0 1 2 3", sync: :z1, phase: 0.1 # Sleeps 0.1 before each cycle
 
 # Custom transformations
 
-Create your own transformations using the define method. Order transformation method must have 2 parameters: array and loop cycle index. Object transform method must have 3 parameters: note object, loop cycle index and note index.
+Create your own transformations using the define method. Order transformation method must have 2 parameters: array and loop cycle index. Object transform method must have 3 parameters: note object, loop cycle index, note index and melody length.
 
 Example:
 
@@ -282,11 +282,12 @@ define :foo do |melody,loop_i|
   return melody.reverse
 end
 
-define :bar do |ziff,loop_i,note_i|
+define :bar do |ziff,loop_i,note_i,melody_length|
   print "bar"
   print ziff
   print loop_i
   print note_i
+  print melody_length
   ziff[:note]+=5
   return ziff
 end
