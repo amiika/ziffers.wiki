@@ -12,7 +12,7 @@
 
 [Rhythm](Rhythm)
 
-[Generative syntax](Generative_syntax)
+[Generative syntax](Generative)
 
 # Methods
 
@@ -31,6 +31,8 @@
 [Transformations](Transformations)
 
 [Combinatorics](Combinatorics)
+
+[Enumberables](Enumerables)
 
 # Help
 

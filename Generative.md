@@ -1,12 +1,12 @@
 # Randomization and generation
 
-Note that this page is already be out of date and syntax for random and generative melodies is most likely to change at some point.
-
-With randomization you can create random or semirandom melodies, for example:
+Generative syntax is a way of defining random or semirandom melodies, for example:
 
 ```
-zplay " |: ???0???q(1,2)[6,7](1,2)[6,7] (1,2)[6,7](1,2)[6,7] :| "
+zplay " |: ???0???q(1,2)[6,7](1,2)[6,7] (1,2)[6,7](1,2)[6,7] :| ", groups: false
 ```
+
+Try is out and leave your thoughts! At least check it out later as this syntax is just very first attempt to create such notation :)
 
 ## Random note
 
@@ -95,7 +95,9 @@ zplay "[(1,3),(1..5,2)]" # It is also possible to combine any other ziffers synt
 
 ## Variable assignation
 
-Ziffers notation can be assigned to a variable using <{variable_name}={ziffers}> notation. This allows you to assign larger piece in single character and create patterns using those variables. Variables can also be assigned with chance using <{chance}%{variable_name}={ziffers}!={ziffers}> notation.
+Ziffers notation can be assigned to a variable using <{variable_name}={ziffers}> notation. This allows you to assign larger piece in single character and create patterns using those variables.
+
+Variables can also be assigned with a chance using <{chance}%{variable_name}={ziffers}!={ziffers}> notation.
 
 Examples:
 ```

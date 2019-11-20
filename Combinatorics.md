@@ -1,13 +1,15 @@
 # Combinatorics
 
-Combinatorics creates enumeration from the given melody. Combinations are played on the fly so it is possible to play large combinations like:
+Ziffers has a built in support to create [combinatoric patterns](https://en.wikipedia.org/wiki/Combinatorics) from the given melody. Given numbers of permutation, combination or iteration transforms the melody to a enumeration that will repeat certain parts of the melody.
+
+Combinations are played on the fly so it is also possible to play large permutations that would play for years:
 ```
-zplay "e 0 1 2 3 4 5 6 7 8 9 E T", scale: :chromatic, permutation: 12 # This would play for years
+zplay "e 0 1 2 3 4 5 6 7 8 9 E T", scale: :chromatic, permutation: 12
 ```
 
-Created combinations can be also be transformed using **Transformations**, like reverse, retrograde etc.
+Each cycle from the combination can also be transformed using **Transformations**, like reverse, retrograde etc.
 
-Whole enumeration can also be transformed using **transform_enum: true**, but it will try to create an array of arrays from the enumeration which can lead to program failure if the enumeration is too big to fit into the memory. When transforming enumerations it is also possible to disable other combination spesific transformations using **transform_singe: true**.
+For smaller enumerations (like 10000 combinations etc.), the whole melody can still be transformed using **transform_enum: true**, but it will try to create an array of arrays from the enumeration which can lead to program failure if the enumeration is too big to fit into the memory. When transforming enumerations it is also possible to disable other combination spesific transformations using **transform_singe: true**, so that for example the mirroring is only applied to the complete melody.
 
 ## Permutation
 
