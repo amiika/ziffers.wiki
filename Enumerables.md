@@ -100,7 +100,7 @@ Sequence in OEIS: [A000265](https://oeis.org/A000265)
 zplay frac2, sleep: 0.25
 ```
 
-## **binrev**:
+## **binrev(base=2)**: Reverse binary digits
 Sequence in OEIS: [A030101](https://oeis.org/A030101)
 
 Optional parameter base, default=2.
@@ -109,7 +109,7 @@ Optional parameter base, default=2.
 zplay binrev, sleep: 0.25
 ```
 
-## **reverse_sum(n,base)**: Reverse sum of n in base x
+## **reverse_sum(n,base=10)**: Reverse sum of n in base x
 
 Reverse sum of some numbers creates symmetric patterns. Idea from [MathPages](https://www.mathpages.com/home/kmath312/kmath312.htm).
 
