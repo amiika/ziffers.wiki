@@ -77,3 +77,29 @@ Cues can be assingned with characters assignation in the middle of the melody. T
 z1 "q 1 3 2 4 C 4 3 2 1 4 3 2 1", C: {cue: :foo}
 z2 "q 6 6 6 6", wait: :foo
 ```
+
+## Cycle options and transformations
+
+Options and transformations can be applied only for certain runs of the loop. Use **cycle**, **on** and **range** to define which cycles the given options or transformations are applied:
+
+```
+
+# This will do the retrograde for every second loop
+z1 "q 0 2 1 3", cycle: { on: 2, retrograde: true }
+
+# This set the loop length to 6 and do the inverse from 4 to 6.
+z2 "q 0 2 1 3", cycle: { on: 6, range: (4..6), inverse: true }
+```
+
+Parameters support lambdas which allows randomized values etc. for example:
+```
+z1 "q 0 1 2 3 4", cycle: { on: 2, pan:->(){ rrand_i(-1,1) } }
+```
+
+There can also be multiple cyclic modifications in an array:
+```
+z1 "q 0 1 2", cycle: [
+  { on: 3, inverse: true },
+  { on: 4, retrograde: true }
+]
+```
