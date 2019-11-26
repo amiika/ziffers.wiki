@@ -61,6 +61,15 @@ zplay "|q 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | w4 | q4 3 
 
 Note that **i**, **v** (chords), **r** (rest) and **b** (flat) are exceptions to a rule that all lower letters are note lengths!
 
+## Ties
+
+Ties can be created using multiple note length characters. Tied note lengths are summed up for the next degree, for example:
+
+```
+# q+e=0.375
+zplay "q 0 qe 2 3 4 qe 3 4"
+```
+
 ## Dotted notes
 
 **.** for dotted notes. First dot increases the duration of the basic note by half of its original value. Second dot half of the half, third dot half of the half of the half ... and so on. For example dots added to Whole note "w." will change the duration to 1.5, second dot "w.." to 1.75, third dot to 1.875.

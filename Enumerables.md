@@ -51,7 +51,7 @@ def awesomeness(n=6,variance=3)
 
 There are many beautiful and intrigue integer sequences with musical properties out there. Best place to search for them is OEIS encyclopedia using [hear](https://oeis.org/search?q=hear&language=english&go=Search) keyword.
 
-Here is a list of ready built sequences as easy to use enumerations:
+Here is a list of sequences as easy to use enumerations:
 
 ## **fibonacci**: Fibonacci
 
@@ -60,6 +60,18 @@ Sequence in OEIS: [A000045](http://oeis.org/A000045)
 ```
 # Play fibonacci numbers as chords
 zplay fibonacci, sleep: 0.25
+```
+
+## **primes**: Prime numbers
+
+Sequence in OEIS: [A000040](https://oeis.org/A000040)
+
+```
+# Play primes as chords until 500
+zplay primes(500), sleep: 0.25
+
+# Play primes as chords until memory runs out
+zplay primes, sleep: 0.25
 ```
 
 ## **recaman**: Recaman
