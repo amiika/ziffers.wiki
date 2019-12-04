@@ -49,6 +49,14 @@ z1 "q B H (B B) H", use: s # Predefined loop :z1
 z2 "(r (C C) r (C C) )", use: s # Predefined loop :z2
 ```
 
+# Cyclic patterns
+
+Cyclic patterns can be created by assigning arrays to capital characters. Array values will cycle:
+
+```
+z1 "e A H B H A H B", A: ["X","S"], B:["H","Z"], X: :bd_haus, S: :drum_snare_soft, H: :drum_cymbal_closed, Z: :bd_zum
+```
+
 ## z0 - z20
 
 There are 20 prenamed loops **z0** to **z20** which are just shorthands for **zloop** (Because you need shorthands for shorthands).

@@ -131,6 +131,14 @@ Optional parameter base, default=10
 zplay reverse_sum(313), synth: :fm, groups: false, rhythm: "q q h"
 ```
 
+## **collatz(n)**: Collatz sequence
+
+[Collatz conjecture](https://en.wikipedia.org/wiki/Collatz_conjecture) will create a number sequence that will eventually lead to 1.
+
+```
+zplay (collatz 987654321), groups: false, rhythm: "qqeeee"
+```
+
 ## **triangular**: Triangular numbers sequence
 
 Sequence in OEIS: [A000217](https://oeis.org/A000217)
