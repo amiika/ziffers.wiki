@@ -268,6 +268,19 @@ z1 "q 0 1 2 3"
 z2 "q 0 1 2 3", sync: :z1, phase: 0.1 # Sleeps 0.1 before each cycle
 ```
 
+## Pattern
+
+Played melody or rhythm can be changed in a loop by defining a new pattern:
+
+```
+z1 "h K S (r K) S",
+  K: :drum_heavy_kick,
+  S: :drum_snare_soft,
+cycle: [
+  {on: 2, pattern: "h K (S K) (r K) S"}
+]
+```
+
 # Custom transformations
 
 Create your own transformations using the define method. Order transformation method must have 2 parameters: array and loop cycle index. Object transform method must have 3 parameters: note object, loop cycle index, note index and melody length.
