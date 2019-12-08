@@ -86,6 +86,8 @@ TBD! Enumerable example.
 
 Euclidean rhythms can be used to create rhythms or complex rhythmic variation to melodies.
 
+Syntax: {onbeat}<2,4>{offbeat} where {offbeat} is optional (defaults to "r").
+
 ```
 # Basic syntax spreads everything inside a {} set
 z1 "q {X}<2,4>", X: :bd_haus
