@@ -52,6 +52,23 @@ live_loop :beat do
 end
 ```
 
+# Adjusting samples
+
+Sample options can also be adjusted separately:
+
+```
+m = {
+  K: { sample: :drum_heavy_kick, amp: zrange(:linear,0,1,20), pan: [0,1,-1].ring},
+  S: { sample: :drum_snare_soft, amp: [0.25,0.5,1.0,1.5,1.0,0.5].ring },
+  H: { sample: :drum_cymbal_closed, amp: zrange(:sine,0,1,20), pan: zrange(:sine,-1,1,20).ring.mirror },
+  O: { sample: :drum_cymbal_open, amp: ->(){rrand 0.5, 2.0}}
+}
+
+z1 "h (KH H) (SH H) (KH KH) (SH O)", O: ["H","O"], use: m
+```
+
+Note that use of **adjust** will override any sample spesific options.
+
 # Running with effects
 
 Ziffers methods like **zplay**, **zloop**, **z1** etc. can be run with Sonic Pi FX effects (and some other blocks) by defining **run** array. Benefit of using **run** compared to normal block is that effects with **run** can be changed during the the loop.
