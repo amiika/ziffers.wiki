@@ -55,7 +55,17 @@ zplay "1234", rules: {"3"=>(ring nil, nil,"123")}, gen: 6, groups: false
 
 ## Lambdas
 
-TBD!
+Matched patterns can also be prosessed using lambda fuctions. Support for 0 to 2 parameters where first parameter is generation number and second param is array of matched items.
+
+Simple test:
+```
+z1 "0 1 2", rules: { /([0-9])/=> ->(i,g){ print g } }
+```
+
+This example adds following degrees together:
+```
+z1 "9 8 7 6 5 4", rules: {/([0-9]) ([0-9])/=>->(i,g){ g[1].to_i+g[2].to_i}, /[0-9]/=>"$ 1 2"  }
+```
 
 ## Replace
 
