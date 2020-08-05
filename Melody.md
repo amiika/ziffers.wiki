@@ -130,7 +130,7 @@ zplay "q 1 h r 2", key: :d
 
 # Sharp and flat
 
-- **\b** is flat
+- **b** is flat
 - **\#** is sharp
 
 Sharps and flats are not sticky so you have to use it every time before the note number. For example in key of C: \#0 = C#
