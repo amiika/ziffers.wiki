@@ -9,6 +9,20 @@ Matched values are defined as hash keys and replacements as hash value. For exam
 zplay "q1", rules: {"1"=>"1 3","3"=>"6 4 3 1"}, gen: 3
 ```
 
+Rules replaces everythins as a text, so you can use it with any Ziffers syntax like chords. Use debug to see the generated result. For example:
+```
+load "~/ziffers/ziffers.rb"
+
+Ziffers.debug
+
+zplay "G'q0 4 123' i iv",
+rules: {
+" i "=>" i^m7 iv ",
+" iv "=>" vii iii i ",
+" vii "=>" iv ii "
+}, gen: 6, scale: :blues_major
+```
+
 Key can be string or regular expression that represents the string to be matched and replaced. You can feed back the matched string with $ or ${1-9} if using regexp groups. Use single quotes to evaluate the calculations:
 
 ```
