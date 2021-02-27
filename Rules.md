@@ -11,8 +11,6 @@ zplay "q1", rules: {"1"=>"1 3","3"=>"6 4 3 1"}, gen: 3
 
 Rules replaces everythins as a text, so you can use it with any Ziffers syntax like chords. Use debug to see the generated result. For example:
 ```
-load "~/ziffers/ziffers.rb"
-
 Ziffers.debug
 
 zplay "G'q0 4 123' i iv",
