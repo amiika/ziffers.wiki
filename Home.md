@@ -6,4 +6,4 @@ Ziffers uses [integer notation](https://en.wikipedia.org/wiki/Pitch_class#Intege
 
 Ziffers is also a growing library of methods (for Sonic Pi) to generate, play and loop melodies, as well as apply different [musical techniques](https://en.wikipedia.org/wiki/Category:Musical_techniques) and effects to the generated melodies. See **Methods** and **Generative methods** for more details.
 
-**Examples in the wiki can be out of date. If something isnt working as expected post an issue!**
+**If something isnt working as expected post an issue. Thanks!**
