@@ -1,8 +1,25 @@
 # Transforming melodies
 
-Melody [transformations](https://en.wikipedia.org/wiki/Transformation_(music)) alter the parsed melody. Transformations can be used with **zplay** or **zloop**.
+Melody [transformations](https://en.wikipedia.org/wiki/Transformation_(music)) alter the parsed melody. Transformations can be done to parsed melodies or used directly with **zplay** or **zloop**.
 
-Transformations can be executed with cycle specific options using using **cycle** or by using lambdas:
+Transforming parsed melodies:
+```
+use_synth :piano
+
+a = zparse "q 0 2 1 4"
+
+b = a.invert
+
+c = a.retrograde
+
+d = a.invert.retrograde
+
+e = a.transpose -3
+
+zplay (a*2+b*2+c*2+d*2+b+e)*2
+```
+
+Transformations can also be executed with cycle specific options using using **cycle** or by using lambdas:
 ```
 z1 "q 0 1 2 3", cycle: {on: 2, harmonize: 3 }
 z2 "q 3 2 1 0", release:->(i){i%3} # i / first parameter is interpreted as the loop cycle
@@ -28,7 +45,7 @@ Partial melody **retrograde: [2,4]** where first value is the start index and la
 Splitted melody **retrograde: 3** where value is the number of parts the melody is splitted before the reverse.
 
 ```
-zplay "i 1 2 %-2 vi 3 4", chord_sleep: 0, retrograde: true
+zplay "i 1 2 vi%-2 3 4", chord_sleep: 0, retrograde: true
 zplay "0 1 2 3 4 5", retrograde: [0,1]
 zplay "0 1 2 3 4 5", retrograde: 2
 ```
@@ -38,7 +55,7 @@ zplay "0 1 2 3 4 5", retrograde: 2
 Reverses melody including the chords.
 
 ```
-zplay "i 1 2 %-2 vi 3 4", chord_sleep: 0, reverse: true
+zplay "i 1 2 vi%-2 3 4", chord_sleep: 0, reverse: true
 zplay "0 1 2 3", reverse: true
 ```
 

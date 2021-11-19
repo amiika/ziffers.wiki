@@ -3,12 +3,10 @@
 Chords can be played using roman numerals: i ii iii iv v vi vii
 
 ```
-zplay "|: i vi v :|" # Play chords as a sequence using default chord length of 1
+zplay "[: i vi v :]" # Play chords as a sequence using default chord length of 1
 
-zplay "|: iv 123 iii 234 ii 432 i 123 :|", chord_sleep: 0 # Play chord simultaniously with the melody using **chord_sleep**
+zplay "q [: iv 1 2 3 iii 2 3 4 ii 4 3 2 i 1 2 3 :]", chord_sleep: 0 # Play chord simultaniously with the melody using **chord_sleep**
 ```
-
-Custom chords can be played using custom chord syntax **{1,3,5}** or in simultanious mode **zplay "135", groups: true**.
 
 Chord key is assigned with **key** parameter (defaults to major). Alternatively **chord_key** can be used to change the key for the chords.
 
@@ -24,7 +22,7 @@ zplay "i/4" # Plays 7th chord
 zplay "i/5" # Plays 9th chord
 ```
 
-For using chord names see **Sonic Pi:s chord and chord_names** in help. Notice that current key is ignored if the chord_name is used. Set chord name for all chords using **chord_name** or for single chords using **^**.
+For using chord names see **Sonic Pi:s chord and chord_names** in help. Notice that current key is ignored if the chord_name is used. Define chord name using using **^** with the name.
 
 Examples using the chord names:
 ```
@@ -37,8 +35,7 @@ zplay "i^maj*2" # Plays chord in two octaves
 
 Chords can also be inverted using % char, for example %1 to invert all following chords up by one:
 ```
-zplay "%-2 vii %-1 iii vi %0 ii v %1 i %2 iv", chord_sleep: 1, key: :d, scale: :minor
-
+zplay "vii%-2 iii%-1 vi%-1 ii v i%1 iv%2", chord_sleep: 0.25, key: :d, scale: :minor
 ```
 
 ## Arpeggios
@@ -50,9 +47,9 @@ Arpeggio subset can be escaped using **'** right after the **G** character. Esca
 Examples:
 
 ```
-zplay "Gq1231 i ii iii iv v vi vii", groups: false
+zplay "@(q 1 2 3 1) i ii iii iv v vi vii"
 
-zplay "G'q0 1 e^2 1 0 1' |: i^7 :3||: %-1 iv^dim7 :3|", key: :d4, scale: :mixolydian
+zplay "@(q 0 1 e 2 1 0 1) [: i^7 :3][: iv^dim7%-1 :3]", key: :d4, scale: :mixolydian
 
-zplay "G'q0 123' |: i^7 :4||: %-1 iv :4|", groups: true # Plays root from the chord and then rest of the chord
+zplay "@(q 0 123) [: i^7 :4][: iv%-1 :4]"
 ```

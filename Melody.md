@@ -1,6 +1,6 @@
 # Number notation
 
-Ziffers is a string based musical notation where each number or character has individual meaning on its own. Melodies are written using numbers 0-9 or characters 'T' 'E' which can be used in chromatic scale (T=10, E=11).
+Ziffers is a numbered musical notation and live code golfing language. Melodies are written using numbers 0-9 or characters 'T' 'E' which can be used in chromatic scale (T=10, E=11).
 
 By default melodies are played in C Major. Examples:
 
@@ -30,10 +30,10 @@ Most common note length are:
 - **e** = Eight (Quaver)
 - **s** = Sixteenth (Semiquaver)
 
-Note length definition is always sticky, meaning you only have to type note length once when you need to change the length of the following melody. For example note lengths in Blue bird song can be defined using characters **w** and **q** for Whole and Quarter notes:
+Note lengths can be defined for all following notes or for single notes by grouping the note lenght characters. For example note lengths in Blue bird song can be defined using characters **q** (Quarter notes) for most of the notes and **w** (Whole notes) by grouping the character with the specific note integer:
 
 ```
-zplay "|q 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | w4 | q4 3 2 1 | w0 |"
+zplay "|q 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | w4 | 4 3 2 1 | w0 |"
 ```
 
 ## List of all note length characters
@@ -60,6 +60,14 @@ zplay "|q 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | w4 | q4 3 
 - **z** = Zero = 0 ticks = 0 beat
 
 Note that **i**, **v** (chords), **r** (rest) and **b** (flat) are exceptions to a rule that all lower letters are note lengths!
+
+## Decimal notation
+
+Alternatively note lengths can be notated as decimals:
+
+```
+zplay "0.25 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | 1.0 4 |0.25 4 3 2 1 | 30.0 0"
+```
 
 ## Ties
 
@@ -97,20 +105,6 @@ zplay "q 2 6 a 1 3 2 q 5 1 a 4 3 2"
 zplay "q 2 6 h (1 3 2) q 5 1 h (4 3 2)"
 ```
 
-## Z escape notation
-
-Z escape notation can be used to define the note length manually using beats or ticks.
-
-Floats and integers smaller than 20 are interpreted as beats:
-```
-zplay "Z0.25 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | Z1 4 |Z0.25 4 3 2 1 | Z30.0 0"
-```
-
-Integers bigger than 20 are interpreted as ticks (tick / 1920):
-```
-zplay "Z480 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | Z1920 4 | Z480 4 3 2 1 Z1920 0"
-```
-
 ## Parameters
 
 Default note length can also be changed via parameter, for example:
@@ -141,10 +135,11 @@ To create higher notes during the melody you can use ^ which makes the note go o
 
 Use _ to change the octave one step lower.
 
-Octave change is sticky, meaning after _ you have to use ^ to come back to the original octave, for example:  
+Octave changes can be grouped to single notes or applied to all consecutive notes, meaning after using ^ you have to use _ to come back to the original octave, for example:  
 
 ```
-zplay "|: q0 1 2 0 :|: q2 3 h4 :|: e4 5 4 3 q2 0 :|: q0 _4 ^h0 :|", key: :e, scale: :major
+zplay "q 0 1 2 ^^ 0 1 2 _ 0 1 2 _ 0 1 2" # Change octave for consecutive notes
+zplay "q 0 _4 0" # Change octave in single note only
 ```
 
 # Negative degrees
@@ -158,23 +153,23 @@ zplay "-9 -8 -7 -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 7 8 9"
 In most cases it is more intuitive to use -3 than \_4, for example:
 
 ```
-zplay "|: q0 1 2 0 :|: q2 3 h4 :|: e4 5 4 3 q2 0 :|: q0 -3 h0 :|", key: :e, scale: :major
+zplay "q 0 -3 h0"
+# VS.
+zplay "0 _4 h0"
 ```
 
 # Escaping degrees using =
 
 In some cases it might be easier to escape the digits that require more characters than one. To do this you can use the **=** character.
 
-**=** character evaluates the characters between the **=** and the next empty space:
+**=()** character evaluates mathematical operations, but usually its more convenient to use [ruby string interpolation](https://en.wikibooks.org/wiki/Ruby_Programming/Syntax/Literals#Interpolation) #{x+1} etc. which also allows variables/methods.
 
 ```
 zplay "=-10 =12 =24"
-zplay "=1*1 =2*2 =3*3 =4*4"
-```
+zplay "=(1*1) =(2*2) =(3*3) =(4*4)"
 
-You can also use [ruby string interpolation](https://en.wikibooks.org/wiki/Ruby_Programming/Syntax/Literals#Interpolation) in combination with the **=** character:
+zplay " 1 #{rrand_i(1,6)} 3"
 
-```
 # Plays degrees [0, 0, 2, 3, 4, 6, 6, 9, 8, 12, 10, 15, 12, 18, 14, 21, 16, 24, 18, 27]
 10.times do |n|
   zplay "=#{n*2} =#{n*3} "
@@ -187,55 +182,29 @@ end
 
 # Repeats
 
-## : Basic repeat
+## [: Basic repeat :]
 
-Use **:** as basic repeat, for example in Frere Jacques:
+Use **[: 1 2 :]** as a basic repeat. Repeats can also be recursive for example in Frere Jacques:
 
 ```
 # Repeat every bar
-zplay "|: q0 1 2 0 :|: q2 3 h4 :|: e4 5 4 3 q2 0 :|: q0 _4 ^h0 :|", key: :e, scale: :major
+zplay "[: q 0 1 2 0 :] [: q 2 3 h4 :] [: [: e 4 5 4 3 q 2 0 :][: q 0 _4 h0 :] :]", key: :e, scale: :major
 ```
 
 ## Alternative sections or numbered endings
 
-Use **;** in repeats for alternative sections, like "|: 123 ; 432 ; 543 :|".
+Use **< part ; part >** in repeats for alternative sections, like "[: 1 2 3 < 4 3 2 ; 5 4 3 > :]".
 
 Alternative endings in ievan polkka:
 
 ```
-zplay "|:q0 e0 0 q0 1| q2 0 0 2 |;q1 _6 6 ^1 |q2 0 h0 ; q. 4 e3 q2 1|q2 0 h0:|"\
-  "|:q4 e4 4 q3 2|q1 _6 6 ^1|;q3 e3 3 q2 1|q2 0 0 2;q3 e3 3 q2 1|q2 0 h0:|", key: :g, scale: :minor
-```
-
-## D.S repeat
-
-Use **@ ... @** to repeat multiple sections. For example this play row row row your boat 2 times and then the last section 2 times at the end:
-
-```
-zplay "|:q .0 .0|q0 e1 q.2|2 e1 q2 e3|h.4|e7 7 7 4 4 4 2 2 2 0 0 0|q4 e3 q2 e1|h.0:|"
-```
-
-## Jump repeat, D.C:ish
-
-Use **\*** to start from beginning and continue until first **\***. If * is at the end it works like D.C, otherwise the song will continue after the * character. For example:
-
-```
-zplay "q | 7 1 6 2 *| 6 3 5 4 |*"
-```
-
-## Repeat notes or sections
-
-Use **+** to repeat note given times or **/** to divide note to given number of subnotes:
-
-```
-zplay "1 2+3" # Plays 1 2 2 2
-zplay "1 2/3" # Plays 1 (2 2 2)
-zplay "1 {2 025}+3" # Plays 1 2 025 2 025 2 025
+zplay "[: q 0 e0 e0 0 1 | 2 0 0 2 | < 1 -1 -1 1 | 2 0 h0 ; q.4 e3 2 1 | 2 0 h0 > :]"\
+      "[: 4 e4 e4 3 2 | 1 -1 -1 1| < 3 e3 e3 2 1 | 2 0 0 2 ; 3 e3 e3 2 1 | 2 0 h0 > :]", key: :g, scale: :minor
 ```
 
 # Control characters
 
-By default capitalized letters are used as control characters. Control characters are used to change different properties during the melody. Control characters can also be overwritten for different purposes.
+By default capitalized letters are used as control characters, for example: **A<0.5>**. Control characters can be used change different properties during the melody. Decimals or text needs to be escaped inside **<>**
 
 List of control characters:
 
@@ -250,10 +219,17 @@ List of control characters:
 - **X** = :chordSleep
 - **I** = :pitch
 - **K** = :key
+- **L** = :scale
 
-## Pan
-
-Use P1, P1 or P-1
+Examples:
+```
+zplay "q P1 0 1 2 P-1 0 3 4"
+zplay "q A<0.1> 0 1 2 A<2.0> 0 1 2"
+zplay "q C<0.1> 0 1 2 C<2.0> 0 1 2"
+zplay "q 0 3 5 L<minor> 0 3 5 "
+zplay "q 0 3 5 K<g3> 0 3 5 "
+zplay "q X0 123 5 3 2 X<0.5> 123 5 3 2"
+```
 
 # Slide
 
@@ -261,33 +237,21 @@ Use P1, P1 or P-1
 
 Slides the next note to next note or group of notes, for example:
 ```
-zplay "q ~ 0 9"
-zplay "q ~ 0 123456789"
-# Note slide set to 0.4
-zplay "q ~0.4 0 1210 "
+zplay "q ~09"
+zplay "q ~0123"
+zplay "q ~<0.1>01910 "
 ```
 
-# Melodic patterns
+# Alternative degree based notation
 
-Melodic patterns can also be combined from parameters (A-Z):
-
-```
-zplay "AABAB", A: "q 1 3 2 4", B: "q 5 3 4 1"
-```
-
-# Alternative degree notation
-
-Ziffers default 0-based notation is based on a musical set theory. Degree based notation can be more intuitive or familiar in some cases:
+Ziffers notation defaults to 0-based notation that is based on a musical set theory. Historically ziffers used degree based notation, which can be more intuitive or familiar to some users. Degree based notation is still supported (via parameter), but some set theory based transformations may misbehave if this mode is used.
 
 ```
-# Play single line using degrees
-zplay "z135 2 4 3 1", degrees: true
-
 # Set degree numbers as a default
 Ziffers.set_degree_based true
 
-zplay "135 468"
-zplay "0 1" # Note that 0 and 1 are the same in this mode
+zplay "1 3 5 4 6 8"
+zplay "0 7" # Note that 0 is same as the last degree of the scale in this mode
 ```
 
 Degree based notation can be configured as a default, add this line to: "~/.sonic-pi/init.rb":

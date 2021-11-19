@@ -1,28 +1,59 @@
-# Adjusting parameters
+# Fading volume
 
-Parameters can be adjusted on the fly using **adjust** and **zrange**. Adjust parameter takes in array or ring. Array is used for fade in and fade out. Ring can be used to continuously adjust some parameter like **pan**.
+Volume is the most obvious thing you might want to adjust. To make it simple there is a **fade** parameter that takes in a range, for example:
+
+```
+zplay "q 0 1 2 3 4 5 6 7", fade: 1..0
+zplay "q 0 1 2 3 4 5 6 7", fade: 0.5..2
+```
+
+To fade in a loop over longer period of time use **fade_in** to define how many loop rounds the fading takes:
+
+```
+z1 "q 0 2 1 3 5 4 6", fade: 0..1, fade_in: 2 # Loop fading in 2 rounds
+z2 "q 6 4 3 2 1 0 -1", fade: 1..0, fade_in: 2 # Loop fading out in 2 rounds
+```
+
+You can also use **fader** parameter to define type of fader (linear, cubic etc.). For different types of faders look at **zrange** method below. See **zrange** for different faders.
+
+```
+z1 "q 0 2 1 3 5 4 6", fade: 0..1, fade_in: 3, fader: :expo # Loop fading in 2 rounds
+```
+
+# Adjusting Parameters
+
+Parameters can be adjusted by defining range manually or using **zrange**. Ring can be used to continuously adjust some parameter like **pan**.
 
 Examples:
+
+```
+# Adjusting
+z1 "q 0 1 2 3 4 5 6 7", pan: zrange(:quint,-1,1,7).ring.mirror
+z1 "q 0 1 2 3 4 5 6 7", release: zrange(:quint,0.1,0.5,7).ring.mirror, synth: :piano
 ```
 
-z1 "1234567", adjust: {amp: range(0,1,step:0.1).to_a}
-
-z1 "1234567", adjust: {amp: zrange(:linear,0,1,20)}
-
-z1 "1234567", adjust: {pan: zrange(:cubic,-1,1,10).ring}
-
-z1 "q1234567", adjust: {pan: zrange(:expo,-1,1,10).ring.mirror
+Adjust can be used to adjust any parameter:
+```
+z1 "q 0 1 2 3 4 5 6 7", pan: zrange(:cubic,-1,1,10).ring
+z2 "q 0 1 2 3 4 5 6 7", amp: zrange(:expo,0,2,10).ring.mirror
 ```
 
-## Lambdas
+Note that adjust affects only current cycle of the loop (to avoid unwanted adjusting). Use **readjust: true** to run the adjust again.
+
+## Adjusting with lambdas
 
 Alternatively use labdas to change any parameter.
 
 Examples:
 ```
-zplay "q 0 1 3 2 4 5 6 7 8 9", adjust: ->(ziff){ ziff[:pan] = rrand_i(-1,1) }
-zplay "q 0 1 3 2 4 5 6 7 8 9", adjust: { pan: ->(){rrand_i(-1,1)} }
+z1 "q 0 1 3 2 4 5 6 7 8 9", release: ->(){rrand_i(0,1)}
+z2 "q 0 1 3 2 4 5 6 7 8 9", pan: ->(i){i%2==0 ? 0 : 1}
+
+z3 "q 0 1 3 2 4 5 6 7 8 9", retrograde: ->(i){ i%3==0} #
+
 ```
+
+TODO: Write all possible parameters here (loop_i, loop_n, etc.)
 
 # zrange
 
@@ -47,12 +78,12 @@ live_loop :beat do
     play 60+expo.look
     play 30+sine.look
     play 70+quint.look, amp: 0.1
-    sleep 0.1
+    sleep 0.25
   end
 end
 ```
 
-# Adjusting samples
+## Adjusting samples
 
 Sample options can also be adjusted separately:
 
@@ -64,10 +95,11 @@ m = {
   O: { sample: :drum_cymbal_open, amp: ->(){rrand 0.5, 2.0}}
 }
 
-z1 "h (KH H) (SH H) (KH KH) (SH O)", O: ["H","O"], use: m
+z1 "[:h (KH H) (SH H) (KH KH) <(SH H);(SH K)>:]", use: m
 ```
 
 Note that use of **adjust** will override any sample spesific options.
+
 
 # Running with effects
 
@@ -84,7 +116,7 @@ Run works with [fx effects](https://github.com/samaaron/sonic-pi/blob/master/etc
 
 Example:
 ```
-zplay "|q1 2 3 4 | 4 3 2 1|", run: [
+zplay "|h 1 2 3 4 | 4 3 2 1|", run: [
   {with_bpm: 120},
   {with_fx: :echo},
   {with_fx: :bitcrusher, bits: 5 }
@@ -129,6 +161,8 @@ z2 "e 0 1 2 3 4 5 6 7 8 7 6 5 4 3 2 1 0", run_each: [
 ```
 
 ## Adjusting sample Effects
+
+TODO: Propably not working in Ziffers2. Test and debug!!
 
 Sample effects can also be adjusted:
 

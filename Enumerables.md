@@ -8,15 +8,15 @@ You can also create your own number sequences, so if you happen to know a mathem
 
 Number [sequences](https://en.wikipedia.org/wiki/Sequence) are any number of numbers that creates a finite or infinite sequence.
 
-Consider a number **369420**. This number can be played sequantially as a melody or concurrently as a chord. It can also be played in any key or scale and added some rhythmic variation based on taste or some mathematical relations between the numbers.
+Consider a number **369420**. This number can be played sequantially as a melody or concurrently as a chord. It can also be played in any key or scale and added some rhythmic variation based on taste or some mathematical relations between the numbers. By default integers are played sequantially. To play integer as a chord use **parse_chords: true** parameter.
 
 Then consider a sequence of numbers **6 18 54 162 486 1458 4374**. These numbers again could be played in different ways. These sets of numbers can also be [transformed](Transformations), added, divided, etc. and the [base](https://simple.wikipedia.org/wiki/Base_(mathematics)) of the numbers can be changed for example from 10 to 6. Number sequences can also be considered as a string that can be modified with [rules](Rules).
 
 Examples of combining rhythm with the number sequences:
 ```
-zplay pi, rhythm: "|: eeqq :| h q q |: q e e q q:|"
+zplay pi, rhythm: "eeqq"*2+"h q q"*2+"q e e q q"*2
 
-zplay reverse_sum(589865754), groups: false, lengths: {0=>"q", 1=>"e",2=>"e",3=>"q",4=>"e",5=>"q",6=>"q", 7=>"q",8=>"e",9=>"q"}
+zplay reverse_sum(589865754), parse_chords: false, rhythm: {0=>"q", 1=>"e",2=>"e",3=>"q",4=>"e",5=>"q",6=>"q", 7=>"q",8=>"e",9=>"q"}
 ```
 
 ## Creating new enumerables
@@ -27,7 +27,7 @@ There couple of ways of creating enumerations. Using ranges and lazy enumeration
 ```
 # To infinity and beyond!
 sums = (1..Float::INFINITY).lazy.collect {|x| (x*x)}
-zplay sums, groups: false, sleep: 0.125
+zplay sums, parse_chords: false, sleep: 0.125
 ```
 
 Or by creating enumerations using Enumeration class:
@@ -36,22 +36,33 @@ def awesomeness(n=6,variance=3)
   mem = [rrand_i(0,7)]
   Enumerator.new do |y|
     until mem.length>=n do
-        mem = mem.zip(mem.map{|n| n+rrand_i(-variance, variance)}).flatten
-        y << mem.join(" ")
-      end
-      print "Reached the end of enum!"
+      mem = mem.zip(mem.map{|n| n+rrand_i(-variance, variance)}).flatten
+      y << mem.join(" ")
     end
+    print "Reached the end of enum!"
   end
+end
 
-  # Loop cycles the finite enumerations
-  z1 awesomeness, rhythm: "|: h q q :|: h h :|", synth: :dark_ambience
+# Loop cycles the finite enumerations
+z1 awesomeness, rhythm: "qee", synth: :dark_ambience, release: 0.1
 ```
 
 # Integer sequences
 
 There are many beautiful and intrigue integer sequences with musical properties out there. Best place to search for them is OEIS encyclopedia using [hear](https://oeis.org/search?q=hear&language=english&go=Search) keyword.
 
-Here is a list of sequences as easy to use enumerations:
+All sequence generators are implemented as [ruby enumerators](https://ruby-doc.org/core-3.0.2/Enumerator.html), which can be played directly using **zplay** or looped in various ways, for example:
+
+```
+print recaman.take(10)
+
+e = recaman
+10.times do
+  print e.next
+end
+```
+
+Here is a list of sequences that are implemented as enumerations:
 
 ## **fibonacci**: Fibonacci
 
@@ -77,7 +88,7 @@ zplay primes, sleep: 0.25
 ## **recaman**: Recaman
 
 ```
-# Play recaman sequence as chords
+# Play recaman sequence
 zplay recaman, sleep: 0.25
 ```
 
@@ -86,7 +97,7 @@ zplay recaman, sleep: 0.25
 Sequence in OEIS: [A005185](https://oeis.org/A005185)
 
 ```
-zplay hoffQ, sleep: 0.25, groups: false, scale: :minor, rhythm: "|: eeq :| q q |: q ee :|"
+zplay hoffQ, sleep: 0.25, parse_chords: false, scale: :minor, rhythm: "eeqq"*2+"h q q"*2+"q e e q q"*2
 ```
 
 ## **sterns**: Sterns sequence
@@ -128,7 +139,7 @@ Reverse sum of some numbers creates symmetric patterns. Idea from [MathPages](ht
 Optional parameter base, default=10
 
 ```
-zplay reverse_sum(313), synth: :fm, groups: false, rhythm: "q q h"
+zplay reverse_sum(313), synth: :fm, parse_chords: false, rhythm: "q q h"
 ```
 
 ## **collatz(n)**: Collatz sequence
@@ -136,7 +147,7 @@ zplay reverse_sum(313), synth: :fm, groups: false, rhythm: "q q h"
 [Collatz conjecture](https://en.wikipedia.org/wiki/Collatz_conjecture) will create a number sequence that will eventually lead to 1.
 
 ```
-zplay (collatz 987654321), groups: false, rhythm: "qqeeee"
+zplay (collatz 987654321), parse_chords: false, rhythm: "qqeeee"
 ```
 
 ## **triangular**: Triangular numbers sequence
@@ -185,7 +196,7 @@ Infinite [Continued fraction](https://en.wikipedia.org/wiki/Continued_fraction) 
 
 ### **pi**: Pi
 
-Everybody loves π. Now you can listen to it forever (or until your computer crashes).
+Everybody loves π. Now you can listen to it forever (until your computer crashes).
 
 Sequence in OEIS: [A000796](https://oeis.org/A000796)
 
@@ -198,7 +209,7 @@ zplay pi, rhythm: [0.125,0.125,0.25]
 Sequence in OEIS: [A001622](http://oeis.org/A001622)
 
 ```
-zplay phi, rhythm: "|: q q e e q :| h q q |: h q ee :|"
+zplay phi, rhythm: "eeqq"*2+"h q q"*2+"q e e q q"*2
 ```
 
 ### **euler**: Euler's number (e)
@@ -207,4 +218,44 @@ Sequence in OEIS: [A001113](http://oeis.org/A001113)
 
 ```
 zplay euler, sleep: 0.25
+```
+
+# Cellular automata
+
+Cellular automata is implemented as enumerations where binary numbers are interpeted as pitches in a given scale.
+
+To use **automata** you must input a integer or a string. Both types are interpreted as boolean sequences. In 2-dimensional automata there are 255 rules, which can be changed as a second parameter (random between 1-255 if omitted):
+
+```
+zplay (automata spread(3,7), 23), rhythm: "qee" # First generation: "1010100"
+zplay (automata 235, 23), rhythm: "qeeh" # First generation: 11101011"
+zplay (automata "1010001010", 23), rhythm: "qeeh" # First generation: "1010001010"
+zplay (automata "quuquubaba", 23), rhythm: "qeeh" # First generation: "011100010..."
+```
+
+Cellular automata can also output booleans with **boolean_automata** method. These booleans can be interpreted as melody and rhythm in various ways, for example using **bools_to_seq** method:
+```
+# First param is turned into binary, second param is the rule number
+a = boolean_automata "Answer to Life, the Universe and Everything", 42
+
+s = a.take(1000)
+b = bools_to_seq(s)
+
+zplay b, rhythm: b, synth: :hollow, sustain: 0.25, scale: :mixolydian
+```
+
+# Markov chain
+
+There are two type of markov chain generators implemented.
+
+Markov integer interprets integers as markov chains:
+```
+zplay (markov_integer 32095832753352), sleep: 0.25
+```
+
+Markov chain generated enumerable from existing melody:
+```
+m = zparse "q. 0 0 | q0 e1 q.2 | q2 e1 q2 e3 | h.4 | e 7 7 7 4 4 4 2 2 2 0 0 0 | q4 e3 q2 e1 | h. 0 "
+
+zplay markov_chain m, 2, 0 # Paremeters: parsed melody, chain order, starting index
 ```

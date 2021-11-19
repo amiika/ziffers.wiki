@@ -1,96 +1,203 @@
-# Randomization and generation
+# Generative syntax
 
-Generative syntax is a way of defining random or semirandom melodies, for example:
+Generative syntax is a way of defining aleatory melodies (which is a fancy word for random or semirandom melodies). **?** is a random note, **(x,y)** is a random note between x and y, **[a,b c,d]*** will randomnly pick one from the list, for example:
 
 ```
-zplay " |: ???0???q(1,2)[6,7](1,2)[6,7] (1,2)[6,7](1,2)[6,7] :| ", groups: false
+z1 "[: q ? ? ? 0 ? ? ? (1,2) [6,7] (1,2) [6,7] (1,2) [6,7] (1,2) [6,[7 2,8,9 3,11]] :]"
 ```
 
-Try is out and leave your thoughts! At least check it out later as this syntax is just very first attempt to create such notation :)
+Random syntax can also be recursive which will eventually melt your brain:
+
+```
+z1 "([1,4,5,3],[(6,7),(6,[8,10,11]),(6,[9,10,39])])" # This is a loop of a single note
+```
+
+As you might have noticed, everything can be recursive, meaning that you can put random numbers inside your random numbers (yo dawg) and create pretty crazy ass combinations:
+
+```
+zplay "(1,(2,[4,5,(6,9),10]))" # Plays a random note 1 between 2 between 4 or 5 or 6 between 9 ... and so on.
+```
+
+To repeat the process again (like the teletubbies would want) you can use repeated sets like so:
+
+```
+zplay "{: (1,(2,[4,5,(6,9),10])) :4}"
+```
+
+Sets are also pretty nifty for doing all sorts of things, for example:
+
+```
+z1 "q {0 1 2 3}+(1,3)" # Adding random stuff to set
+
+zplay "q {0 1 2 3}*{-1 1 -1 1}" # Cartesian product
+
+z1 "q {1 2 3 4}+[1 3, 2 2, 3 1]" # Cartesian sum with a random set
+
+zplay "{1 2 3}<>{4 5 3}" # Zip to sets
+```
+
+See **Sets** for more info.
 
 ## Random note
 
-Use **?** for random degree between 1-7
+Use **?** for random number between 0-11
 
-## Random between
 ```
-zplay "(1,5)" # Random numer between 1 and 5
+z1 "q 0 ? 1 ? 2 ? 3 ?"
+```
 
-zplay "(1,7)" # Same as ?
+## Random between x and y
 
-zplay "(1,4)*4" # Random numbers between 1 and 4: "2341"
+There is 3 different ways of using random numbers. Syntax **(x,y)** creates random number between x and y. Random numbers can also be used to create a set of integers splitted from the random number **(x;y)** or chords **(x:y)**.
 
-zplay "(3000,4000)^qeee*4"  # Create 4 random numbers between 3000 and 4000: "q3e532"
+```
+zplay "(1,5)" # Random number between 1 and 5
+
+zplay "{: (1,4) :4}" # Random number between 1 and 4 - 4 times
+
+zplay "(1000;5000)" # Generates a set: 1 2 4 3
+
+zplay "(1000:5000)" # Generates a chord: 1243
+
+zplay "(1,30) (1;30) (1:30)" # Generates: =23 2 3 14"
+
+zplay "((10,50):(100,1000))" # Generates random chord between random numbers
+
+zplay "((10,50);(100,1000))" # Generates random set from random numbers
+
+zplay "([2,4,6],[7,8,12])" # Generates random number between numbers picked from a spesific set of numbers
 ```
 
 ## Sequences / Pitch sets
-Create sequences of pitches using (..1234) or (1..4) notation:
+Create sequences of pitches using **s..e** notation. Alternatively sequences can also be parsed as splitted integers **s;;e** or chords **s::e**.
 ```
-zplay "(..13425)" # Just the sequence: 13425
+zplay "1..7" # Sequence: 1 2 3 4 5 6 7
 
-zplay "(1..7)" # Sequence from 1 to 7: "1234567"
-```
+zplay "q 0..(1,7)" # Random sequence from 0 to random
 
-Sequences can be manipulated using following commands:
+zplay "10..12" # Sequence: =10 =11 =12
 
-**? = Randomize / take random n**
+zplay "10::12" # Sequence: 10 11 12
 
-```
-zplay "(1..7)?" # Sequence in random order: "2135764"
-
-zplay "(1..7)?3" # Sequence from 1 to 7 take random 3: "152"
-
-zplay "(13467)?2" # Take random 2: "36"
+zplay "10;;12" # Sequence: 1 0 1 1 1 2
 ```
 
 **+ = Step**
 ```
-zplay "(1..9)+2" # Sequence from 1 to 9 using step 2: "13579"
+zplay "0..6" # Seqeuence 0 1 2 3 4 5 6
 
-zplay "(1..9)+2?3" # Can be combined with take random
+zplay "0..6+2" # Sequence: 0 2 4 6
+
+zplay "0..6*2" # Sequence: 0 2 4 6 8 10 12
+
+zplay "q 100::200+8" # Sequence of chords: 100 108 116 124 132 140 148 156 164 172 180 188 196
 ```
 
+Sequences, random numbers and random picks can with set syntax **{ }** to randomize or transform the set:
 
-**% = mirroring**
+**? = Randomize / take random n**
+
 ```
-zplay "(1..3)%m" # Mirroring: "123321"
+zplay "{1..7}~" # Sequence in random order: "2135764"
 
-zplay "(1..3)%r" # Reversing: "12321"
+zplay "{1..7}~3" # Sequence from 1 to 7 take random 3: "152"
 
-zplay "(1..3)%s" # Reversing skipping the last: "1232"
-```
+zplay "{1..9+2}?3" # Can be combined with take random
 
-**^ = note lengths**
-```
-zplay "(1..4)^qe" # With note lengths: "q2e2q3e4"
+zplay "{1 3 4 6 7}~2" # Take different random 2: "3 6"
 
-zplay "(..12345)^qe" # With note lengths: "q1e2q3e4q5"
+zplay "{1 3 4 6 7}?2" # Take random 2: "3 3"
 
-zplay "(1..9)+2?3%m^qeq" # Can be combined with step, take random and mirroring
-```
-
-**\* = do n-times**
-```
-zplay "(1..3)%s*2" # Reversing sequence two times: "12321232"  
-
-zplay "(1..3)?*3" # Create 1..3 in random order 3 times
-
-zplay "(1..7)+2?%r^eqe*3" # Go crazy with the combinations.
+z1 " {: (1,4)..[5,6,7] :3}~<qeeq>" # Create random range between randomized values and add note lengths
 ```
 
-**NB!**
+# Sets
 
-Combinations are always processed in following order: + ? % ^ \*
+Ziffers sets are ordered sequences of pitch classes denoted using **{ }** characters. Sets can be created, modified and combined with other sets using operators.  
 
-Sequences can also be useful with arpeggios, see **arpeggios_example.rb**.
+# Operators
 
-## Choose random from array
+Set operations include all basic computational operators including *, +, -, **,  /, ^, %, |, &, <<, >>. See [ruby's operators](https://www.tutorialspoint.com/ruby/ruby_operators.htm for more details.
 
-Use [q1,e2345,h3] for randomly selected lengths and degree/degrees from the array.
+Examples:
+
+  ```
+  zplay "{0 1 2 3}+3" # Add 3 to each in a set
+
+  zplay "{0 1 2 3}+(1,6)" # Add a random number to each in a set
+
+  zplay "{0 1 2 3}<<(0,3)" # Add a random number to each in a set
+
+  zplay "{0 1 2 3}<<(1,3)" # Do a binary left switch using random number
+
+  zplay "{1 2 3}+{2 4 6}" # Do cartesian sum with two sets
+
+  zplay "{{1 2 3}*{2 4 6}}%7" # Do cartesian product with two sets and use mod 7
+
+  ```
+
+Additionally there are support for different array operations, such as:
+ **<>** [zip](https://ruby-doc.org/core-3.0.2/Array.html#method-i-zip)
+ **<*>** [product](https://ruby-doc.org/core-3.0.2/Array.html#method-i-product)
+ **<&>** [intersection](https://ruby-doc.org/core-3.0.2/Array.html#method-i-intersection)
+ **<|>** [union](https://ruby-doc.org/core-3.0.2/Array.html#method-i-union)
+ **<->** [difference](https://ruby-doc.org/core-3.0.2/Array.html#method-i-difference)
+
+Examples:
+
 ```
-zplay "[1,4,6,7]*4" # Choose from array 4 times
+zplay "{1 2 3}<>{3 6 3}" # Zip to sets
+zplay "{1 2 3}<*>{3 6 3}" # Product of two sets
+zplay "{1 2 3}<&>{3 6 3}" # Intersection of two sets
+zplay "{1 2 3}<|>{3 6 3}" # Union of two sets
+zplay "{1 2 3}<->{3 6 3}" # Difference of two sets
+```
 
-zplay "[(1,3),(1..5,2)]" # It is also possible to combine any other ziffers syntax inside the choose array
+# Sets and set theory
+
+As you might have already noticed Ziffer's sets are not really sets in a strict set theory sense. If you really want to create a set (meaning no same pitch classes), you can use different set operators.
+
+Note lengths can be used with the traditional set operations, but two pitch classes with different length are considered as equal, for example:
+
+```
+zplay "{1 2 q3}<|>{2 6 e3}" # Union of two sets with note lengths
+```
+
+To change the behaviour use **Ziffers.set_eql_keys** method to define which keys are compared, for example:
+
+```
+Ziffers.set_eql_keys([:pc,:sleep]) # Currently only global definition possible
+
+zplay "{1 2 q3}<|>{2 6 e3}" # Union of two sets with different result
+```
+
+Alternative you can use **to_pc_set** method to get rid of extra notes from the set:
+
+```
+not_a_set = zparse "q {0 1 2 3 0 1 2 3}*{1 3 2}", scale: :chromatic
+pc_set = not_a_set.to_pc_set # Transform to pitch class set
+zplay pc_set
+```
+
+## Set note lengths
+
+**<qee> = note lengths**
+```
+zplay "{1..4}<qe>" # With note lengths: "q2e2q3e4"
+
+zplay "{1 2 3 4 5}<qe>" # With note lengths: "q1e2q3e4q5"
+
+zplay "{1..9+2}+1*2<qeq>" # Note lengths can be combined with any operations in a set
+```
+
+## Set looping
+
+**{: :} = do n-times**
+```
+zplay "{: 1..3 :}" # Create sequence 2 times  
+
+zplay "{: 1..3 (4,6) :3}~ # Create sequence add random number and randomize order 3 times
+
 ```
 
 ## Variable assignation
@@ -109,3 +216,22 @@ zplay "q<0.5%a=1><0.5%b=3><0.5%c=3>abc" # 50% chance to appear
 
 zplay "<0.5%p=q1234!=q4321>p" # 50% chance to be q1234 or q4321
 ```
+
+# Post note
+
+Ok ... thats it. Now go crazy with the combinations ...
+
+Maybe something minorly disturbing:
+
+```
+z1 "q {{1..4*(2,5)}%6*{1 -2 -1 (-1,2) -2 3}}<qee>", scale: :minor
+z2 "{036 468}*[1,-2,3,4]", scale: :minor
+```
+
+Or some atonal mayhem:
+```
+z1 "{{{(1,10)..(15,25)}~*{[2 3 1, -1 2 3, 5 3 2]}}%24}<qee>", scale: :chromatic
+z2 "q {0 31 2 46}*{2 [-1,-2,3] (3,4) (1,4)}", scale: :chromatic
+```
+
+This generative syntax / live code golfing thing is still evolving so leave feedback or post issues if you run into some problems.

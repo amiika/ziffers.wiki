@@ -1,10 +1,19 @@
 ## zloop
 
-zloop is just a shorthand for **live_loop** and can be played with the same parameters. By default ziffers syntax is parsed everytime the loop starts from the beginning (which is bit crazy but allows randomization in every loop cycle). The randomization can be controlled using **seed** parameter to define the spesific seed for the loop.
+zloop is just a shorthand for **live_loop** and can be played with the same parameters. By default ziffers syntax is parsed everytime the loop starts from the beginning. The randomization can be controlled using **seed** parameter to define the spesific seed for the loop. There are also 20 prefedined loops **z0 - z20** which can be used as a shorthand for **zloop** (Because you always need shorthands for shorthands):
 
-To repeat the same melody use **parse: true**, which will parse the given melody beforehand.
+```
+# Play same melody over and over again:
+m1 = zparse "q {1..7}~"
+z1 m1
 
-Other than being short and cool, **zloop** and **z0-20** also work with **rules** making it possible to change the markov chain or lsystem rules on the fly.
+# Randomize melody every time loop ends
+z2 "q {1..7}~", transpose: -4
+```
+
+To repeat the same melody you can also use **parse: true**, which will parse the given melody beforehand.
+
+Other than being short and cool, **zloop** and **z0-20** also work with [transformations](Transformations) and [rules](Rules) making it possible to change the melody on the fly.
 
 Example loops:
 ```
@@ -15,8 +24,9 @@ zloop :beat, "(B H (B B) H)", B: :drum_bass_soft, H: :drum_cymbal_closed, sync: 
 is equivalent to:
 ```
 live_loop :beat do
-  zloop :bass, "(r D r (D D))", D: :bass_woodsy_c
+  zplay "(r D r (D D))", D: :bass_woodsy_c
 end
+
 live_loop :beat, sync: :beat do
   zplay "(B H (B B) H)", B: :drum_bass_soft, H: :drum_cymbal_closed
 end
@@ -24,7 +34,7 @@ end
 
 Creating randomizing loop with seed:
 ```
-zloop :rnd, "q [1324,2435,4657] e (1..8)?", seed: 1, groups: false
+zloop :rnd, "q [1324,2435,4657] e {1..8}~", seed: 1, parse_chords: false
 ```
 
 Loops can be stopped by commenting out the content like:
@@ -49,36 +59,19 @@ zloop :beat, "q B H (B B) H", use: s # Named loop
 z1 "q B H (B B) H", use: s # Predefined loop :z1
 
 z2 "(r (C C) r (C C) )", use: s # Predefined loop :z2
-```
 
-# Cyclic patterns
 
-Cyclic patterns can be created by assigning arrays to capital characters. Array values will cycle:
-
-```
-z1 "e A H B H A H B", A: ["X","S"], B:["H","Z"], X: :bd_haus, S: :drum_snare_soft, H: :drum_cymbal_closed, Z: :bd_zum
-```
-
-## z0 - z20
-
-There are 20 prenamed loops **z0** to **z20** which are just shorthands for **zloop** (Because you need shorthands for shorthands).
-
-Example:
-```
-z1 "| h (BH r H) (H r BH) | (BS H S) (HB r (H H)) |", B: :drum_bass_hard, H: :drum_cymbal_closed, S: :drum_snare_soft
 ```
 
 ## Sync, cue and wait
 
 Ziffers loops can be controlled using cue, sync and wait. Syncing is required to sync new loops while live coding.
 
-If you forget sync while live coding things will get south!
-
 Sync example:
 ```
 z1 "q 1 2 3 4"
-# Uncomment following row later to sync z2 with z1
-# z2 "q 3 4 5 6", sync: :z1
+z2 "q 3 r 5 r", transpose: -7, synth: :fm, sync: :z1
+z3 "| h (BH r H) (H r BH) | (BS H S) (HB r (H H)) |", B: :drum_bass_hard, H: :drum_cymbal_closed, S: :drum_snare_soft, sync: :z1
 ```
 
 Cues can be assingned with characters assignation in the middle of the melody. This way other loops may wait for the cues and only play partial melody and wait for the next cue:
@@ -86,6 +79,17 @@ Cues can be assingned with characters assignation in the middle of the melody. T
 ```
 z1 "q 1 3 2 4 C 4 3 2 1 4 3 2 1", C: {cue: :foo}
 z2 "q 6 6 6 6", wait: :foo
+```
+
+Cues and wait can also be used to create perpentual canons for example the classic canonized version of Frere Jacques could be implemented as follows:
+
+```
+fr = zparse "[:q 0 1 2 0:] A [:q 2 3 h4:] B [: [:e 4 5 4 3 q 2 0:] [:q 0 _4 h0:] :] C", synth: :piano, A: {cue: :canon2}, B: {cue: :canon3}, C: {cue: :canon4}
+
+z1 fr
+z2 fr, wait: :canon2
+z3 fr, wait: :canon3
+z4 fr, wait: :canon4
 ```
 
 ## Cycle options and transformations
@@ -97,7 +101,7 @@ Options and transformations can be applied only for certain runs of the loop. Us
 z1 "q 0 2 1 3", cycle: { on: 2, retrograde: true }
 
 # This set the loop length to 6 and do the inverse from 4 to 6.
-z2 "q 0 2 1 3", cycle: { on: 6, range: (4..6), inverse: true }
+z2 "q 0 2 1 3", cycle: { on: 6, range: (4..6), invert: true }
 ```
 
 Parameters support lambdas which allows randomized values etc. for example:
@@ -108,7 +112,7 @@ z1 "q 0 1 2 3 4", cycle: { on: 2, pan:->(){ rrand_i(-1,1) } }
 Multiple transformations can also be applied in an array:
 ```
 z1 "q 0 1 2", cycle: [
-  { on: 3, inverse: true },
+  { on: 3, invert: true },
   { on: 4, retrograde: true }
 ]
 ```

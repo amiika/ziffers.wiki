@@ -6,35 +6,35 @@ Define transformation **rules** as hash object and use **gen** parameter to defi
 
 Matched values are defined as hash keys and replacements as hash value. For example:
 ```
-zplay "q1", rules: {"1"=>"1 3","3"=>"6 4 3 1"}, gen: 3
+zplay "q 1", rules: {"1"=>"1 3","3"=>"6 4 3 1"}, gen: 3
 ```
 
 Rules replaces everythins as a text, so you can use it with any Ziffers syntax like chords. Use debug to see the generated result. For example:
 ```
 Ziffers.debug
 
-zplay "G'q0 4 123' i iv",
+zplay "@(q 0 4 123) i iv",
 rules: {
-" i "=>" i^m7 iv ",
-" iv "=>" vii iii i ",
-" vii "=>" iv ii "
+  " i "=>" i^m7 iv ",
+  " iv "=>" vii iii i ",
+  " vii "=>" iv ii "
 }, gen: 6, scale: :blues_major
 ```
 
 Key can be string or regular expression that represents the string to be matched and replaced. You can feed back the matched string with $ or ${1-9} if using regexp groups. Use single quotes to evaluate the calculations:
 
 ```
-zplay "1", rules: {/(3)1/=>"q'$1+1'1'$1+2'",/[1-7]/=>"e313"}, gen: 4, groups:  false
+zplay "1", rules: {/(3)1/=>"q '$1+1'1'$1+2'",/[1-7]/=>"e313"}, gen: 4, parse_chords: false
 sleep 2
-zplay "123", rules: {/[1-9]/=>"'$*1' [e,q] '$*2'"}, gen: 4, groups: false
+zplay "123", rules: {/[1-9]/=>"'$*1' [e,q] '$*2'"}, gen: 4, parse_chords: false
 ```
 
 Rules can also be combined with loops:
 ```
 z2 "q0", synth: :dull_bell, scale: :gong, rules: {
-  /e([0-6])e([0-6])/ => "q'$1+2'q'$2+1'",
-  /(q\d){3}/ => "q(0,5)",
-  /q[0-5]/ => "e0e(2,4)"
+  /e([0-6]) e([0-6])/ => "q'$1+2' q'$2+1'",
+  /q([0-5]) q([0-5]) q([0-5])/ => "q(0,5)",
+  /q[0-5]/ => "e0 e(2,4)"
 }
 ```
 
@@ -42,8 +42,8 @@ z2 "q0", synth: :dull_bell, scale: :gong, rules: {
 
 Stochastic rules can be written using the ziffers **random syntax** or **variable syntax** to define different chance of replacement. This way you can vary the replaced matches when using alternative random seeds:
 ```
-zplay "q1234", rules: {"1"=>"<0.2%a=(1..9)?6!=1>a"}, gen: 9
-zplay "q1234", rules: {/[1-7]/=>"<0.2%a=(1..7)?!=$>a"}, gen: 3
+zplay "q 1 2 3 4", rules: {"1"=>"<0.2%a={1..9}?6!=1>a"}, gen: 9
+zplay "q 1 2 3 4", rules: {/[1-7]/=>"<0.2%a={1..7}?!=$>a"}, gen: 3
 ```
 
 ## Context dependent rules
@@ -58,12 +58,12 @@ Use Array or Ring to indicate which generation the rules will affect, for exampl
 
 Rules for first and third generations only:
 ```
-zplay "1234", rules: {"3"=>["73",nil,"94"]}, gen: 6, groups: false
+zplay "q 1 2 3 4", rules: {"3"=>["7 3",nil,"9 4"]}, gen: 12
 ```
 
 Rules for every third generation:
 ```
-zplay "1234", rules: {"3"=>(ring nil, nil,"123")}, gen: 6, groups: false
+zplay "q 1 2 3 4", rules: {"3"=>(ring nil, nil,"1 4 2 3")}, gen: 12
 ```
 
 ## Lambdas
@@ -85,9 +85,9 @@ z1 "9 8 7 6 5 4", rules: {/([0-9]) ([0-9])/=>->(i,g){ g[1].to_i+g[2].to_i}, /[0-
 Replace is a shorthand for singular **rules** replacement. It can be used to achieve many things, for example dividing melody to separate parts:
 
 ```
-melody = "|:q0 1 2 0:|:q 2 3 h4:|@:e4 5 4 3 q2 0:|:q0 _4 ^h0:@|"
-z1 melody, synth: :dsaw, replace: {"2"=>"r","4"=>"r","5"=>"r"}
-z2 melody, synth: :blade, replace: {"1"=>"r","3"=>"r","0"=>"r"}
+melody = "[:q 0 1 2 0:][:q 2 3 h4:]"
+z1 melody, synth: :dsaw, replace: {"1"=>"r","4"=>"r"}
+z2 melody, synth: :chiplead, replace: {"0"=>"r","2"=>"r","4"=>"r"}
 ```
 
 ## Markov chains and automata rules
@@ -96,7 +96,7 @@ Markov chains can also be created using the **rules** that will produce next set
 
 This type of rules can be played in a loop, for example:
 ```
-z1 "q1", seed: 1, rules: {
+z1 "q 1", seed: 1, rules: {
   "1"=>"2",
   "2"=>"3",
   "3"=>"[1,2]"
@@ -111,7 +111,7 @@ Example with reset:
 ```
 use_synth :chipbass
 
-z1 "q0 1 e2 3 4 5", reset: true, seed: 3, rules: {
+z1 "q 0 1 e 2 3 4 5", reset: true, seed: 3, rules: {
   "0"=>"[1,3]",
   "1"=>"[0,4]",
   "2"=>"4",

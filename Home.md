@@ -1,6 +1,6 @@
 Welcome to the Ziffers wiki!
 
-Ziffers is a live musical notation influenced by [traditional musical notation](https://en.wikipedia.org/wiki/Musical_notation), [musical set theory](https://en.wikipedia.org/wiki/Set_theory_(music)), [numbered musical notation](https://en.wikipedia.org/wiki/Numbered_musical_notation), [music macro language](https://en.wikipedia.org/wiki/Music_Macro_Language), [abcnotation](http://abcnotation.com/) and other notations used in different [live coding languages](https://en.wikipedia.org/wiki/Live_coding).
+Ziffers is a generative musical notation and library for algorithmic composition influenced by [numbered musical notation](https://en.wikipedia.org/wiki/Numbered_musical_notation), [musical set theory](https://en.wikipedia.org/wiki/Set_theory_(music)), [music macro language](https://en.wikipedia.org/wiki/Music_Macro_Language), [abcnotation](http://abcnotation.com/) and other notations used in different [live coding languages](https://en.wikipedia.org/wiki/Live_coding).
 
 Ziffers uses [integer notation](https://en.wikipedia.org/wiki/Pitch_class#Integer_notation) (0-9TE) to represent notes in some scale, a set of characters to the define the rhythm and [roman numerals](https://en.wikipedia.org/wiki/Roman_numeral_analysis) (in lower case) to define chords. See **Notation** for more details.
 
