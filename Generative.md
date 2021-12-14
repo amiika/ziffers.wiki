@@ -77,6 +77,8 @@ Random decimals can be used to define random note lengths or parameter values:
 z1 "(0.1,0.25) 1"
 # Set release to random between 0.1-2.0 and note length between 0.1-1.0
 z2 "R<(0.1,2.0)> (0.1,1.0) 0..3"
+# Random slide length
+z3 "q ~<(0.01,1.0)>0123"
 ```
 
 ## Sequences / Pitch sets
