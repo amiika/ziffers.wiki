@@ -37,3 +37,5 @@
 # Help
 
 [Issues](Issues)
+
+[Contributions](Contributions)
