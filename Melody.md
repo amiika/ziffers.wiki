@@ -135,7 +135,7 @@ To create higher notes during the melody you can use ^ which makes the note go o
 
 Use _ to change the octave one step lower.
 
-Octave changes can be grouped to single notes or applied to all consecutive notes, meaning after using ^ you have to use _ to come back to the original octave, for example:  
+Octave changes can be grouped to single notes or applied to all consecutive notes, meaning after using ^ you have to use _ to come back to the original octave, for example:
 
 ```
 zplay "q 0 1 2 ^^ 0 1 2 _ 0 1 2 _ 0 1 2" # Change octave for consecutive notes
@@ -158,7 +158,7 @@ zplay "q 0 -3 h0"
 zplay "0 _4 h0"
 ```
 
-# Escaping degrees using =
+# Escaping degrees using = or =()
 
 In some cases it might be easier to escape the digits that require more characters than one. To do this you can use the **=** character.
 

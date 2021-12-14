@@ -68,6 +68,17 @@ zplay "((10,50);(100,1000))" # Generates random set from random numbers
 zplay "([2,4,6],[7,8,12])" # Generates random number between numbers picked from a spesific set of numbers
 ```
 
+## Random decimal
+
+Random decimals can be used to define random note lengths or parameter values:
+
+```
+# Random note length between 0.1 and 0.25
+z1 "(0.1,0.25) 1"
+# Set release to random between 0.1-2.0 and note length between 0.1-1.0
+z2 "R<(0.1,2.0)> (0.1,1.0) 0..3"
+```
+
 ## Sequences / Pitch sets
 Create sequences of pitches using **s..e** notation. Alternatively sequences can also be parsed as splitted integers **s;;e** or chords **s::e**.
 ```
@@ -113,7 +124,7 @@ z1 " {: (1,4)..[5,6,7] :3}~<qeeq>" # Create random range between randomized valu
 
 # Sets
 
-Ziffers sets are ordered sequences of pitch classes denoted using **{ }** characters. Sets can be created, modified and combined with other sets using operators.  
+Ziffers sets are ordered sequences of pitch classes denoted using **{ }** characters. Sets can be created, modified and combined with other sets using operators.
 
 # Operators
 
@@ -194,7 +205,7 @@ zplay "{1..9+2}+1*2<qeq>" # Note lengths can be combined with any operations in 
 
 **{: :} = do n-times**
 ```
-zplay "{: 1..3 :}" # Create sequence 2 times  
+zplay "{: 1..3 :}" # Create sequence 2 times
 
 zplay "{: 1..3 (4,6) :3}~ # Create sequence add random number and randomize order 3 times
 

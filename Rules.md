@@ -21,18 +21,18 @@ rules: {
 }, gen: 6, scale: :blues_major
 ```
 
-Key can be string or regular expression that represents the string to be matched and replaced. You can feed back the matched string with $ or ${1-9} if using regexp groups. Use single quotes to evaluate the calculations:
+Key can be string or regular expression that represents the string to be matched and replaced. You can feed back the matched string with $ or ${1-9} if using regexp groups. Use evaluate syntax **=(...)**  to evaluate mathematical expressions:
 
 ```
-zplay "1", rules: {/(3)1/=>"q '$1+1'1'$1+2'",/[1-7]/=>"e313"}, gen: 4, parse_chords: false
+zplay "1", rules: {/(3)1/=>"q =($1+1) 1 =($1+2)",/[1-7]/=>"e313"}, gen: 4, parse_chords: false
 sleep 2
-zplay "123", rules: {/[1-9]/=>"'$*1' [e,q] '$*2'"}, gen: 4, parse_chords: false
+zplay "123", rules: {/[1-9]/=>"=($*1) [e,q] =($*2)"}, gen: 4, parse_chords: false
 ```
 
 Rules can also be combined with loops:
 ```
 z2 "q0", synth: :dull_bell, scale: :gong, rules: {
-  /e([0-6]) e([0-6])/ => "q'$1+2' q'$2+1'",
+  /e([0-6]) e([0-6])/ => "q=($1+2) q=($2+1)",
   /q([0-5]) q([0-5]) q([0-5])/ => "q(0,5)",
   /q[0-5]/ => "e0 e(2,4)"
 }
