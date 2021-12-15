@@ -131,15 +131,15 @@ Sharps and flats are not sticky so you have to use it every time before the note
 
 # Octave change ^ _ or <>
 
-Octave can be adjusted up by one using *^* or down by one using *_* for all the following notes. Alternatively octave can be changed directly to given value using *<>* for example *<1>* to adjust octave up by 1.
+Octave can be adjusted up by one using *^* or down by one using *_* for all the following notes. Alternatively octave can be changed directly to given value using *<>* for example *<1>* to change the octave to 1.
 
-Adjusted octave changes can be grouped to single notes, for example *_3* will only effect that given note.
+Single octave changes can be grouped to single notes or chords, for example *_3* will only effect that given note.
 
 Examples:
 ```
-zplay "q 0 1 2 ^ 0 ^ 1 2 _ 0 1 2 _ 0 1 2" # Adjust and sum octave for consecutive notes
-zplay "q 0 _4 0 ^1 1" # Change octave for single notes only
-zplay "q 0 <-1> 0 2 <0> 0 1" # Change octave explicitly to certain value
+zplay "q 0 1 2 ^ 0 ^ 1 2 _ 0 1 2 _ 0 1 2" # Sum octaves for all following notes
+zplay "q 0 _4 0 ^1 _1^3__2" # Change octave for single notes only
+zplay "q 0 <-1> 0 2 <0> 0 1" # Change octave explicitly to certain value for all following notes
 ```
 
 # Negative degrees
