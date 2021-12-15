@@ -129,17 +129,17 @@ zplay "q 1 h r 2", key: :d
 
 Sharps and flats are not sticky so you have to use it every time before the note number. For example in key of C: \#0 = C#
 
-# Octave change ^ _
+# Octave change ^ _ or <>
 
-To create higher notes during the melody you can use ^ which makes the note go one octave higher, for example ^0 is same as 7 in the major scale.
+Octave can be adjusted up by one using *^* or down by one using *_* for all the following notes. Alternatively octave can be changed directly to given value using *<>* for example *<1>* to adjust octave up by 1.
 
-Use _ to change the octave one step lower.
+Adjusted octave changes can be grouped to single notes, for example *_3* will only effect that given note.
 
-Octave changes can be grouped to single notes or applied to all consecutive notes, meaning after using ^ you have to use _ to come back to the original octave, for example:
-
+Examples:
 ```
-zplay "q 0 1 2 ^^ 0 1 2 _ 0 1 2 _ 0 1 2" # Change octave for consecutive notes
-zplay "q 0 _4 0" # Change octave in single note only
+zplay "q 0 1 2 ^ 0 ^ 1 2 _ 0 1 2 _ 0 1 2" # Adjust and sum octave for consecutive notes
+zplay "q 0 _4 0 ^1 1" # Change octave for single notes only
+zplay "q 0 <-1> 0 2 <0> 0 1" # Change octave explicitly to certain value
 ```
 
 # Negative degrees
