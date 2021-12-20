@@ -324,3 +324,31 @@ end
 
 z1 "q 0 1 2", order_transform: :foo, object_transform: :bar
 ```
+
+# Apply transformations
+
+All transformations (and all other parameters, amp, release etc.) can be applied to notes using **apply**:
+
+Apply to single note:
+```
+z1 "q 1 {1 5 2 0}~", synth: :rodeo, apply: [
+  {
+    on: 1,
+    synth: :hoover,
+    transpose: 1,
+    run: [
+      {with_fx: :ixi_techno, phase: ->(){rrand(0.1,1.0)} }
+    ]
+  }
+]
+```
+
+Apply to range of notes:
+```
+z1 "q 1 5 2 0", synth: :pluck, apply: [
+  {
+    on: 3..4,
+    transpose: ->(){rrand_i(-3,4)},
+  }
+]
+```

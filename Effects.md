@@ -123,13 +123,13 @@ zplay "|h 1 2 3 4 | 4 3 2 1|", run: [
 ]
 ```
 
-Effects can also be applied to samples using **run_each**:
+Effects can also be applied to samples using **run**:
 ```
 z1 "B K (B B) K",
   run: [{with_bpm: 120}],
   use: {
     B: :bd_fat,
-    K: { sample: :drum_snare_soft, run_each: [{with_fx: :echo}] }
+    K: { sample: :drum_snare_soft, run: [{with_fx: :echo}] }
   }
 ```
 
@@ -140,13 +140,13 @@ z1 "B K (B B) K",
 use: {
   B: :bd_fat,
   K: { sample: :drum_snare_soft },
-  run_each: [{with_fx: :echo}]
+  run: [{with_fx: :echo}]
 }
 ```
 
 ## Adjusting Effects
 
-Effects can also be adjusted on the fly using ring or array. Rings can be used to create continuous change and arrays as fade in or fade out. Normally using **run** the adjusting happens at the start of the loop, alternatively **run_each** will adjust the parameters for each degree or sample.
+Effects can also be adjusted on the fly using ring or array. Rings can be used to create continuous change and arrays as fade in or fade out. Normally using **run** the adjusting happens at the start of the loop, alternatively **run_each** (or apply&run) will adjust the parameters for each degree or sample.
 
 ```
 # Phase parameter is adjusted at the start of the loop
@@ -170,9 +170,9 @@ Sample effects can also be adjusted:
 m = {
   K: { sample: :drum_heavy_kick, pan: [0,1,-1].ring},
   S: { sample: :drum_snare_soft, amp: [0.25,0.5,1.0,1.5,1.0,0.5].ring,
-       run_each: [{with_fx: :wobble, phase: zrange(:quint,0.1,5.0,10).ring.mirror}] },
+       run: [{with_fx: :wobble, phase: zrange(:quint,0.1,5.0,10).ring.mirror}] },
   H: { sample: :drum_cymbal_closed, pan: zrange(:sine,-1,1,20).ring.mirror,
-       run_each: [{with_fx: :ixi_techno, phase: ->(){rrand 0.01,0.1}}] },
+       run: [{with_fx: :ixi_techno, phase: ->(){rrand 0.01,0.1}}] },
   O: { sample: :drum_cymbal_open, amp: ->(){rrand 0.5, 2.0}}
 }
 
