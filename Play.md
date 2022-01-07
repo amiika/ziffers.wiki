@@ -173,7 +173,7 @@ h0 q 0 _ 6 h 5 4 5 3 q 5 6 h ^0 4 ^ 0 0 1 1 w. _4 h 0 h. _ 3 q 3 h 1 q 2 3 h 4 5
 "
 ```
 
-Long pieces can be positioned on different lines using line breaks **\** (Ruby multiline operator and not part of ziffers syntax):
+Long pieces can be positioned on different lines using line breaks **\\** (Ruby multiline operator and not part of ziffers syntax):
 ```
 r
 [: q 2 2 1 0 | h _ 6 5 | q ^ 2 2 #3 #4 | h 5 #4 | q 5 ^ 0 q. _ 6 e 5 | w 5 :] \
