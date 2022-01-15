@@ -173,8 +173,9 @@ h0 q 0 _ 6 h 5 4 5 3 q 5 6 h ^0 4 ^ 0 0 1 1 w. _4 h 0 h. _ 3 q 3 h 1 q 2 3 h 4 5
 "
 ```
 
-Long pieces can be positioned on different lines using line breaks **\** (Ruby multiline operator and not part of ziffers syntax):
+Long pieces can be positioned on different lines using line breaks **\\** (Ruby multiline operator and not part of ziffers syntax):
 ```
+ziff "
 r
 [: q 2 2 1 0 | h _ 6 5 | q ^ 2 2 #3 #4 | h 5 #4 | q 5 ^ 0 q. _ 6 e 5 | w 5 :] \
 | q 2 2 3 2 | q. 1 e 0 h 0 | q 2 #3 4 2 | 5 4 h #3 | 2 q 2 2 | 1 0 h _ 6 | w 5 |
@@ -187,11 +188,11 @@ r
 
 [: e __ 5 6 q ^ 0 e _ 3 4 q 5 | 1 2 h 5 | e 5 6 q ^ 0 1 1 | #0 #1 h 2 | e 0 _ 6 q 5 ^ 2 _ 2 | w 5 :] \
 | q 5 #4 5 5 | h 4 5 | q 5 5 4 0 | 0 0 h 1 | 2 e 5 6 q ^ 0 | e _ 3 4 q 5 1 3 | w _ 5 |
+"
 ```
 
 Lines can be splitted into parts using **\\** and transformations etc. can be then applied to that part only.
 ```
-use_arg_bpm_scaling false
 use_bpm 30
 
 ziff "
@@ -220,6 +221,7 @@ Parameters can also be randomized using random **(n,n)** or random sequence synt
 Example:
 ```
 ziff "
+/ bpm: 30
 q {0..3}~ / release: (0.1,1.0)
 q 0 1 2 3 / release: (0.1..1.0)
 q 5 2 7 3 / amp: (0.1..0.5)%
