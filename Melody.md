@@ -131,15 +131,18 @@ Sharps and flats are not sticky so you have to use it every time before the note
 
 # Octave change ^ _ or <>
 
-Octave can be adjusted up by one using *^* or down by one using *_* for all the following notes. Alternatively octave can be changed directly to given value using *<>* for example *<1>* to change the octave to 1.
+Octave can be adjusted up by one using *^* or down by one using *_* for all the following notes. Octave can be reseted back to original using **,** in any order. Alternatively octave can be changed directly to given value using *<number>* for example *<1>* to change the octave to 1.
 
-Single octave changes can be grouped to single notes or chords, for example *_3* will only effect that given note.
+Single octave changes can be grouped to single notes or chords, for example *__3 3* will only effect that given note.
 
 Examples:
 ```
-zplay "q 0 1 2 ^ 0 ^ 1 2 _ 0 1 2 _ 0 1 2" # Sum octaves for all following notes
+zplay "q 0 1 2 ^ 0 ^^ 1 2 _ 0 1 2 __ 0 1 2" # Octaves changed for following notes
 zplay "q 0 _4 0 ^1 _1^3__2" # Change octave for single notes only
 zplay "q 0 <-1> 0 2 <0> 0 1" # Change octave explicitly to certain value for all following notes
+zplay "_A A ^A", A: :ambi_choir # Change pitch of the sample
+zplay "q 1 2 ^ 3 4 ^^ 0 ^ 4 3 , 2 1", octave: -1 # Staff octave is set to -1 and **,** resets to this default
+zplay "1 1__3^3 1<3>3<1>3" # Both syntaxes can be used with chords
 ```
 
 # Negative degrees
@@ -229,6 +232,24 @@ zplay "q C<0.1> 0 1 2 C<2.0> 0 1 2"
 zplay "q 0 3 5 L<minor> 0 3 5 "
 zplay "q 0 3 5 K<g3> 0 3 5 "
 zplay "q X0 123 5 3 2 X<0.5> 123 5 3 2"
+```
+
+# Accents or Dynamics
+
+**´** and **`** are a shorthands for doubling or halving the amp
+
+```
+zplay "0 `1 ´2 ``1 ´´2"
+zplay "X `H", X: :bd_boom, H: :drum_cymbal_closed, amp: 2.0 # Same as A<3.0>
+```
+
+# Staccato
+
+**'** is a shorthand for halving the release or schrinking the sample
+
+```
+zplay "h 0 '0 ''0 '''0"
+zplay "A 'A ''A '''A", A: :ambi_choir
 ```
 
 # Slide
