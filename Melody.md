@@ -18,6 +18,21 @@ zplay "0 1 2 3 4 5 6 7 8 9 T E", scale: :chromatic
 zplay "0 023 3 468", key: :d, scale: :minor
 ```
 
+# Scales
+
+Ziffers supports all the scales defined in Sonic Pi. See list of supported scales in Sonic Pi's help or directly from the [source](https://www.rubydoc.info/github/samaaron/sonic-pi/SonicPi/Scale).
+
+Custom scales are also supported (via nasty monkeypatch). Scale is generated from the array of integers or floats represeting the steps in the scale.
+
+Examples:
+
+```
+zplay "q 0 1 2 3"
+zplay "q 0 1 2 3", scale: :minor # Scale from the Sonic pi
+zplay "q 0 1 2 3", scale: :jiao # Another one
+zplay "q 0 1 2 3", scale: [1,2,1.234,2] # Custom scale via monkeypatch
+```
+
 # Note lengths
 
 Default note length is a whole note **w**, meaning 1 beat of sleep after the note is played. Note lengths can be changed with characters, list notation or Z notation.
@@ -128,6 +143,15 @@ zplay "q 1 h r 2", key: :d
 - **\#** is sharp
 
 Sharps and flats are not sticky so you have to use it every time before the note number. For example in key of C: \#0 = C#
+
+# Microtonality
+
+Microtonality is supported either by creating custom scales or by using escaped decimal notation within the given scale and key
+
+```
+zplay "q 0 3 2 5 3 6", key: 59.34, scale: [0.3,0.12,1.234,2.2], synth: :kalimba # Custom microtonal key and scale
+zplay "q {: =(0.1,2.9) =(3.1,6.9) :30}", key: :D, scale: :minor, synth: :kalimba # Microtonal melody within given key and scale
+```
 
 # Octave change ^ _ or <>
 
