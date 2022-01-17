@@ -141,6 +141,19 @@ samples = {
 z1 breakbeat, use: samples
 ```
 
+# Calling methods
+
+Methods can be called with zplay using **:method_name** syntax. Methods calls are timed just as any other sample or play events.
+
+Example:
+```
+define :foo do
+  sample :perc_impact1
+end
+
+zplay "[: q 0 :foo :3] 7"
+```
+
 # Multistaff syntax: ziff method (Beta version - still unstable)
 
 Ziff method is the ultimate playground for fooling around with multiple simultanious melodies. Evertyhing is packed in single string where each row is parsed as a separate **zloop** thread that are played simultaniously. Exception to the rule are empty or parameter rows which are passed to the rows below.
