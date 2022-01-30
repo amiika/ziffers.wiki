@@ -154,7 +154,17 @@ end
 zplay "[: q 0 :foo :3] 7"
 ```
 
-# Multistaff syntax: ziff method (Beta version - still unstable)
+# Skipping notes
+
+Notes can be skipped using **#**. Note that **#** is interpreted as comment/skip only if there is space after the sign.
+
+Example:
+```
+zplay "|q 2 3 |# q 1 2 | e 4 2 |" # Skips the whole measure
+zplay "| 2 3 |q # 1 # 2 | e 4 2 |" # Skips the notes in between of #
+```
+
+# Multistaff syntax: ziff & ziffers
 
 Ziff method is the ultimate playground for fooling around with multiple simultanious melodies. Evertyhing is packed in single string where each row is parsed as a separate **zloop** thread that are played simultaniously. Exception to the rule are empty or parameter rows which are passed to the rows below.
 
@@ -167,11 +177,10 @@ Examples (Christmas edition):
 ```
 ziff "
 / synth: :pretty_bell
-r
-[: q 2 2 2 4 q. 4 e 3 h 2 q 2 1 2 4 q. 2 e 1 h 0 :] [: 4 e 5 4 3 2 h 3 e 4 3 2 1 h 2 e 3 2 1 0 q. 1 e _ 4 h 4 q , 0 1 2 3 h 2 1 :]
-[: q 0 0 _ 6 6 , 1 _ 6 h , 0 q 0 _ 6 , 0 0 0 _ 6 h , 0 :] [: q 0 e 2 1 h 0 q 0 e 1 0 h _ 6 q 6 e , 0 _ 6 h 5 q. 4 e 4 h 4 q 4 6 , 0 0 h 0 _ 6 :]
-[: q 4 4 4 4 5 4 h 4 q 4 4 4 4 q. 4 e 3 h 2  :] [: h 2 5 5 4 4 3 q 1 0 h _ 6 q 6 , 4 4 5 h 4 4 :] / octave: -1,
-[: q 0 0 2 2 1 _ 4 h , 0 q 0 _ 4 , 0 _ 2 4 4 h , 0 :] [: h 0 q _ 5 , 0 h 1 q _ 4 6 h , 0 q _ 3 5 6 r 4 r 2 4 r 3 h 0 4 :] / octave: -1
+[:q 2 2 2 4 q. 4 e 3 h 2 q 2 1 2 4 q. 2 e 1 h 0 :] [: 4 e 5 4 3 2 h 3 e 4 3 2 1 h 2 e 3 2 1 0 q. 1 e _ 4 h 4 q ^ 0 1 2 3 h 2 1 :]
+[: q 0 0 _ 6 6 ^ 1 _ 6 h ^ 0 q 0 _ 6 ^ 0 0 0 _ 6 h ^ 0 :] [: q 0 e 2 1 h 0 q 0 e 1 0 h _ 6 q 6 e ^ 0 _ 6 h 5 q. 4 e 4 h 4 q 4 6 ^ 0 0 h 0 _ 6 :]
+[: q 4 4 4 4 5 4 h 4 q 4 4 4 4 q. 4 e 3 h 2  :] [: h 2 5 5 4 4 3 q 1 0 h _ 6 q 6 ^ 4 4 5 h 4 4 :] / octave: -1,
+[: q 0 0 2 2 1 _ 4 h ^ 0 q 0 _ 4 ^ 0 _ 2 4 4 h ^ 0 :] [: h 0 q _ 5 ^ 0 h 1 q _ 4 6 h ^ 0 q _ 3 5 6 r 4 r 2 4 r 3 h 0 4 :] / octave: -1
 "
 ```
 
@@ -180,9 +189,9 @@ ziff "
 / synth: :kalimba
 h H X / X: :bd_808, H: {sample: :drum_cowbell, amp: 0.025}
 h0 h. 2 q 2 h 1 0 3 3 2 1 2 4 4 #3 w. 4 h 2 h. 5 q 4 h 3 2 1 0 _6 2 1 0 0 _6 w. 0 / octave: 1
-h4 h. ^ 0 q 0 h _ 6 5 q 5 6 , 0 1 h 0 _ 6 4 q 6 , 0 h 1 1 _6 1 0 0 h. 0 q 0 h 0 0 _ 1 q 2 3 h 4 4 6 5 5 4 w. 4
+h4 h. ^ 0 q 0 h _ 6 5 q 5 6 ^ 0 1 h 0 _ 6 4 q 6 ^ 0 h 1 1 _6 1 0 0 h. 0 q 0 h 0 0 _ 1 q 2 3 h 4 4 6 5 5 4 w. 4
 h2 h. 4 q 4 h 4 q 5 4 h 3 5 4 4 2 q 4 5 h 5 5 4 6 5 4 h. 3 q 4 h 3 4 _6 0 1 2 q 4 3 h 2 3 q 4 3 w. 2
-h0 q 0 _ 6 h 5 4 5 3 q 5 6 h ^0 4 , 0 0 1 1 w. _4 h 0 h. _ 3 q 3 h 1 q 2 3 h 4 5 4 ^0 4 5 3 4 w. , 0
+h0 q 0 _ 6 h 5 4 5 3 q 5 6 h ^0 4 ^ 0 0 1 1 w. _4 h 0 h. _ 3 q 3 h 1 q 2 3 h 4 5 4 ^0 4 5 3 4 w. ^ 0
 "
 ```
 
@@ -190,42 +199,20 @@ Long pieces can be positioned on different lines using line breaks **\\** (Ruby 
 ```
 ziff "
 / synth: :piano
-r
-[: q 2 2 1 0 | h _ 6 5 | q , 2 2 #3 #4 | h 5 #4 | q 5 ^ 0 q. , 6 e 5 | w 5 :] \
-| q 2 2 3 2 | q. 1 e 0 h 0 | q 2 #3 4 2 | 5 4 h #3 | 2 q 2 2 | 1 0 h _ 6 | w 5 |
+|[: q 2 2 1 0  | h _ 6 5  | q 2 2 #3 #4  | h 5 #4  | q 5 ^ 0 q. _ 6 e 5  | w 5 :] | \
+| q 2 2 3 2  | q. 1 e 0 h 0  | q 2 #3 4 2  | q 5 4 h #3  | h 2 q 2 2  | q 1 0 h _ 6  | w _ 5  |
 
-[: q 0 e 0 _ 6 q 5 5 | 5 #4 h 2 | q 5 5 5 6 | 5 6 h 6 | q 5 , 2 h 1 | w 0 :] \
-| q _ 5 6 5 5 | h 6 5 | q 5 5 e 6 5 q 4 | , 0 _ 6 h 5 | 4 q 5 5 | 5 5 5 #4 | w 2 |
+/ synth: :blade
+|[: q 0 e 0 _ 6 q 5 5  | q _ 5 #4 h 2  | q _ 5 5 5 6  | q _ 5 6 h 6  | q _ 5 ^ 2 h 1  | w 0 :] | \
+| q _ 5 6 5 5  | h _ 6 5  | q _ 5 5 e 6 5 q 4  | q 0 _ 6 h 5  | h _ 4 q 5 5  | q _ 5 5 5 #4  | w _ 2  |
 
-[: q _ 5 4 3 2 | 3 e 2 1 h 0 | e 0 1 q 2 e 1 2 q 3 | 2 3 h 2 | q 2 5 h #4 | w 2 :] \
-| q 0 1 0 e 0 1 | h 2 2 | q 0 0 1 e 0 1 | q 2 2 1 0 | h _ 6 e , 0 1 q 2 | 1 2 3 e 2 1 | w 0 |
+/ synth: :kalimba
+|[: q _ 5 4 3 2  | q _ 3 e 2 1 h 0  | e _ 0 1 q 2 e 1 2 q 3  | q _ 2 3 h 2  | q _ 2 5 h #4  | w _ 2 :] | \
+| q _ 0 1 0 e 0 1  | h _ 2 2  | q _ 0 0 1 e 0 1  | q _ 2 2 1 0  | h __ 6 e ^ 0 1 q 2  | q _ 1 2 3 e 2 1  | w _ 0  |
 
-[: e __ 5 6 q _ 0 e __ 3 4 q 5 | 1 2 h 5 | e 5 6 q _ 0 1 1 | #0 #1 h 2 | e 0 __ 6 q 5 _ 2 __ 2 | w 5 :] \
-| q 5 #4 5 5 | h 4 5 | q 5 5 4 0 | 0 0 h 1 | 2 e 5 6 q _ 0 | e __ 3 4 q 5 1 3 | w __ 5 |
-"
-```
-
-Lines can be splitted into parts using **\\** and transformations etc. can be then applied to that part only.
-```
-use_bpm 30
-
-ziff "
-r
-/ synth: :kalimba, amp: 2.0
-[: q 2 2 1 0 | h _ 6 5 | q , 2 2 #3 #4 | h 5 #4 | q 5 ^ 0 q. , 6 e 5 | w 5 :] / retrograde: true \\
-| q 2 2 3 2 | q. 1 e 0 h 0 | q 2 #3 4 2 | 5 4 h #3 | 2 q 2 2 | 1 0 h _ 6 | w 5 |
-
-/ synth: :kalimba, amp: 2.0
-[: q 0 e 0 _ 6 q 5 5 | 5 #4 h 2 | q 5 5 5 6 | 5 6 h 6 | q 5 , 2 h 1 | w 0 :] \
-| q _ 5 6 5 5 | h 6 5 | q 5 5 e 6 5 q 4 | , 0 _ 6 h 5 | 4 q 5 5 | 5 5 5 #4 | w 2 |
-
-/ synth: :dull_bell, amp: 0.1
-[: q _ 5 4 3 2 | 3 e 2 1 h 0 | e 0 1 q 2 e 1 2 q 3 | 2 3 h 2 | q 2 5 h #4 | w 2 :] \
-| q 0 1 0 e 0 1 | h 2 2 | q 0 0 1 e 0 1 | q 2 2 1 0 | h _ 6 e , 0 1 q 2 | 1 2 3 e 2 1 | w 0 |
-
-/ synth: :sine, attack: 0.1, release: 0.2, pulse_width: 0.1
-[: e __ 5 6 q _ 0 e __ 3 4 q 5 | 1 2 h 5 | e 5 6 q _ 0 1 1 | #0 #1 h 2 | e 0 __ 6 q 5 _ 2 __ 2 | w 5 :] \
-| q 5 #4 5 5 | h 4 5 | q 5 5 4 0 | 0 0 h 1 | 2 e 5 6 q _ 0 | e __ 3 4 q 5 1 3 | w __ 5 |
+/ synth: :pluck
+|[: e __ 5 6 q ^ 0 e _ 3 4 q 5  | q __ 1 2 h 5  | e __ 5 6 q ^ 0 1 1  | q _ #0 #1 h 2  | e _ 0 _ 6 q 5 ^ 2 _ 2  | w __ 5 :] | \
+| q __ 5 #4 5 5  | h __ 4 5  | q __ 5 5 4 0  | q __ 0 0 h 1  | h __ 2 e 5 6 q ^ 0  | e __ 3 4 q 5 1 3  | w ___ 5  |
 "
 ```
 
@@ -233,10 +220,111 @@ Parameters can also be randomized using random **(n,n)** or random sequence synt
 
 Example:
 ```
-ziff "
+ziffers "
 / bpm: 30
 q {0..3}~ / release: (0.1,1.0)
 q 0 1 2 3 / release: (0.1..1.0)
 q 5 2 7 3 / amp: (0.1..0.5)%
+"
+```
+
+# Tracker syntax
+
+Tracker syntax plays the measures in parallel and waits until all the measures in the row are finished. Bars (**|**) are used to separate the tracks.
+
+Example:
+```
+ztracker "
+/ synth: :piano, bpm: 30
+w r  | s 0 _ 2 1 2 0 2 1 2 ^ 0 _ 2 1 2 0 2 1 2  | e ___ 5 ^ 2 5 2 _ 5 ^ 2 5 2
+w r  | s 0 _ 3 2 3 0 3 2 3 ^ 0 _ 3 2 3 0 3 2 3  | e ___ 1 5 ^ 1 _ 5 1 5 ^ 1 _ 5
+w r  | s _ 6 1 0 1 _ 6 ^ 1 0 1 6 1 0 1 _ 6 ^ 1 0 1  | e ___ 4 ^ 1 4 1 _ 4 ^ 1 4 1
+w r  | s _ 6 2 1 2 0 2 1 2 6 2 1 2 0 2 1 2  | e __ 0 4 ^ 0 _ 4 0 4 ^ 0 _ 4
+w r  | s _ 5 3 2 3 0 3 2 3 5 3 2 3 0 3 2 3  | e ___ 3 ^ 0 3 0 _ 3 ^ 0 3 0
+w r  | s _ 6 3 2 3 1 3 2 3 6 3 2 3 1 3 2 3  | e ___ 6 ^ 3 6 3 _ 6 ^ 3 6 3
+w r  | s _ 6 5 #4 5 2 5 #4 5 6 5 #4 5 2 5 #4 5  | e ___ 2 6 ^ 2 _ 6 2 6 ^ 2 _ 6
+w r  | s 0 _ 5 #4 5 2 5 #4 5 ^ 0 _ 5 #4 5 6 5 #4 5  | e ___ 5 ^ 2 5 2 _ 5 ^ 2 5 2
+w r  | s 0 _ 2 1 2 0 2 1 2 ^ 0 _ 2 1 2 0 2 1 2  | e. ___ 5 s ^^ 0 e _ 6 ^ 0 e. __ 5 s ^^ 0 e _ 6 ^ 0
+w r  | s 0 _ 3 2 3 0 3 2 3 ^ 0 _ 3 2 3 0 3 2 3  | e. ___ 1 s ^ 3 e 2 3 e. _ 1 s ^ 3 e 2 3
+w r  | s _ 6 1 0 1 ^ 0 _ 1 0 1 6 1 0 1 5 1 0 1  | e. ___ 4 s ^ 6 e 5 6 e. _ 4 s ^ 6 e 5 6
+w r  | s _ 6 2 1 2 0 2 1 2 6 2 1 2 0 2 1 2  | e. ___ 0 s ^ 2 e 1 2 e. _ 0 s ^ 2 e 1 2
+w r  | s _ 5 3 2 3 0 3 2 3 5 3 2 3 0 3 2 3  | e. ___ 3 s ^ 5 e 4 5 e. _ 3 s ^ 5 e 4 5
+w r  | s _ 6 3 2 3 1 3 2 3 6 3 2 3 1 3 2 3  | e. ___ 6 s ^^ 1 e 0 1 e. __ 6 s ^^ 1 e 0 1
+w r  | s _ 6 5 #4 5 2 5 #4 5 6 5 #4 5 2 5 #4 5  | e. ___ 2 s ^ #4 e #3 #4 e. _ 2 s ^ #4 e #3 #4
+w r  | s 0 _ 5 #4 5 ^ #0 _ 5 4 5 ^ 1 _ 5 4 5 ^ 2 _ 5 4 5  | e. ___ 5 s ^ 2 q 5^#0 e. _ 5 s ^ 2 q 5^#0
+w r  | s 3 2 1 2 e 3 _ 5 #5 ^ 5 4 3  | e __ 1 5 s ^ 3 2 1 _ 5 e _ 4 ^ 1 s #5 5 4 1
+w r  | s 2 1 2 3 e 4 _ 4 5 ^ 4 3 2  | e __ 0 4 s ^ 2 1 0 _ 4 e _ 3 ^ 0 s 5 4 3 0
+w r  | s 1 0 _ #5 ^ 0 q 1 s 1 0 _ #5 ^ 0 q 1  | e ___ #5 ^ 3 s ^ 1 0 _ #5 3 e _ 4 ^ 3 s #5 5 4 1
+w r  | s 1 0 _ #5 ^ 0 1 _ 4 #4 ^ 3 q 2 e r 2  | e ___ 2 #5 ^1^4 #5 5 ^ 2 4^#0 2
+h. r e 4 t 4 3 4 3  | s 3 2 1 2 3 4 5 _ 5 e #5 ^ 5 q 4  | e __ 1 5 ^1^3 5 _ 4 ^ 1 4#5 1
+h. r e 3 t 3 2 3 2  | s 2 1 0 1 2 3 4 _ 4 e 5 ^ 4 q 3  | e __ 0 4 ^0^2 4 _ 3 ^ 0 35 0
+w r  | s 1 0 _ #5 ^ 0 e 1 _ 2 3 4 #5 ^ 1  | e ___ #5 ^ 3 #5^1 3 _ 4 ^ 1 4#5 1
+w r  | e #0 _ 4 #4 ^ 3 q 2 t r r s #0 1 2  | e ___ 2 #5 ^1^4 #5 5 ^ 2 4^#0 s 2 r
+w r  | s 5 4 3 2 3 4 5 1 e #5 5 4 3  | e __ 1 5 ^1^3 5 _ 4 ^ 1 4#5 1
+w r  | s 4 3 2 1 2 3 4 _ 4 e 5 ^ 4 3 2  | e __ 0 4 ^0^2 4 _ 3 ^ 0 35 0
+w r  | s 3 2 1 0 1 2 3 _ #5 e ^ 4 3 2 1  | e ___ #5 ^ 3 #5^1 3 _ 4 ^ 1 4#5 1
+w r  | e. #0 s #0 e 1 2 3 2 3 4  | e ___ 2 #5 ^1^4 #5 5 ^ 2 4^#0 2
+w r  | s 5 3 2 3 1 3 2 3 5 3 2 3 1 3 2 3  | s __ 1 5 ^ 1 2 _51 3 1 _ 5 1 5 ^ 1 2 _51 3 1 _ 5
+w r  | s #5 3 2 3 1 3 2 3 #5 3 2 3 1 3 2 3  | s ___ 4 ^ 1 4 5 14 #5 4 1 _ 4 ^ 1 4 5 14 #5 4 1
+w r  | s 4 2 1 2 0 2 1 2 4 2 1 2 0 2 1 2  | s __ 0 4 ^ 0 1 _40 2 0 _ 4 0 4 ^ 0 1 _40 2 0 _ 4
+w r  | s 5 3 2 3 0 3 2 3 5 3 2 3 0 3 2 3  | s ___ 3 ^ 0 3 4 03 5 3 0 _ 3 ^ 0 3 4 03 5 3 0
+w r  | s 3 1 0 1 _ #5 ^ 1 0 1 3 1 0 1 _ #5 ^ 1 0 1  | s ___ #5 ^ 3 #5 ^ 0 _3_#5 1 _ #5 3 _ #5 ^ 3 #5 ^ 0 _3_#5 1 _ #5 3
+w r  | s 4 1 0 1 _ #5 ^ 1 0 1 4 1 0 1 _ #5 ^ 1 0 1  | s ___ 4 ^ 1 4 5 14 #5 4 1 _ 4 ^ 1 4 5 14 #5 4 1
+w r  | s 4 2 1 2 _ #5 ^ 2 1 2 4 2 1 2 _ #5 ^ 2 1 2  | s ___ 2 #5 ^ 2 3 _#52 4 2 _ #5 2 #5 ^ 2 3 _#52 4 2 _ #5
+w r  | s 4 2 1 2 #0 2 1 2 3 2 1 2 4 2 1 2  | s ___ 5 ^ 2 5 6 25 ^ #0 _ 5 2 _ 5 ^ 2 5 6 25 ^ #0 _ 5 2
+w r  | s 5 3 2 3 1 3 2 3 5 3 2 3 4 3 2 3  | s __ 1 5 ^ 1 2 _51 3 1 _ 5 1 5 ^ 1 2 _51 3 1 _ 5
+w r  | s #5 3 2 3 1 3 2 3 #5 3 2 3 5 3 2 3  | s ___ 4 ^ 1 4 5 14 #5 4 1 _ 4 ^ 1 4 5 14 #5 4 1
+w r  | s 4 2 1 2 0 2 1 2 4 2 1 2 3 2 1 2  | s __ 0 4 ^ 0 1 _40 2 0 _ 4 0 4 ^ 0 1 _40 2 0 _ 4
+w r  | s 5 3 2 3 0 3 2 3 5 3 2 3 4 3 2 3  | s ___ 3 ^ 0 3 4 03 5 3 0 _ 3 ^ 0 3 4 03 5 3 0
+w r  | s 3 1 0 1 _ #5 ^ 1 0 1 3 1 0 1 _ #5 ^ 1 0 1  | s ___ #5 ^ 3 #5 ^ 0 _3_#5 1 _ #5 3 _ #5 ^ 3 #5 ^ 0 _3_#5 1 _ #5 3
+w r  | s 4 1 0 1 _ #5 ^ 1 0 1 4 1 0 1 3 1 0 1  | s ___ 4 ^ 1 4 5 14 #5 4 1 _ 4 ^ 1 4 5 14 #5 4 1
+w r  | s 2 1 #0 1 _ #5 ^ 1 #0 1 2 1 #0 1 3 1 #0 1  | s ___ 2 #5 ^ 2 3 _#52 4 2 _ #5 2 #5 ^ 2 3 _#52 4 2 _ #5
+w r  | s 2 _ 5 4 5 2 5 4 5 ^ 2 _ 5 4 5 2 5 4 5  | s ___ 5 ^ 2 5 6 25 ^ #0 _ 5 2 _ 5 ^ 2 5 6 25 ^ #0 _ 5 2
+w r  | s 1 _ 3 2 3 1 3 2 3 ^ 0 _ 2 1 2 _ 6 ^ 2 1 2  | s ___ 3 ^ 0 3 4 03 5 3 0 _ 2 6 ^ 2 #3 q _62#4
+w r  | s 0 _ 2 1 2 0 2 1 2 ^ 0 _ 2 1 2 0 2 1 2  | s ___ 5 ^ 2 5 6 25 ^ 0 _ 5 2 _ 5 ^ 2 5 6 25 ^ 0 _ 5 2
+w r  | s 0 _ 3 2 3 0 3 2 3 ^ 0 _ 3 2 3 0 3 2 3  | s ___ 1 5 ^ 1 2 _51 3 1 _ 5 1 5 ^ 1 2 _51 3 1 _ 5
+w r  | s _ 6 1 0 1 _ 6 ^ 1 0 1 6 1 0 1 _ 6 ^ 1 0 1  | s ___ 4 ^ 1 4 5 14 6 4 1 _ 4 ^ 1 4 5 14 6 4 1
+w r  | s _ 6 2 1 2 0 2 1 2 6 2 1 2 0 2 1 2  | s __ 0 4 ^ 0 1 _40 2 0 _ 4 0 4 ^ 0 1 _40 2 0 _ 4
+w r  | s _ 5 3 2 3 0 3 2 3 5 3 2 3 0 3 2 3  | s ___ 3 ^ 0 3 4 03 5 3 0 _ 3 ^ 0 3 4 03 5 3 0
+w r  | s _ 6 3 2 3 1 3 2 3 6 3 2 3 1 3 2 3  | s ___ 6 ^ 3 6 ^ 0 _3_6 1 _ 6 3 _ 6 ^ 3 6 ^ 0 _3_6 1 _ 6 3
+w r  | s _ 6 5 #4 5 2 5 #4 5 6 5 #4 5 2 5 #4 5  | s ___ 2 6 ^ 2 3 _62 #4 2 _ 6 2 6 ^ 2 3 _62 #4 2 _ 6
+w r  | s 0 _ 5 #4 5 2 5 #4 5 ^ 0 _ 5 #4 5 6 5 #4 5  | s ___ 5 ^ 2 5 6 25 ^ 0 _ 5 2 _ 5 ^ 2 5 6 25 ^ 0 _ 5 2
+w r  | s 0 _ 2 1 2 0 2 1 6 ^ 0 _ 2 1 6 ^ 0 _ 2 1 ^ 0  | s ___ 5 ^ 2 6 e ^ 0 s _ 6 5 2 _ 5 ^ 2 6 e ^ 0 s _ 6 5 2
+w r  | s 1 _ 3 2 3 1 3 2 6 ^ 1 _ 3 2 5 ^ 1 _ 3 2 4  | s ___ 1 5 ^ 2 e 3 s 2 1 _ 5 1 5 ^ 2 e 3 s 2 1 _ 5
+w r  | s 1 _ 1 0 1 ^ 0 _ 1 0 1 6 1 0 1 5 1 0 1  | s ___ 4 ^ 1 5 e 6 s 5 4 1 _ 4 ^ 1 5 e 6 s 5 4 1
+w r  | s _ 6 2 1 2 0 2 1 5 6 2 1 5 6 2 1 4  | s __ 0 4 ^ 1 e 2 s 1 0 _ 4 0 4 ^ 1 e 2 s 1 0 _ 4
+w r  | s _ 5 3 2 3 0 3 2 4 5 3 2 3 6 3 ^ 0 _ 3  | s ___ 3 ^ 0 4 e 5 s 4 3 0 _ 3 ^ 0 4 e 5 s 4 3 0
+w r  | s 1 _ 3 2 3 1 3 2 6 ^ 1 _ 3 2 5 ^ 0 _ 3 2 3  | s ___ 6 ^ 3 ^ 0 e 1 s 0 _ 6 3 _ 6 ^ 3 ^ 0 e 1 s 0 _ 6 3
+w r  | s _ 6 5 #4 5 5 5 #4 5 6 5 #4 5 ^ 0 _ 5 #4 5  | s ___ 2 6 ^ 3 e #4 s 3 2 _ 6 2 6 ^ 3 e #4 s 3 2 _ 6
+w r  | s _ 6 5 #4 5 2 5 #4 5 6 5 #4 5 2 5 #4 5  | s ___ 5 ^ 2 6 e ^ 0 s _ 6 5 2 _ 5 ^ 2 6 e ^ 0 s _ 6 5 2
+w r  | s __ 6 ^ 1 3 5 #4 3 2 3 6 #4 ^ 3 1 _ #4 3 2 3  | w ___2___#4__1
+w r  | s __ 5 ^ 0 2 #4 5 2 1 2 5 2 ^ 0 _ 5 ^ 2 0 _ 6 ^ 0  | w ___5__0__2
+w r  | s 3 1 #0 1 _ 5 ^ 1 #0 1 2 0 _ 6 ^ 0 _ 2 ^ 0 _ 6 ^ 0  | h ___6__1__3__#4 ___5__0__2
+w r  | q. _51 e 0 q. _#4_6 e _ 5  | h __2_0 __2__6_1
+w r  | w _0_5  | w ___5__2
+"
+```
+
+Tracker syntax can also be used to call methods from Sonic Pi:
+
+Example:
+```
+define :b do |*p|
+  sample :bd_boom, amp: p[0]
+end
+
+define :h do |*p|
+  sample :drum_cymbal_closed, amp: p[0]
+end
+
+define :z do |*p|
+  sample :drum_snare_soft, amp: p[0]
+end
+
+ztracker "
+q:b        | q :h
+e:b<5.0>   |
+[:b,:z<3>] | q :h
+q:b        | q :h<(0.5,2.0)>
 "
 ```

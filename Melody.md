@@ -153,20 +153,23 @@ zplay "q 0 3 2 5 3 6", key: 59.34, scale: [0.3,0.12,1.234,2.2], synth: :kalimba 
 zplay "q {: =(0.1,2.9) =(3.1,6.9) :30}", key: :D, scale: :minor, synth: :kalimba # Microtonal melody within given key and scale
 ```
 
-# Octave change ^ _ or <>
+# Octave change ^ _ or (oct)
 
-Octave can be adjusted up by one using *^* or down by one using *_* for all the following notes. Octave can be reseted back to original using **,** in any order. Alternatively octave can be changed directly to given value using *<number>* for example *<1>* to change the octave to 1.
+Octave can be adjusted up by one using *^* or down by one using *_* for all the following notes. Alternatively octave can be changed directly to given value using *(number)* for example *(1)* to change the octave to 1.
 
-Single octave changes can be grouped to single notes or chords, for example *__3 3* will only effect that given note.
+Single octave changes can be grouped to single notes or chords, for example *(2) _3 3* will first change octave to 2 and then next note's octave is set down by one.
+
+Octave is reseted automatically to default when measures are denoted with *|*.
 
 Examples:
 ```
 zplay "q 0 1 2 ^ 0 ^^ 1 2 _ 0 1 2 __ 0 1 2" # Octaves changed for following notes
 zplay "q 0 _4 0 ^1 _1^3__2" # Change octave for single notes only
-zplay "q 0 <-1> 0 2 <0> 0 1" # Change octave explicitly to certain value for all following notes
+zplay "q 0 (-1) 0 2 (0) 0 1" # Change octave explicitly to certain value for all following notes
 zplay "_A A ^A", A: :ambi_choir # Change pitch of the sample
-zplay "q 1 2 ^ 3 4 ^^ 0 ^ 4 3 , 2 1", octave: -1 # Staff octave is set to -1 and **,** resets to this default
-zplay "1 1__3^3 1<3>3<1>3" # Both syntaxes can be used with chords
+zplay "q 1 2 ^ 3 4 ^ 0 ^ 4 3 ___ 2 1", octave: -1 # Staff octave is set to -1
+zplay "1 1__3^3 1(3)3(1)3" # Both syntaxes can be used with chords
+zplay "|q _ 0 1 | 0 1 |" # Octaves (and durations) are reseted in each measure
 ```
 
 # Negative degrees
@@ -203,9 +206,27 @@ zplay " 1 #{rrand_i(1,6)} 3"
 end
 ```
 
-## Bars
+## Bars / Measures
 
-**|** Bars are just nice
+**|** Bars can be used to separate melody to array of measures. Measures also start in the default octave and note length, unless explictly stated otherwise.
+
+```
+a = zparse "| q _ 0 1 | 2 3 | 5 6 | 7 8 |"
+print a.measures # List of measures (List of lists)
+print a.measures[2].pcs # Pitch classes from given measure
+print a.hash_measures # Measures in hash format
+print a.group_measures(2) # Creates matrix of arrays [[[..],[..]],[[..],[..]]]
+```
+
+By separating measures you could then do transformations to given measures:
+```
+measures = a.measures
+zplay measures.flatten # Flatten the list for playing
+measures[0] = measures[0].retrograde
+measures[1] = measures[1].transpose(1)
+measures[3] = measures[3].inverse(2)
+zplay measures.flatten
+```
 
 # Repeats
 

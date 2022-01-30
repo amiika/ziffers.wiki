@@ -17,9 +17,10 @@ Examples using the scale:
 # * multiply the chord notes by octave
 # / take n notes from the scale
 zplay "i"   # Plays trichord, same as i/3
-zplay "i/1" # Plays root
-zplay "i/4" # Plays 7th chord
-zplay "i/5" # Plays 9th chord
+zplay "i+1" # Plays root
+zplay "i+4" # Plays 7th chord
+zplay "i+5" # Plays 9th chord
+zplay "i+24" # Plays chord in multiple octaves
 ```
 
 For using chord names see **Sonic Pi:s chord and chord_names** in help. Notice that current key is ignored if the chord_name is used. Define chord name using using **^** with the name.
