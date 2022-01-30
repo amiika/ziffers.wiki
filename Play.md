@@ -166,11 +166,9 @@ zplay "| 2 3 |q # 1 # 2 | e 4 2 |" # Skips the notes in between of #
 
 # Multistaff syntax: ziff & ziffers
 
-Ziff method is the ultimate playground for fooling around with multiple simultanious melodies. Evertyhing is packed in single string where each row is parsed as a separate **zloop** thread that are played simultaniously. Exception to the rule are empty or parameter rows which are passed to the rows below.
+Ziff method is the ultimate playground for fooling around with multiple simultanious melodies. 
 
-**/** symbol denotes a parameter sequence which is parsed to a Hash object which is then passed to a thread populated from the given row. Parameters can include any ziffers parameter including samples, transformations, rhythm, rules etc. etc. Everything that can be done using zloops / z1 etc. can be done with a row inside a string and **/**. Writing complex effects (with **run**) might not be convinient due to one line limit but can be done.
-
-Each generated thread is synced to the first row. Simplest way to create a metronome thread is just to put "r". Each modify to the set of rows is synced depending on the length of the first "metronome" row.
+**/** symbol denotes a parameter sequence which is parsed to a Hash object which is then passed to a thread populated from the given row. Parameters can include any ziffers parameter including samples, transformations, rhythm, rules etc. etc.
 
 Examples (Christmas edition):
 
