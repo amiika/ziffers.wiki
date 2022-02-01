@@ -79,7 +79,7 @@ Note lengths do not affect the sample length by default (Still ). Samples can be
 Examples:
 ```
 # Pitch based (default)
-zplay "[: q 4 4 3 e 4 5 | 0 1 2 1 2 2 4 5 | q 2 2 3 | e 4 5 6 4 5 3 4 2 3 2 :]", sample: :guit_e_fifths, start: 0.2, finish: 0.25, amp: 3
+zplay "[: q 4 4 3 e 4 5 | q 0 1 2 1 2 2 4 5 | q 2 2 3 | e 4 5 6 4 5 3 4 2 3 2 :]", sample: :guit_e_fifths, start: 0.2, finish: 0.25, amp: 3
 
 # Pitch vs. rate based sound different on different samples
 
@@ -129,8 +129,9 @@ zplay "(B H) (B (H H)) (BK H) ((BK B) H)", B: 60, H: 70, K: 90, port: "loopmidi"
 
 Rhytmic patterns and samples can be defined and modified separately. Breakbeat example:
 ```
-breakbeat = "| q HB H | HS (H B) | (H B) (H B) | HS (H B)  |
-             |   HB H | HS H     | (H H) (r B) | HS (H H)  |"
+use_bpm 200
+breakbeat = "| HB H | HS (H B) | (H B) (H B) | HS (H B) |
+             | HB H | HS H     | (H H) (r B) | HS (H H) |"
 
 samples = {
   B: :bd_tek,

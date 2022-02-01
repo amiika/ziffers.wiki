@@ -48,7 +48,7 @@ Most common note length are:
 Note lengths can be defined for all following notes or for single notes by grouping the note lenght characters. For example note lengths in Blue bird song can be defined using characters **q** (Quarter notes) for most of the notes and **w** (Whole notes) by grouping the character with the specific note integer:
 
 ```
-zplay "|q 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | w4 | 4 3 2 1 | w0 |"
+zplay "|q 4 2 4 2 |q 4 5 4 2 |q 3 1 3 1 |q 3 4 3 1 |q 4 2 4 2 |q 4 5 4 2 | w4 |q 4 3 2 1 | w0 |"
 ```
 
 ## List of all note length characters
@@ -81,7 +81,7 @@ Note that **i**, **v** (chords), **r** (rest) and **b** (flat) are exceptions to
 Alternatively note lengths can be notated as decimals:
 
 ```
-zplay "0.25 4 2 4 2 | 4 5 4 2 | 3 1 3 1 | 3 4 3 1 | 4 2 4 2 | 4 5 4 2 | 1.0 4 |0.25 4 3 2 1 | 30.0 0"
+zplay "0.25 4 2 4 2 4 5 4 2 3 1 3 1 3 4 3 1 4 2 4 2 4 5 4 2 1.0 4 0.25 4 3 2 1 30.0 0"
 ```
 
 ## Ties
@@ -246,8 +246,8 @@ Use **< part ; part >** in repeats for alternative sections, like "[: 1 2 3 < 4 
 Alternative endings in ievan polkka:
 
 ```
-zplay "[: q 0 e0 e0 0 1 | 2 0 0 2 | < 1 -1 -1 1 | 2 0 h0 ; q.4 e3 2 1 | 2 0 h0 > :]"\
-      "[: 4 e4 e4 3 2 | 1 -1 -1 1| < 3 e3 e3 2 1 | 2 0 0 2 ; 3 e3 e3 2 1 | 2 0 h0 > :]", key: :g, scale: :minor
+zplay "[: q 0 e0 e0 0 1 | q 2 0 0 2 | < q 1 -1 -1 1 | q 2 0 h0  | ; | q.4 e3 q 2 1  | q 2 0 h0 > :] "\
+  "[: q 4 e4 e4 3 2 | q 1 -1 -1 1 | < q 3 e3 e3 2 1 | q 2 0 0 2 | ; | q 3 e3 e3 2 1 | q 2 0 h0 > :]", key: :g, scale: :minor
 ```
 
 # Control characters
