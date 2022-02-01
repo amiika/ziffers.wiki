@@ -21,7 +21,7 @@ zplay (a*2+b*2+c*2+d*2+b+e)*2
 
 Transformations can also be executed with cycle specific options using using **cycle** or by using lambdas:
 ```
-z1 "q 0 1 2 3", cycle: {on: 2, harmonize: 3 }
+z1 "q 0 1 2 3", cycle: {at: 2, harmonize: 3 }
 z2 "q 3 2 1 0", release:->(i){i%3} # i / first parameter is interpreted as the loop cycle
 ```
 
@@ -294,7 +294,7 @@ z1 "h K S (r K) S",
   K: :drum_heavy_kick,
   S: :drum_snare_soft,
 cycle: [
-  {on: 2, pattern: "h K (S K) (r K) S"}
+  {at: 2, pattern: "h K (S K) (r K) S"}
 ]
 ```
 
@@ -329,26 +329,42 @@ z1 "q 0 1 2", order_transform: :foo, object_transform: :bar
 
 All transformations (and all other parameters, amp, release etc.) can be applied to notes using **apply**:
 
-Apply to single note:
+Apply to a single note for multiple times:
 ```
-z1 "q 1 {1 5 2 0}~", synth: :rodeo, apply: [
+z1 "q 1 {1 5 2 0}~", synth: :rodeo, release: 0.1, apply: [
   {
-    on: 1,
-    synth: :hoover,
-    transpose: 1,
-    run: [
-      {with_fx: :ixi_techno, phase: ->(){rrand(0.1,1.0)} }
-    ]
+    at: 1,
+    release: 3.0,
+    synth: :fm,
+    transpose: -1,
+  },
+  {
+    at: 1,
+    with_fx: :ixi_techno,
+    phase: 0.9
   }
 ]
 ```
 
-Apply to range of notes:
+Apply to range of notes. Use lambas to randomize the values:
 ```
-z1 "q 1 5 2 0", synth: :pluck, apply: [
+z2 "q 1 5 2 0", synth: :pluck, apply: [
   {
-    on: 3..4,
-    transpose: ->(){rrand_i(-3,4)},
+    at: 3..4,
+    transpose: ->(){rrand_i(-1,4)},
   }
 ]
+```
+
+Apply can be combined with run effets (which affects all notes):
+```
+z3 "q 0 ^0 3 [2,5,7] 7", scale: :minor,
+  synth: :fm,
+  amp: 0.5,
+  cutoff: range(60,130,5).mirror,
+  res: 0.9,
+  release: 0.1,
+  run: {with_fx: :reverb, room: ->(){rand(1.0)}},
+  apply: {mod: 6, with_fx: :echo}
+
 ```

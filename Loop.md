@@ -98,21 +98,21 @@ Options and transformations can be applied only for certain runs of the loop. Us
 
 ```
 # This will do the retrograde for every other cycle of the loop
-z1 "q 0 2 1 3", cycle: { on: 2, retrograde: true }
+z1 "q 0 2 1 3", cycle: { at: 2, retrograde: true }
 
 # This set the loop length to 6 and do the inverse from 4 to 6.
-z2 "q 0 2 1 3", cycle: { on: 6, range: (4..6), invert: true }
+z2 "q 0 2 1 3", cycle: { at: 6, range: (4..6), invert: true }
 ```
 
 Parameters support lambdas which allows randomized values etc. for example:
 ```
-z1 "q 0 1 2 3 4", cycle: { on: 2, pan:->(){ rrand_i(-1,1) } }
+z1 "q 0 1 2 3 4", cycle: { at: 2, pan:->(){ rrand_i(-1,1) } }
 ```
 
 Multiple transformations can also be applied in an array:
 ```
 z1 "q 0 1 2", cycle: [
-  { on: 3, invert: true },
-  { on: 4, retrograde: true }
+  { at: 3, invert: true },
+  { at: 4, retrograde: true }
 ]
 ```
