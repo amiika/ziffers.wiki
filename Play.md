@@ -166,15 +166,14 @@ zplay "| 2 3 |q # 1 # 2 | e 4 2 |" # Skips the notes in between of #
 
 # Multistaff syntax: ziff & ziffers
 
-Ziff method is the ultimate playground for fooling around with multiple simultanious melodies. Evertyhing is packed in single string where each row is parsed as a separate **zloop** thread that are played simultaniously. Exception to the rule are empty or parameter rows which are passed to the rows below.
+**ziff** method is the ultimate playground for fooling around with multiple simultanious melodies. **ziffers** method does the same and also loops the content indefinitely.
 
-**/** symbol denotes a parameter sequence which is parsed to a Hash object which is then passed to a thread populated from the given row. Parameters can include any ziffers parameter including samples, transformations, rhythm, rules etc. etc. Everything that can be done using zloops / z1 etc. can be done with a row inside a string and **/**. Writing complex effects (with **run**) might not be convinient due to one line limit but can be done.
-
-Each generated thread is synced to the first row. Simplest way to create a metronome thread is just to put "r". Each modify to the set of rows is synced depending on the length of the first "metronome" row.
+**/** symbol denotes a parameter sequence which is parsed to a Hash object which is then passed to a thread populated from the given row. Parameters can include any ziffers parameter including samples, transformations, rhythm, rules etc. etc.
 
 Examples (Christmas edition):
 
 ```
+# Plays the rows as separate tracks
 ziff "
 / synth: :pretty_bell
 [:q 2 2 2 4 q. 4 e 3 h 2 q 2 1 2 4 q. 2 e 1 h 0 :] [: 4 e 5 4 3 2 h 3 e 4 3 2 1 h 2 e 3 2 1 0 q. 1 e _ 4 h 4 q ^ 0 1 2 3 h 2 1 :]
@@ -183,6 +182,8 @@ ziff "
 [: q 0 0 2 2 1 _ 4 h ^ 0 q 0 _ 4 ^ 0 _ 2 4 4 h ^ 0 :] [: h 0 q _ 5 ^ 0 h 1 q _ 4 6 h ^ 0 q _ 3 5 6 r 4 r 2 4 r 3 h 0 4 :] / octave: -1
 "
 ```
+
+Samples can be combines as well as any other ziffers syntax:
 
 ```
 ziff "
