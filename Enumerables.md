@@ -18,11 +18,17 @@ zplay pi, rhythm: "eeqq"*2+"h q q"*2+"q e e q q"*2 # This will take some time to
 zplay reverse_sum(589865754), parse_chords: false, rhythm: {0=>"q", 1=>"e",2=>"e",3=>"q",4=>"e",5=>"q",6=>"q", 7=>"q",8=>"e",9=>"q"}
 ```
 
-Enumerables can also be used as parallel loops:
+Enumerables can also be used as parallel loops. Here euler meets pi:
 ```
 r_map = {0=>"h", 1=>"q",2=>"q",3=>"h",4=>"w",5=>"q",6=>"q", 7=>"q",8=>"e",9=>"q"}
 z1 euler, rhythm: r_map , key: :c3, synth: :chiplead
 z2 pi, rhythm: r_map, key: :c3, synth: :chipbass
+```
+
+Or some very mathy jazz:
+```
+z1 bruijn, sleep: ->(i){i%rrand_i(3,6)==0 ? 0.25 : 0.5}, scale: :blues_major, synth: :tri, release: 0.15, attack: 0.1, decay: 0.1
+z2 sqr_walk, sleep: 0.5, key: :c2, synth: :bass_foundation
 ```
 
 ## Creating new enumerables
