@@ -320,7 +320,7 @@ Ziffers notation defaults to 0-based notation that is based on a musical set the
 Ziffers.set_degree_based true
 
 zplay "1 3 5 4 6 8"
-zplay "0 7" # Note that 0 is same as the last degree of the scale in this mode
+zplay "0 7" # Note that 0 means rest in degree based notation
 ```
 
 Degree based notation can be configured as a default, add this line to: "~/.sonic-pi/init.rb":
