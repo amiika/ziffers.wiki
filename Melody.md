@@ -18,6 +18,8 @@ zplay "0 1 2 3 4 5 6 7 8 9 T E", scale: :chromatic
 zplay "0 023 3 468", key: :d, scale: :minor
 ```
 
+Alternatively degree based notation 1-9 can be used. See [degree notation](# Alternative degree based notation).
+
 # Scales
 
 Ziffers supports all the scales defined in Sonic Pi. See list of supported scales in Sonic Pi's help or directly from the [source](https://www.rubydoc.info/github/samaaron/sonic-pi/SonicPi/Scale).
