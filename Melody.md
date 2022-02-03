@@ -18,6 +18,8 @@ zplay "0 1 2 3 4 5 6 7 8 9 T E", scale: :chromatic
 zplay "0 023 3 468", key: :d, scale: :minor
 ```
 
+Alternatively degree based notation 1-9 can be used. See [degree notation](#Alternative-degree-based-notation).
+
 # Scales
 
 Ziffers supports all the scales defined in Sonic Pi. See list of supported scales in Sonic Pi's help or directly from the [source](https://www.rubydoc.info/github/samaaron/sonic-pi/SonicPi/Scale).
@@ -318,7 +320,7 @@ Ziffers notation defaults to 0-based notation that is based on a musical set the
 Ziffers.set_degree_based true
 
 zplay "1 3 5 4 6 8"
-zplay "0 7" # Note that 0 is same as the last degree of the scale in this mode
+zplay "0 7" # Note that 0 means rest in degree based notation
 ```
 
 Degree based notation can be configured as a default, add this line to: "~/.sonic-pi/init.rb":
