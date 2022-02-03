@@ -72,6 +72,7 @@ zplay "|q 4 2 4 2 |q 4 5 4 2 |q 3 1 3 1 |q 3 4 3 1 |q 4 2 4 2 |q 4 5 4 2 | w4 |q
 - **g** = Thirty-second triplet = 40 ticks = 0,0208333 beat
 - **u** = Sixty-fourth = 30 ticks = 0.015625 beat
 - **j** = Sixty-fourth triplet = 20 ticks = 0,01041666 beat
+- **o** = Hundred twenty-eighth = 10 ticks = 0.005 beat
 - **z** = Zero = 0 ticks = 0 beat
 
 Note that **i**, **v** (chords), **r** (rest) and **b** (flat) are exceptions to a rule that all lower letters are note lengths!

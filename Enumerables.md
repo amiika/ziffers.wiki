@@ -14,9 +14,15 @@ Then consider a sequence of numbers **6 18 54 162 486 1458 4374**. These numbers
 
 Examples of combining rhythm with the number sequences:
 ```
-zplay pi, rhythm: "eeqq"*2+"h q q"*2+"q e e q q"*2
-
+zplay pi, rhythm: "eeqq"*2+"h q q"*2+"q e e q q"*2 # This will take some time to finish...
 zplay reverse_sum(589865754), parse_chords: false, rhythm: {0=>"q", 1=>"e",2=>"e",3=>"q",4=>"e",5=>"q",6=>"q", 7=>"q",8=>"e",9=>"q"}
+```
+
+Enumerables can also be used as parallel loops:
+```
+r_map = {0=>"h", 1=>"q",2=>"q",3=>"h",4=>"w",5=>"q",6=>"q", 7=>"q",8=>"e",9=>"q"}
+z1 euler, rhythm: r_map , key: :c3, synth: :chiplead
+z2 pi, rhythm: r_map, key: :c3, synth: :chipbass
 ```
 
 ## Creating new enumerables

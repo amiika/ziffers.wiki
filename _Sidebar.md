@@ -6,7 +6,7 @@
 
 # Notation
 
-[Melody](Melody)
+[Basic syntax](Melody)
 
 [Chords](Chords)
 
