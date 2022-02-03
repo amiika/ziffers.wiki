@@ -7,6 +7,15 @@ Ziffers.debug
 zplay "0 1 2 3", store: true, swap: ->(i){i}
 ```
 
+# zlog
+
+This logs in "~/.sonic-pi/log/ziffers.log" where the other Sonic Pi's logs usually are. Nice for debugging and exporting bigger stuff.
+
+```
+a = zparse 34567
+zlog(a) # Logs json array
+```
+
 # zarray
 
 Parses integer degree arrays to hash arrays
