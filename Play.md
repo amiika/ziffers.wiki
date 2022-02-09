@@ -7,11 +7,11 @@ use_synth :piano
 
 a = zparse "q 0 2 1 4"
 
-b = a.invert
+b = a.inverse
 
 c = a.retrograde
 
-d = a.invert.retrograde
+d = a.inverse.retrograde
 
 e = a.transpose -3
 
