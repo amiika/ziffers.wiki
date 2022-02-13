@@ -95,15 +95,23 @@ zplay "10::12" # Sequence: 10 11 12
 zplay "10;;12" # Sequence: 1 0 1 1 1 2
 ```
 
-**+ = Step**
+**Arithmetic sequences**
 ```
-zplay "0..6" # Seqeuence 0 1 2 3 4 5 6
-
 zplay "0..6+2" # Sequence: 0 2 4 6
 
-zplay "0..6*2" # Sequence: 0 2 4 6 8 10 12
+zplay "0..6+4" # Sequence: 0 4
+
+zplay "0..6*4 # Sequence: 0 4 8 12 16 20
+
+zplay "-3..4*3" # Sequence: -3 0 3 6
 
 zplay "q 100::200+8" # Sequence of chords: 100 108 116 124 132 140 148 156 164 172 180 188 196
+
+# Random arithmetic sequences
+z1 "a {0..3*(1,7)} h {(0,2)..2*(1,9)} a {0..3*(-7,-5)}", synth: :piano, key: :c4, scale: :minor
+
+# Real fun starts when the generated sequences are summed together as sets (sometimes called Slonimsky sets).
+zplay "q {0..4*3}+{2..-5*2}"
 ```
 
 Sequences, random numbers and random picks can with set syntax **{ }** to randomize or transform the set:
