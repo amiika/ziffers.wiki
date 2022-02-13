@@ -83,5 +83,5 @@ Same rhythm can also be defined as more re-usable rhythmic pattern. It is easier
 
 ```
 # 12 kick - 90 hihat
-zplay "[: q K H (K K) H :4]", K: 12, H: 90, port: "loopmidi", channel: 1
+zplay "[: q K H (K K) H :4]", K: 12, H: 90, midi: true, port: "loopmidi", channel: 1
 ```

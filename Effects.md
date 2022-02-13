@@ -7,11 +7,11 @@ zplay "q 0 1 2 3 4 5 6 7", fade: 1..0
 zplay "q 0 1 2 3 4 5 6 7", fade: 0.5..2
 ```
 
-To fade in a loop over longer period of time use **fade_in** to define how many loop rounds the fading takes:
+To fade in a loop over longer period of time use **fade_in** or **fade_out** to define how many loop rounds the fading takes. **fade** can be optionally used to define starting and ending point.
 
 ```
-z1 "q 0 2 1 3 5 4 6", fade: 0..1, fade_in: 2 # Loop fading in 2 rounds
-z2 "q 6 4 3 2 1 0 -1", fade: 1..0, fade_in: 2 # Loop fading out in 2 rounds
+z1 "q 0 2 1 3 5 4 6", fade_in: 2 # Loop fading in 2 rounds
+z2 "q 6 4 3 2 1 0 -1", fade_out: 2, fade: 2.0..0.25 # Loop fading out in 2 rounds. Starting from 2.0 to 0.25
 ```
 
 You can also use **fader** parameter to define type of fader (linear, cubic etc.). For different types of faders look at **zrange** method below. See **zrange** for different faders.
