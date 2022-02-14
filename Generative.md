@@ -238,7 +238,7 @@ z1 "q {0 1 2}((1,2)x-1)(x-[4,1,-1])" # Random polynomial functions
 z1 "q { (1,4) }(2x-1)+(2x-(4,6))+(x-(1,4))" # Multiple additive polynomial functions
 ```
 
-# Set transformations
+## Set transformations
 
 There are some quick and simple transformations that can be done with set notation in addition to **Transformations** you can do after the notation is parsed.
 
