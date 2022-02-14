@@ -103,6 +103,8 @@ zplay "0..6+4" # Sequence: 0 4
 
 zplay "0..6*4 # Sequence: 0 4 8 12 16 20
 
+zplay "0..4**2" # Geometric sequence: 1 2 4 8
+
 zplay "-3..4*3" # Sequence: -3 0 3 6
 
 zplay "q 100::200+8" # Sequence of chords: 100 108 116 124 132 140 148 156 164 172 180 188 196
@@ -159,7 +161,8 @@ Examples:
 
 Additionally there are support for different array operations, such as:
  **<>** [zip](https://ruby-doc.org/core-3.0.2/Array.html#method-i-zip)
- **<*>** [product](https://ruby-doc.org/core-3.0.2/Array.html#method-i-product)
+ **<*>** [pitch multiplication](https://en.wikipedia.org/wiki/Multiplication_(music))
+ **<+>** [product](https://ruby-doc.org/core-3.0.2/Array.html#method-i-product)
  **<&>** [intersection](https://ruby-doc.org/core-3.0.2/Array.html#method-i-intersection)
  **<|>** [union](https://ruby-doc.org/core-3.0.2/Array.html#method-i-union)
  **<->** [difference](https://ruby-doc.org/core-3.0.2/Array.html#method-i-difference)
@@ -168,7 +171,8 @@ Examples:
 
 ```
 zplay "{1 2 3}<>{3 6 3}" # Zip to sets
-zplay "{1 2 3}<*>{3 6 3}" # Product of two sets
+zplay "{1 2 3}<+>{3 6 3}" # Product of two sets
+zplay "{1 2 3}<*>{3 6 3}" # Two sets interval multiplication
 zplay "{1 2 3}<&>{3 6 3}" # Intersection of two sets
 zplay "{1 2 3}<|>{3 6 3}" # Union of two sets
 zplay "{1 2 3}<->{3 6 3}" # Difference of two sets
@@ -219,6 +223,31 @@ zplay "{: 1..3 :}" # Create sequence 2 times
 
 zplay "{: 1..3 (4,6) :3}~ # Create sequence add random number and randomize order 3 times
 
+```
+
+## Polynomial functions
+
+Set's can be transformed using polynomial functions. Each term of the polynomial function is added at the end of the set, for example: {n..n}(2x^2)(x+2)
+
+Examples:
+```
+zplay "q {0 1 2}(2x-1)" # Polynomial with one term
+zplay "q {0 1 2}(2x-1)(2x^2-4)" # Polynomial with two terms
+zplay "q {0 1 2}(2x)-(3x)" # Polynomial sets substracted
+z1 "q {0 1 2}((1,2)x-1)(x-[4,1,-1])" # Random polynomial functions
+z1 "q { (1,4) }(2x-1)+(2x-(4,6))+(x-(1,4))" # Multiple additive polynomial functions
+```
+
+# Set transformations
+
+There are some quick and simple transformations that can be done with set notation in addition to **Transformations** you can do after the notation is parsed.
+
+```
+zplay "{0 1 1 2}!" # ! Unique set: 0 1 2
+z1 "{1 2 3 4}@" # @ Reflect set. Nice for loops
+z1 "q {{-3..4}(3x+2)(3x^3)}$" # $ Splits generated integers 1432 -> 1 4 3 2
+z1 "q {{-3..4}(3x+2)(3x^3)}&" # $ Splits generated integers 1432 -> 1 4 3 2
+z1 "q {{-3..4}(3x+2)(3x^3)}$!" # Unique set and reflect can be combined with other transforms
 ```
 
 ## Variable assignation
