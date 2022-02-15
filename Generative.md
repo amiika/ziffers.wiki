@@ -231,13 +231,12 @@ Set's can be transformed using polynomial functions. Each term of the polynomial
 
 Examples:
 ```
-
 zplay "q {0 1 2}(2x-1)" # Polynomial with one term
 zplay "q {0 1 2}((2x-1)(2x^2-4))" # Polynomial with two terms
 zplay "q {0 1 2}((2x)-(3x))" # Polynomial sets substracted
 z1 "q {0 1 2}(((1,2)x-1)(x-[4,1,-1]))" # Random polynomial functions
 z1 "q { (1,4) }((2x-1)+(2x-(4,6))+(x-(1,4)))" # Multiple additive polynomial functions
-zplay "{0..10)(x-(1,7)) # Random polynomial function applied to range
+zplay "{0..10}(x-(1,7))" # Random polynomial function applied to range
 ```
 
 ## Conditional functions
@@ -246,10 +245,10 @@ Set's can also be transformed conditionally using alternating functions
 
 Examples:
 ```
-zplay "{(1,5}(x<2?4)"
+zplay "{(1,5)}(x<2?4)"
 zplay "{: (1,6) :5}(x>3?x+10)"
-zplay "{0..20}(x>7?(1,7):x+2)"
-zplay "{0..10)(x>3?x-(1,4):x+(1,4))
+zplay "{0..20}(x>7?x-(1,7):x+2)"
+zplay "{0..10}(x>3?x-(1,4):x+(1,4))"
 ```
 
 ## Set transformations
