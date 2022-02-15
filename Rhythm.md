@@ -26,17 +26,20 @@ z2 "{1..8}~", key: :c3, rhythm: "eeq"
 
 Custom lengths can be assigned to each note using lengths parameter. This can be useful in gerative melodies:
 
-## Schillinger resultants
-
-**:major**, **:minor**, **:secondary**
-
-**:third**, **:complementary**
-
 ```
 zplay "1 2 3", rhythm: {0=>"h",1=>"q",2=>"h",3=>"q",4=>"e",5=>"e",6=>"q",7=>"q",8=>"e"}
 ```
 
 TBD! Enumerable example.
+
+## Schillinger resultants
+
+TBD! Document schilliger rhythm
+
+**:major**, **:minor**, **:secondary**
+
+**:third**, **:complementary**
+
 
 ## Euclidean rhythm
 

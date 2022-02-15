@@ -14,7 +14,7 @@ z1 "q 0 2 1 3 5 4 6", fade_in: 2 # Loop fading in 2 rounds
 z2 "q 6 4 3 2 1 0 -1", fade_out: 2, fade: 2.0..0.25 # Loop fading out in 2 rounds. Starting from 2.0 to 0.25
 ```
 
-You can also use **fader** parameter to define type of fader (linear, cubic etc.). For different types of faders look at **zrange** method below. See **zrange** for different faders.
+You can also use **fader** parameter to define type of fader (linear, cubic etc.). For different types of faders look at **tweak** method below. See **tweak** for different faders.
 
 ```
 z1 "q 0 2 1 3 5 4 6", fade: 0..1, fade_in: 3, fader: :expo # Loop fading in 2 rounds
@@ -22,20 +22,20 @@ z1 "q 0 2 1 3 5 4 6", fade: 0..1, fade_in: 3, fader: :expo # Loop fading in 2 ro
 
 # Adjusting Parameters
 
-Parameters can be adjusted by defining range manually or using **zrange**. Ring can be used to continuously adjust some parameter like **pan**.
+Parameters can be adjusted by defining range manually or using **tweak**. Ring can be used to continuously adjust some parameter like **pan**.
 
 Examples:
 
 ```
 # Adjusting
-z1 "q 0 1 2 3 4 5 6 7", pan: zrange(:quint,-1,1,7).ring.mirror
-z1 "q 0 1 2 3 4 5 6 7", release: zrange(:quint,0.1,0.5,7).ring.mirror, synth: :piano
+z1 "q 0 1 2 3 4 5 6 7", pan: tweak(:quint,-1,1,7).ring.mirror
+z1 "q 0 1 2 3 4 5 6 7", release: tweak(:quint,0.1,0.5,7).ring.mirror, synth: :piano
 ```
 
 Adjust can be used to adjust any parameter:
 ```
-z1 "q 0 1 2 3 4 5 6 7", pan: zrange(:cubic,-1,1,10).ring
-z2 "q 0 1 2 3 4 5 6 7", amp: zrange(:expo,0,2,10).ring.mirror
+z1 "q 0 1 2 3 4 5 6 7", pan: tweak(:cubic,-1,1,10).ring
+z2 "q 0 1 2 3 4 5 6 7", amp: tweak(:expo,0,2,10).ring.mirror
 ```
 
 Note that adjust affects only current cycle of the loop (to avoid unwanted adjusting). Use **readjust: true** to run the adjust again.
@@ -55,9 +55,9 @@ z3 "q 0 1 3 2 4 5 6 7 8 9", retrograde: ->(i){ i%3==0} #
 
 TODO: Write all possible parameters here (loop_i, loop_n, etc.)
 
-# zrange
+# tweak
 
-**zrange** creates array that can be used in fading etc.
+**tweak** creates array that can be used in fading etc.
 
 Available easing / fading functions:
 
@@ -68,10 +68,10 @@ For visual aid see [easings.net](https://easings.net/).
 Examples:
 
 ```
-quad = (zrange :quad,-1,1,10).ring.mirror
-expo = (zrange :expo,0,10,30).ring.mirror
-sine = (zrange :cubic,0,30,100).ring.mirror
-quint = (zrange :quint,0,20,40).ring.mirror
+quad = (tweak :quad,-1,1,10).ring.mirror
+expo = (tweak :expo,0,10,30).ring.mirror
+sine = (tweak :cubic,0,30,100).ring.mirror
+quint = (tweak :quint,0,20,40).ring.mirror
 
 live_loop :beat do
   with_fx :pan, pan: quad.tick do
@@ -89,9 +89,9 @@ Sample options can also be adjusted separately:
 
 ```
 m = {
-  K: { sample: :drum_heavy_kick, amp: zrange(:linear,0,1,20), pan: [0,1,-1].ring},
+  K: { sample: :drum_heavy_kick, amp: tweak(:linear,0,1,20), pan: [0,1,-1].ring},
   S: { sample: :drum_snare_soft, amp: [0.25,0.5,1.0,1.5,1.0,0.5].ring },
-  H: { sample: :drum_cymbal_closed, amp: zrange(:sine,0,1,20), pan: zrange(:sine,-1,1,20).ring.mirror },
+  H: { sample: :drum_cymbal_closed, amp: tweak(:sine,0,1,20), pan: tweak(:sine,-1,1,20).ring.mirror },
   O: { sample: :drum_cymbal_open, amp: ->(){rrand 0.5, 2.0}}
 }
 
@@ -151,12 +151,12 @@ Effects can also be adjusted on the fly using ring or array. Rings can be used t
 ```
 # Phase parameter is adjusted at the start of the loop
 z1 "q 1 3 2 4", run: [
-  {with_fx: :ixi_techno, phase: zrange(:sine, 0.01,1.0,10).ring.mirror}
+  {with_fx: :ixi_techno, phase: tweak(:sine, 0.01,1.0,10).ring.mirror}
 ]
 
 # Phase parameter is adjusted for each degree in the melody
 z2 "e 0 1 2 3 4 5 6 7 8 7 6 5 4 3 2 1 0", run_each: [
-  {with_fx: :flanger, phase: zrange(:sine, 0.05,1.0,10).ring.mirror}
+  {with_fx: :flanger, phase: tweak(:sine, 0.05,1.0,10).ring.mirror}
 ]
 ```
 
@@ -170,8 +170,8 @@ Sample effects can also be adjusted:
 m = {
   K: { sample: :drum_heavy_kick, pan: [0,1,-1].ring},
   S: { sample: :drum_snare_soft, amp: [0.25,0.5,1.0,1.5,1.0,0.5].ring,
-       run: [{with_fx: :wobble, phase: zrange(:quint,0.1,5.0,10).ring.mirror}] },
-  H: { sample: :drum_cymbal_closed, pan: zrange(:sine,-1,1,20).ring.mirror,
+       run: [{with_fx: :wobble, phase: tweak(:quint,0.1,5.0,10).ring.mirror}] },
+  H: { sample: :drum_cymbal_closed, pan: tweak(:sine,-1,1,20).ring.mirror,
        run: [{with_fx: :ixi_techno, phase: ->(){rrand 0.01,0.1}}] },
   O: { sample: :drum_cymbal_open, amp: ->(){rrand 0.5, 2.0}}
 }

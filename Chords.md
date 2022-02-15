@@ -14,9 +14,7 @@ Chords can be customized by taking more notes from the scale or by using chord n
 
 Examples using the scale:
 ```
-# * multiply the chord notes by octave
-# / take n notes from the scale
-zplay "i"   # Plays trichord, same as i/3
+zplay "i"   # Plays trichord
 zplay "i+1" # Plays root
 zplay "i+4" # Plays 7th chord
 zplay "i+5" # Plays 9th chord
