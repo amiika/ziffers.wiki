@@ -258,9 +258,9 @@ There are some quick and simple transformations that can be done with set notati
 ```
 zplay "{0 1 1 2}!" # ! Unique set: 0 1 2
 z1 "{1 2 3 4}@" # @ Reflect set. Nice for loops
-z1 "q {{-3..4}(3x+2)(3x^3)}$" # $ Splits generated integers 1432 -> 1 4 3 2
-z1 "q {{-3..4}(3x+2)(3x^3)}&" # $ Splits generated integers 1432 -> 1 4 3 2
-z1 "q {{-3..4}(3x+2)(3x^3)}$!" # Unique set and reflect can be combined with other transforms
+z1 "q {{-3..4}((3x+2)(3x^3))}$" # $ Splits generated integers 1432 -> 1 4 3 2
+z1 "q {{-3..4}((3x+2)(3x^3))}&" # $ Splits generated integers 1432 -> 1 4 3 2
+z1 "q {{-3..4}((3x+2)(3x^3))}$!" # Unique set and reflect can be combined with other transforms
 ```
 
 ## Variable assignation
