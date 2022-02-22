@@ -4,12 +4,12 @@ Ziffers rule mechanism is L-system, Markov chain and regular expressions inspire
 
 Define transformation **rules** as hash object and use **gen** parameter to define amount of generations the rules are run against. Rules can also be used in a loop where current cycle is considered as generation.
 
-Matched values are defined as hash keys and replacements as hash value. For example:
+Matched values are defined as hash keys and replacements as hash value. Generative notation is processed for each generation by default. For example:
 ```
-zplay "q 1", rules: {"1"=>"1 3","3"=>"6 4 3 1"}, gen: 3
+zplay "q 1", rules: {"1"=>"1 3","3"=>"6 (2,7) 3 1"}, gen: 3
 ```
 
-Rules replaces everythins as a text, so you can use it with any Ziffers syntax like chords. Use debug to see the generated result. For example:
+Rules replaces everything as a text, so you can use it with any Ziffers syntax like chords. Roman numerals are part of generative notation (roman numeral generates chord in given key), which requires *stable: true* to be used. For stable generations the generative notation is processed only for the result. Use debug to see the generated generations. For example:
 ```
 Ziffers.debug
 
@@ -18,7 +18,18 @@ rules: {
   " i "=>" i^m7 iv ",
   " iv "=>" vii iii i ",
   " vii "=>" iv ii "
-}, gen: 6, scale: :blues_major
+}, gen: 6, scale: :blues_major, stable: true
+```
+
+It can be used to generate generative syntax, for example the most inefficient way to create random numbers between random numbers:
+```
+Ziffers.debug
+
+z1 "(1,7)",
+rules: {
+  "1"=>"(1,7)",
+  "8"=>"(1,7)"
+}, gen: 6, stable: true
 ```
 
 Key can be string or regular expression that represents the string to be matched and replaced. You can feed back the matched string with $ or ${1-9} if using regexp groups. Use evaluate syntax **=(...)**  to evaluate mathematical expressions:
@@ -29,7 +40,12 @@ sleep 2
 zplay "123", rules: {/[1-9]/=>"=($*1) [e,q] =($*2)"}, gen: 4, parse_chords: false
 ```
 
-Rules can also be combined with loops:
+Rules can also be combined with loops, for example:
+
+```
+z1 "q 0 1 e 2 3 q 1", rules: {"0"=>"1", "1"=>"3", "3"=>"(1,6)", /[0-9]/=>"3" }
+```
+
 ```
 z2 "q0", synth: :dull_bell, scale: :gong, rules: {
   /e([0-6]) e([0-6])/ => "q=($1+2) q=($2+1)",
@@ -42,6 +58,7 @@ z2 "q0", synth: :dull_bell, scale: :gong, rules: {
 
 Stochastic rules can be written using the ziffers **random syntax** or **variable syntax** to define different chance of replacement. This way you can vary the replaced matches when using alternative random seeds:
 ```
+zplay "q 1 2 3 4", rules: {"1"=>->(){rand<0.2 ? "2 1 3" : "1"},}, gen: 9
 zplay "q 1 2 3 4", rules: {"1"=>"<0.2%a={1..9}?6!=1>a"}, gen: 9
 zplay "q 1 2 3 4", rules: {/[1-7]/=>"<0.2%a={1..7}?!=$>a"}, gen: 3
 ```
@@ -80,6 +97,9 @@ This example adds following degrees together:
 z1 "9 8 7 6 5 4", rules: {/([0-9]) ([0-9])/=>->(i,g){ g[1].to_i+g[2].to_i}, /[0-9]/=>"$ 1 2"  }
 ```
 
+```
+z1 "q 0 1 e 2 3 q 1", rules: {"0"=>"1", "1"=>"3", "3"=>->(){rrand_i(1,5)}, /[0-9]/=>"3" }
+```
 ## Replace
 
 Replace is a shorthand for singular **rules** replacement. It can be used to achieve many things, for example dividing melody to separate parts:

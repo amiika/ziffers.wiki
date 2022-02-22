@@ -27,6 +27,7 @@ Examples using the chord names:
 ```
 zplay "i vi", chord_name: :dim
 zplay "i vi^dim"
+zplay "i^7*2" # Plays chord in 2 octaves
 zplay "i vi", chord_name: "m11+"
 zplay "i vi^m11+"
 zplay "i^maj*2" # Plays chord in two octaves

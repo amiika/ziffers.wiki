@@ -101,7 +101,7 @@ zplay "0..6+2" # Sequence: 0 2 4 6
 
 zplay "0..6+4" # Sequence: 0 4
 
-zplay "0..6*4 # Sequence: 0 4 8 12 16 20
+zplay "0..6*4" # Sequence: 0 4 8 12 16 20
 
 zplay "0..4**2" # Geometric sequence: 1 2 4 8
 
@@ -263,21 +263,16 @@ z1 "q {{-3..4}((3x+2)(3x^3))}&" # $ Splits generated integers 1432 -> 1 4 3 2
 z1 "q {{-3..4}((3x+2)(3x^3))}$!" # Unique set and reflect can be combined with other transforms
 ```
 
-## Variable assignation
+## Set assignation
 
-Ziffers notation can be assigned to a variable using <{variable_name}={ziffers}> notation. This allows you to assign larger piece in single character and create patterns using those variables.
-
-Variables can also be assigned with a chance using <{chance}%{variable_name}={ziffers}!={ziffers}> notation.
-
-Examples:
 ```
-zplay "<a=1234><b=321>abab"
+"A={1 2} A A A"
+```
 
-zplay "<a=(1..3)%s><b=(-2..1)%s>aabb"
+## Conditional assingments
 
-zplay "q<0.5%a=1><0.5%b=3><0.5%c=3>abc" # 50% chance to appear
-
-zplay "<0.5%p=q1234!=q4321>p" # 50% chance to be q1234 or q4321
+```
+zplay "{: (%>0.5?0:2) :10}" -> "0 2 0 0 0 2 0 2"
 ```
 
 # Post note
