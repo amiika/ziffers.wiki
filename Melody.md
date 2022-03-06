@@ -100,15 +100,12 @@ zplay "q 0 qe 2 3 4 qe 3 4"
 
 **.** for dotted notes. First dot increases the duration of the basic note by half of its original value. Second dot half of the half, third dot half of the half of the half ... and so on. For example dots added to Whole note "w." will change the duration to 1.5, second dot "w.." to 1.75, third dot to 1.875.
 
-## List notation
+## Subdivision
 
+Subdivision notation divides the previous note length to equal proportions and can be used to create complex patterns:
 ```
-zplay "(4 2 4 2) (4 5 4 2) (3 1 3 1) (3 4 3 1) (4 2 4 2) (4 5 4 2) 4 (4 3 2 1) 0"
-```
-
-List notation divides the previous note length to equal proportions and can be used to create complex patterns:
-```
-zplay "w (1 2 3 4) h (1 2 3 4) q (1 2 3 4) w (1 2(3 4)) h ( 1 ( 2 ( 3 ( 4 ))))"
+zplay "[4 2 4 2] [4 5 4 2] [3 1 3 1] [3 4 3 1] [4 2 4 2] [4 5 4 2] 4 [4 3 2 1] 0"
+zplay "w [1 2 3 4] h [1 2 3 4] q [1 2 3 4] w [1 2[3 4]] h [ 1 [ 2 [ 3 [ 4 ]]]]"
 ```
 
 ## Triplets
@@ -120,7 +117,7 @@ Triplets can be defined using note characters or by list notation, for example:
 zplay "q 2 6 a 1 3 2 q 5 1 a 4 3 2"
 
 # Triplets with list notation
-zplay "q 2 6 h (1 3 2) q 5 1 h (4 3 2)"
+zplay "q 2 6 h [1 3 2] q 5 1 h [4 3 2]"
 ```
 
 ## Parameters
@@ -129,6 +126,7 @@ Default note length can also be changed via parameter, for example:
 ```
 # Plays short e f g notes for 1 note per beat.
 zplay "1 2 3", release:0.25, sleep: 0.25
+zplay "1 2 3", release: [0.25,0.5], sleep: [0.25,0.5] # Alternate for each note
 ```
 
 # Rest or silence
@@ -149,11 +147,12 @@ Sharps and flats are not sticky so you have to use it every time before the note
 
 # Microtonality
 
-Microtonality is supported either by creating custom scales or by using escaped decimal notation within the given scale and key
+Microtonality is supported by creating custom scales
 
 ```
 zplay "q 0 3 2 5 3 6", key: 59.34, scale: [0.3,0.12,1.234,2.2], synth: :kalimba # Custom microtonal key and scale
-zplay "q {: =(0.1,2.9) =(3.1,6.9) :30}", key: :D, scale: :minor, synth: :kalimba # Microtonal melody within given key and scale
+zplay "q (: {(0.1,2.9)} {(3.1,6.9)} :30)", key: :D, scale: :minor, synth: :kalimba # Microtonal melody within given key and scale
+zplay "q {1.1 2.3 3.4}" # Multiple escaped microtonal pitches
 ```
 
 # Octave change ^ _ or (oct)
@@ -168,10 +167,10 @@ Examples:
 ```
 zplay "q 0 1 2 ^ 0 ^^ 1 2 _ 0 1 2 __ 0 1 2" # Octaves changed for following notes
 zplay "q 0 _4 0 ^1 _1^3__2" # Change octave for single notes only
-zplay "q 0 (-1) 0 2 (0) 0 1" # Change octave explicitly to certain value for all following notes
+zplay "q 0 <-1> 0 2 <0> 0 1" # Change octave explicitly to certain value for all following notes
 zplay "_A A ^A", A: :ambi_choir # Change pitch of the sample
 zplay "q 1 2 ^ 3 4 ^ 0 ^ 4 3 ___ 2 1", octave: -1 # Staff octave is set to -1
-zplay "1 1__3^3 1(3)3(1)3" # Both syntaxes can be used with chords
+zplay "1 1__3^3 1<3>3<1>3" # Both syntaxes can be used with chords
 zplay "|q _ 0 1 | 0 1 |" # Octaves (and durations) are reseted in each measure
 ```
 
@@ -191,21 +190,19 @@ zplay "q 0 -3 h0"
 zplay "0 _4 h0"
 ```
 
-# Escaping degrees using = or =()
+# Escaping degrees {...}
 
 In some cases it might be easier to escape the digits that require more characters than one. To do this you can use the **=** character.
 
-**=()** character evaluates mathematical operations, but usually its more convenient to use [ruby string interpolation](https://en.wikibooks.org/wiki/Ruby_Programming/Syntax/Literals#Interpolation) #{x+1} etc. which also allows variables/methods.
+**{12}** character evaluates mathematical operations, but usually its more convenient to use [ruby string interpolation](https://en.wikibooks.org/wiki/Ruby_Programming/Syntax/Literals#Interpolation) #{x+1} etc. which also allows variables/methods.
 
 ```
-zplay "=-10 =12 =24"
-zplay "=(1*1) =(2*2) =(3*3) =(4*4)"
-
-zplay " 1 #{rrand_i(1,6)} 3"
+zplay "{-10 12 24}" # Escape multiple pitches
+zplay "{1*1} {2*2} {3*3} {4*4}" # Escape and eval single pitches
 
 # Plays degrees [0, 0, 2, 3, 4, 6, 6, 9, 8, 12, 10, 15, 12, 18, 14, 21, 16, 24, 18, 27]
 10.times do |n|
-  zplay "=#{n*2} =#{n*3} "
+  zplay "{#{n*2}} {#{n*3}} "
 end
 ```
 

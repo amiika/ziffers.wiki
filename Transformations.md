@@ -8,11 +8,11 @@ use_synth :piano
 
 a = zparse "q 0 2 1 4"
 
-b = a.invert
+b = a.inverse
 
 c = a.retrograde
 
-d = a.invert.retrograde
+d = a.inverse.retrograde
 
 e = a.transpose -3
 
@@ -59,32 +59,14 @@ zplay "i 1 2 vi%-2 3 4", chord_sleep: 0, reverse: true
 zplay "0 1 2 3", reverse: true
 ```
 
-## Rotate
-
-Rotate the melody
-
-```
-zplay "0 1 2 3 4", rotate: 1
-zplay "0 1 2 3 4", rotate: -1
-z1 "0 1 2 3 4", store: true, rotate: 1
-```
-
 ## Swap
 
 Swap places of degrees (and notes) in a melody. Swap in
 
 ```
-zplay "0 1 2 3", swap: 1 # Creates 0 1 2 3
-zplay "0 1 2 3", swap: [1,3] # Creates 0 1 2 3
+zplay "0 1 2 3", swap: 1 # Creates 0 2 1 3
+zplay "0 1 2 3", swap: [1,3] # Creates 1 0 2 3
 z1 "0 1 2 3", store:true, swap: ->(i){i}
-```
-
-## Group by division
-
-Groups the melody using mod
-
-```
-z1 "q 0 1 2 3 4 5 6", division: 2
 ```
 
 ## Mirror
@@ -123,9 +105,9 @@ zplay "0 1 2 3 4 5", subset: 3
 zplay "0 1 2 3 4 5", subset: 1..2
 ```
 
-## Inject
+## Fuse
 
-Augments the melody by injecting intervals. Bit esoteric at the moment.
+Fuses two melodies together by injecting intervals from the given melody
 
 ```
 zplay "q 0 1", inject: "q 1 2 3 4"
@@ -290,7 +272,7 @@ z2 "q 0 1 2 3", sync: :z1, phase: 0.1 # Sleeps 0.1 before each cycle
 Played melody or rhythm can be changed in a loop by defining a new pattern:
 
 ```
-z1 "h K S (r K) S",
+z1 "h K S [r K] S",
   K: :drum_heavy_kick,
   S: :drum_snare_soft,
 cycle: [
@@ -331,7 +313,7 @@ All transformations (and all other parameters, amp, release etc.) can be applied
 
 Apply to a single note for multiple times:
 ```
-z1 "q 1 {1 5 2 0}~", synth: :rodeo, release: 0.1, apply: [
+z1 "q 1 (1 5 2 0)~", synth: :rodeo, release: 0.1, apply: [
   {
     at: 1,
     release: 3.0,

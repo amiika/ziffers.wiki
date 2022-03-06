@@ -4,11 +4,11 @@ zloop is just a shorthand for **live_loop** and can be played with the same para
 
 ```
 # Play same melody over and over again:
-m1 = zparse "q {1..7}~"
+m1 = zparse "q (1..7)~"
 z1 m1
 
 # Randomize melody every time loop ends
-z2 "q {1..7}~", transpose: -4
+z2 "q (1..7)~", transpose: -4
 ```
 
 To repeat the same melody you can also use **parse: true**, which will parse the given melody beforehand.
@@ -17,24 +17,24 @@ Other than being short and cool, **zloop** and **z0-20** also work with [transfo
 
 Example loops:
 ```
-zloop :bass, "(r D r (D D))", D: :bass_woodsy_c
-zloop :beat, "(B H (B B) H)", B: :drum_bass_soft, H: :drum_cymbal_closed, sync: :bass
+zloop :bass, "[r D r [D D]]", D: :bass_woodsy_c
+zloop :beat, "[B H [B B] H]", B: :drum_bass_soft, H: :drum_cymbal_closed, sync: :bass
 
 ```
 is equivalent to:
 ```
 live_loop :beat do
-  zplay "(r D r (D D))", D: :bass_woodsy_c
+  zplay "[r D r [D D]]", D: :bass_woodsy_c
 end
 
 live_loop :beat, sync: :beat do
-  zplay "(B H (B B) H)", B: :drum_bass_soft, H: :drum_cymbal_closed
+  zplay "[B H [B B] H]", B: :drum_bass_soft, H: :drum_cymbal_closed
 end
 ```
 
 Creating randomizing loop with seed:
 ```
-zloop :rnd, "q [1324,2435,4657] e {1..8}~", seed: 1, parse_chords: false
+zloop :rnd, "q [1324,2435,4657] e (1..8)~", seed: 1, parse_chords: false
 ```
 
 Loops can be stopped by commenting out the content like:
@@ -54,11 +54,11 @@ Example
 ```
 s = { B: :bd_fat, H: :drum_cymbal_closed, C: :bass_voxy_hit_c } # Predefined sample mappings
 
-zloop :beat, "q B H (B B) H", use: s # Named loop
+zloop :beat, "q B H [B B] H", use: s # Named loop
 
-z1 "q B H (B B) H", use: s # Predefined loop :z1
+z1 "q B H [B B] H", use: s # Predefined loop :z1
 
-z2 "(r (C C) r (C C) )", use: s # Predefined loop :z2
+z2 "[r [C C] r [C C] ]", use: s # Predefined loop :z2
 
 
 ```
@@ -71,7 +71,7 @@ Sync example:
 ```
 z1 "q 1 2 3 4"
 z2 "q 3 r 5 r", transpose: -7, synth: :fm, sync: :z1
-z3 "| h (BH r H) (H r BH) | (BS H S) (HB r (H H)) |", B: :drum_bass_hard, H: :drum_cymbal_closed, S: :drum_snare_soft, sync: :z1
+z3 "| h [BH r H] [H r BH] | [BS H S] [HB r [H H]] |", B: :drum_bass_hard, H: :drum_cymbal_closed, S: :drum_snare_soft, sync: :z1
 ```
 
 Cues can be assingned with characters assignation in the middle of the melody. This way other loops may wait for the cues and only play partial melody and wait for the next cue:

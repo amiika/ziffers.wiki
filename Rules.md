@@ -1,6 +1,6 @@
 # Rules
 
-Ziffers rule mechanism is L-system, Markov chain and regular expressions inspired string replacement algorithm. Rules can be used to generate fractal melodies, automatas or anything imaginable in terms of Ziffers syntax.
+Ziffers rule mechanism is a string replacement system inspired by L-System, Markov Chains and Regular expressions. Rules can be used to generate fractal melodies, automatas or anything imaginable in terms of Ziffers syntax.
 
 Define transformation **rules** as hash object and use **gen** parameter to define amount of generations the rules are run against. Rules can also be used in a loop where current cycle is considered as generation.
 
@@ -9,7 +9,7 @@ Matched values are defined as hash keys and replacements as hash value. Generati
 zplay "q 1", rules: {"1"=>"1 3","3"=>"6 (2,7) 3 1"}, gen: 3
 ```
 
-Rules replaces everything as a text, so you can use it with any Ziffers syntax like chords. Roman numerals are part of generative notation (roman numeral generates chord in given key), which requires *stable: true* to be used. For stable generations the generative notation is processed only for the result. Use debug to see the generated generations. For example:
+Rules replaces everything as a text, so you can use it with any Ziffers syntax like chords. Roman numerals are part of generative notation (roman numeral generates chord in a given key), which requires *stable: true* to be used. For stable generations the generative notation is processed only for the result. Use debug to see the generated generations. For example:
 ```
 Ziffers.debug
 
@@ -21,7 +21,7 @@ rules: {
 }, gen: 6, scale: :blues_major, stable: true
 ```
 
-It can be used to generate generative syntax, for example the most inefficient way to create random numbers between random numbers:
+Stable parameter can be used to generate generative syntax, for example the most inefficient way to create random numbers between random numbers:
 ```
 Ziffers.debug
 
@@ -32,7 +32,7 @@ rules: {
 }, gen: 6, stable: true
 ```
 
-Key can be string or regular expression that represents the string to be matched and replaced. You can feed back the matched string with $ or ${1-9} if using regexp groups. Use evaluate syntax **=(...)**  to evaluate mathematical expressions:
+Rule keys can be strings or regular expressions that represents the string to be matched and replaced. You can feed back the matched string with $ or ${1-9} if using regexp groups. Use evaluate syntax **=(...)**  to evaluate mathematical expressions:
 
 ```
 zplay "1", rules: {/(3)1/=>"q =($1+1) 1 =($1+2)",/[1-7]/=>"e313"}, gen: 4, parse_chords: false
@@ -56,11 +56,11 @@ z2 "q0", synth: :dull_bell, scale: :gong, rules: {
 
 ## Stochastic rules
 
-Stochastic rules can be written using the ziffers **random syntax** or **variable syntax** to define different chance of replacement. This way you can vary the replaced matches when using alternative random seeds:
+Stochastic rules can be written using the conditional assigment with random number:
 ```
-zplay "q 1 2 3 4", rules: {"1"=>->(){rand<0.2 ? "2 1 3" : "1"},}, gen: 9
-zplay "q 1 2 3 4", rules: {"1"=>"<0.2%a={1..9}?6!=1>a"}, gen: 9
-zplay "q 1 2 3 4", rules: {/[1-7]/=>"<0.2%a={1..7}?!=$>a"}, gen: 3
+zplay "q 1 2 3 4", rules: {"1"=>"{%>0.2?(1..9):6}"}, gen: 9
+zplay "q 1 2 3 4", rules: {/[1-7]/=>"{%>0.3?(0,3):(4,7)}"}, gen: 3
+zplay "q 1 2 3 4", rules: {"1"=>->(){rand<0.2 ? "2 1 3" : "1"}}, gen: 9
 ```
 
 ## Context dependent rules

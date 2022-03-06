@@ -48,7 +48,7 @@ zplay "q 0 1 2 3", synth: :chipbass
 Use **port** and **channel** parameters to play external keyboards or virtual synths.
 
 ```
-zplay "{123..456}~", scale: :hex_sus, port: "loopmidi", channel: 3
+zplay "(123..456)~", scale: :hex_sus, port: "loopmidi", channel: 3
 ```
 
 ## Parse and play as midi notes
@@ -65,8 +65,8 @@ You can also use note names to parse melody to ziffers. In order to use note nam
 
 Use zplay with note names by defining the **parsekey**. These two play exactly same melody:
 ```
-zplay "[: 0.25 c d e c:][: e f 0.5 g:] [: [:0.125 g a g f 0.25 e c:] [:c _g 0.5 c:] :]", parsekey: :c, key: :e
-zplay "[:(c d e c):] [:((e f) g):] [: [:((g a)(g f) e c):][:((c _g) c):] :]", parsekey: :c, key: :g
+zplay "[: 0.25 c d e c:][: 0.25 e f 0.5 g:] [: [:0.125 g a g f 0.25 e c:] [: 0.25 c _g 0.5 c:] :]", parsekey: :c, key: :e
+zplay "[: [c d e c] :] [: [[e f] g] :] [: [: [[g a][g f] e c] :][: [[c _g] c] :] :]", parsekey: :c, key: :g
 zplay "bb b #b", parsekey: :c, key: :c # Sharps and flats: bb b #b => b6 6 #6
 ```
 
@@ -103,7 +103,7 @@ zplay "1 2 3 4", sample_dir: "~/samples/Jungle/Vocals/", sample: 1 # Gets first 
 All capital characters can be assigned for sample use in root level or via **use** parameter. Note that some characters may overwrite other control characters like 'A', but it doesnt matter if you are not using that control character.
 
 ```
-zplay "( D (D D)) hD D", use: { D: :bass_woodsy_c }
+zplay "[ D [D D]] hD D", use: { D: :bass_woodsy_c }
 
 zplay "[: q X O e X X q O :2]", X: :bd_tek, O: :drum_snare_soft # Assign X and O for samples
 
@@ -121,17 +121,17 @@ n = {
 }
 
 # Reuses existing n mapping:
-zplay "(B H) (B (H H)) (BK H) ((BK B) H)", use: n
+zplay "[B H] [B [H H]] [BK H] [[BK B] H]", use: n
 
-# Re-use the same pattern with midi (could also be changed in hashmap):
-zplay "(B H) (B (H H)) (BK H) ((BK B) H)", B: 60, H: 70, K: 90, port: "loopmidi"
+# Re-use the same pattern midi instuments using **midi: true** (values could also be changed in hashmap):
+zplay "[B H] [B [H H]] [BK H] [[BK B] H]", B: 60, H: 70, K: 90, midi: true, port: "loopmidi"
 ```
 
 Rhytmic patterns and samples can be defined and modified separately. Breakbeat example:
 ```
 use_bpm 200
-breakbeat = "| HB H | HS (H B) | (H B) (H B) | HS (H B) |
-             | HB H | HS H     | (H H) (r B) | HS (H H) |"
+breakbeat = "| HB H | HS [H B] | [H B] [H B] | HS [H B] |
+             | HB H | HS H     | [H H] [r B] | HS [H H] |"
 
 samples = {
   B: :bd_tek,
@@ -155,14 +155,14 @@ end
 zplay "[: q 0 :foo :3] 7"
 ```
 
-# Skipping notes
+# Comments
 
-Notes can be skipped using **#**. Note that **#** is interpreted as comment/skip only if there is space after the sign.
+Textual notes can be included using **<! ... >** syntax.
 
 Example:
 ```
-zplay "|q 2 3 |# q 1 2 | e 4 2 |" # Skips the whole measure
-zplay "| 2 3 |q # 1 # 2 | e 4 2 |" # Skips the notes in between of #
+zplay "| 2 3 |q <! This is a comment > # 2 | e 4 2 |" # Comment can include notation or text
+zplay "|q 2 3 <! | q 1 2 > |  e 4 2 |" # Skips commented measure
 ```
 
 # Multistaff syntax: ziff & ziffers
@@ -224,7 +224,7 @@ Example:
 ```
 ziffers "
 / bpm: 30
-q {0..3}~ / release: (0.1,1.0)
+q (0..3)~ / release: (0.1,1.0)
 q 0 1 2 3 / release: (0.1..1.0)
 q 5 2 7 3 / amp: (0.1..0.5)%
 "
@@ -324,9 +324,9 @@ define :z do |*p|
 end
 
 ztracker "
-q:b        | q :h
-e:b<5.0>   |
-[:b,:z<3>] | q :h
-q:b        | q :h<(0.5,2.0)>
+q{b}        | q {h}
+e{b(5.0)}   |
+[{b},{z(3)}] | q {h}
+q{b}        | q {h(0.5)}
 "
 ```
