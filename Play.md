@@ -152,7 +152,11 @@ define :foo do
   sample :perc_impact1
 end
 
-zplay "[: q 0 :foo :3] 7"
+define :bar do |*p|
+  sample :drum_cymbal_closed, amp: p[0]
+end
+
+zplay "[: q 0 :foo :bar(2) :3] 7"
 ```
 
 # Comments
@@ -323,10 +327,11 @@ define :z do |*p|
   sample :drum_snare_soft, amp: p[0]
 end
 
+
 ztracker "
-q{b}        | q {h}
-e{b(5.0)}   |
-[{b},{z(3)}] | q {h}
-q{b}        | q {h(0.5)}
+q :b        | q :h
+e :b(5.0)   |
+[:b,:z(3)] | q :h
+q :b        | q :h(0.5)
 "
 ```
