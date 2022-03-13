@@ -169,6 +169,27 @@ zplay "| 2 3 |q <! This is a comment > # 2 | e 4 2 |" # Comment can include nota
 zplay "|q 2 3 <! | q 1 2 > |  e 4 2 |" # Skips commented measure
 ```
 
+# Hash notation for options
+
+Ziffers melody options can also be changed using hash notation ***{key: val}**. Ziffers notation is parsed to array of hashes containing the parsed pitch classes and resolved notes.
+
+Hash notation is applied to all pitches that comes after the hash. Alternatively given options can also be applied to list of notes using list notation  ***{key: val}(1..3)**
+
+Examples:
+```
+parsed = zparse "1"
+print parsed # Parsed and resolved melody
+
+parsed = zparse "{sleep: 0.25} 1"
+print parsed # Parsed melody with changed note duration
+
+parsed = zparse "{amp:2.5} {amp:3.0}(1 2) 3" # List notation applies to only those values in the list
+print parsed.vals(:amp)
+
+a = zparse "h q(1 2) 3" # Works also with note durations
+print parsed.durations
+```
+
 # Multistaff syntax: ziff & ziffers
 
 **ziff** method is the ultimate playground for fooling around with multiple simultanious melodies. **ziffers** method does the same and also loops the content indefinitely.
