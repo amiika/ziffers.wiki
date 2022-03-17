@@ -200,6 +200,15 @@ zplay "(1 3 4 6 7)?2" # Take random 2: "3 3"
 z1 " (: (1,4)..[5,6,7] :3)~<qeeq>" # Create random range between randomized values and add note lengths
 ```
 
+## Assign list to control character
+
+Lists can be assigned to control characters. This is a way of creating repeating randomized patterns and shortening the notation.
+
+```
+zplay "A=(1..3 {(1,3)+2}) q A A A" # Repeats the assigned list
+zplay "A=(3 2 (1,5) 3) B=(? (1,3) 3) q A B A B"
+```
+
 ## Lists and set theory
 
 As you might have already noticed Ziffer's lists are not sets in a a set theory sense. If you really want to create a set (meaning no same pitch classes), you can use different set operators.
