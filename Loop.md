@@ -11,7 +11,14 @@ z1 m1
 z2 "q (1..7)~", transpose: -4
 ```
 
-To repeat the same melody you can also use **parse: true**, which will parse the given melody beforehand.
+To repeat the same melody you can also use **parse: true**, which will parse the given melody beforehand. Melodies can also be generated using lambdas. Test following examples one by one:
+
+```
+z1 "(1,8)" # Plays random pitches between 1-8
+z2 "(1,8)", parse: true # Plays random pitch randomized from between 1-8
+z3 rrand_i(1000, 100000000000000), sleep: 0.25 # Plays random melody generated from the integer
+z4 ->(){rrand_i(1000, 100000000000000)}, sleep: 0.25 # Plays random melodies in a loop generated for each run
+```
 
 Other than being short and cool, **zloop** and **z0-20** also work with [transformations](Transformations) and [rules](Rules) making it possible to change the melody on the fly.
 

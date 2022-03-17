@@ -50,6 +50,33 @@ zplay "0 1 2 3 4 5", retrograde: [0,1]
 zplay "0 1 2 3 4 5", retrograde: 2
 ```
 
+## Transpose
+
+Transpose melody by changing the each pitch individually
+
+```
+z1 "q 0 3 6 8", transpose: -3 # Transpose all pitched by -3
+z2 "q 0 3 6 8", transpose: [-3,-2,-1] # Transpose first pitch by -3, second by -2 ...
+```
+
+## Add
+
+Similar to transpose but applies the added value to whole sequence
+
+```
+z1 "q 0 3 6 8", add: -3
+z2 "q 0 3 6 8", add: [1,2,-1]
+```
+
+## Multiply
+
+Multiply the whole sequence
+
+```
+z1 "q 0 3 6 8", multiply: 2
+z2 "q 0 3 6 8", multiply: [2,-1,3]
+```
+
 ## Reverse
 
 Reverses melody including the chords.

@@ -27,8 +27,8 @@ z2 pi, rhythm: r_map, key: :c3, synth: :chipbass
 
 Or some very mathy jazz:
 ```
-z1 bruijn, sleep: ->(i){i%rrand_i(3,6)==0 ? 0.25 : 0.5}, scale: :blues_major, synth: :tri, release: 0.15, attack: 0.1, decay: 0.1
-z2 sqr_walk, sleep: 0.5, key: :c2, synth: :bass_foundation
+z1 bruijn, sleep: ->(i){i%rrand_i(3,6)==0 ? 0.25 : 0.5}, scale: :blues_major, synth: :tri, amp: 0.5, release: 0.1, attack: 0.1, decay: 0.1
+z2 bruijn_walk, sleep: 0.5, key: :c3, synth: :fm
 ```
 
 ## Creating new enumerables
@@ -95,6 +95,28 @@ zplay primes(500), sleep: 0.25
 
 # Play primes as chords until memory runs out
 zplay primes, sleep: 0.25
+```
+
+## Bruijn sequence
+
+Cool self similar sequence.
+Sequence in OEIS: https://oeis.org/A000695
+
+```
+n = bruijn.take(30)
+v = n.map {|n| n.to_s.split("") }.join(" ")
+zplay v, sleep: 0.25, synth: :piano
+```
+
+## Bruijn walk sequence
+
+Nice walking bass sequence based on bruijn.
+Sequence in OEIS:	https://oeis.org/A059905
+
+```
+n = bruijn_walk.take(30)
+v = n.map {|n| n.to_s.split("") }.join(" ")
+zplay v, sleep: 0.25, synth: :piano, octave: -2
 ```
 
 ## **recaman**: Recaman

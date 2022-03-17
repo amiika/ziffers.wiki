@@ -38,8 +38,6 @@ z1 "q 0 1 2 3 4 5 6 7", pan: tweak(:cubic,-1,1,10).ring
 z2 "q 0 1 2 3 4 5 6 7", amp: tweak(:expo,0,2,10).ring.mirror
 ```
 
-Note that adjust affects only current cycle of the loop (to avoid unwanted adjusting). Use **readjust: true** to run the adjust again.
-
 ## Adjusting with lambdas
 
 Alternatively use labdas to change any parameter.

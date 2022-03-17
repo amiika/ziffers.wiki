@@ -29,6 +29,8 @@ zplay 1 # Plays in :c :major
 zplay [1,2,3], key: "f", sleep: 0.25
 zplay "w1 h2 q3"
 zplay [[1,1],[2,0.5],[3,0.25]] # Is same as w1 h2 q3
+zplay rrand_i(1000, 100000000000000), sleep: 0.25 # Integer is parsed as a melody by default
+zplay rrand_i(1000, 100000000000000), parse_chord: true # Use parse_chord to parse integer as chord
 ```
 
 It can also play samples, use samples as synths and send MIDI out messages. Run [examples](https://raw.githubusercontent.com/amiika/ziffers/master/play_tests.rb) in buffer to see various ways to use zplay.
