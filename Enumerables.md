@@ -254,23 +254,26 @@ Sequence in OEIS: [A001113](http://oeis.org/A001113)
 zplay euler, sleep: 0.25
 ```
 
-# Cellular automata
+# Elementary cellular automaton
 
-Cellular automata is implemented as enumerations where binary numbers are interpeted as pitches in a given scale.
+Cellular automata is implemented as enumerations where indexes of dead or live cells are interpeted as pitches in the given scale.
 
-To use **automata** you must input a integer or a string. Both types are interpreted as boolean sequences. In 2-dimensional automata there are 255 rules, which can be changed as a second parameter (random between 1-255 if omitted):
+First generation can be inputted as a boolean array, boolean string and also a integer or string that is interpreted as binary.
+
+There are 255 rules for elementary automata, which can be changed as a second parameter (random between 1-255 if omitted). See [wiki](https://en.wikipedia.org/wiki/Elementary_cellular_automaton) for behaviour of different rules:
 
 ```
-zplay (automata spread(3,7), 23), rhythm: "qee" # First generation: "1010100"
-zplay (automata 235, 23), rhythm: "qeeh" # First generation: 11101011"
-zplay (automata "1010001010", 23), rhythm: "qeeh" # First generation: "1010001010"
-zplay (automata "quuquubaba", 23), rhythm: "qeeh" # First generation: "011100010..."
+# First parameter: Starting generation, Second parameter: Rule number
+zplay (live_cells spread(3,7), 23), rhythm: "qee" # First generation: "1010100"
+zplay (live_cells 235, 23), rhythm: "qeeh" # First generation: 11101011"
+zplay (dead_cells "001010001010", 23), rhythm: "qeeh" # First generation: "1010001010"
+zplay (dead_cells "quuquubaba", 23), rhythm: "qeeh" # First generation: "011100010..."
 ```
 
 Cellular automata can also output booleans with **boolean_automata** method. These booleans can be interpreted as melody and rhythm in various ways, for example using **bools_to_seq** method:
 ```
 # First param is turned into binary, second param is the rule number
-a = boolean_automata "Answer to Life, the Universe and Everything", 42
+a = boolean_cells "Answer to Life, the Universe and Everything", 42
 
 s = a.take(1000)
 b = bools_to_seq(s)
@@ -280,16 +283,18 @@ zplay b, rhythm: b, synth: :hollow, sustain: 0.25, scale: :mixolydian
 
 # Markov chain
 
-There are two type of markov chain generators implemented.
+There are two type of markov chains implemented. Markov generator and markov analyzer.
 
-Markov integer interprets integers as markov chains:
+Markov generator interprets integers (or hex strings) as markov chains. Input is interpreted as infinite chain, for example: 123 = 1 -> 2 -> 3 -> 1. More transitions between numbers will cause higher propability of changes, for example: 12344444444324, will repeat 4 more than the other numbers:
+
 ```
-zplay (markov_integer 32095832753352), sleep: 0.25
+zplay (markov_generator 12345), sleep: 0.25
+zplay markov_generator("034A34F3562G3"), rhythm: "hqq"*2+"qqeeee"*2
 ```
 
-Markov chain generated enumerable from existing melody:
+Markov analyzer can create chains from existing melody:
 ```
 m = zparse "q. 0 0 | q0 e1 q.2 | q2 e1 q2 e3 | h.4 | e 7 7 7 4 4 4 2 2 2 0 0 0 | q4 e3 q2 e1 | h. 0 "
 
-zplay markov_chain m, 2, 0 # Paremeters: parsed melody, chain order, starting index
+zplay markov_analyzer m, 2, 0 # Paremeters: parsed melody, chain order, starting index
 ```
