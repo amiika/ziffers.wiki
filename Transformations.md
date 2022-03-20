@@ -50,15 +50,6 @@ zplay "0 1 2 3 4 5", retrograde: [0,1]
 zplay "0 1 2 3 4 5", retrograde: 2
 ```
 
-## Transpose
-
-Transpose melody by changing the each pitch individually
-
-```
-z1 "q 0 3 6 8", transpose: -3 # Transpose all pitched by -3
-z2 "q 0 3 6 8", transpose: [-3,-2,-1] # Transpose first pitch by -3, second by -2 ...
-```
-
 ## Add
 
 Similar to transpose but applies the added value to whole sequence
@@ -137,7 +128,7 @@ zplay "0 1 2 3 4 5", subset: 1..2
 Fuses two melodies together by injecting intervals from the given melody
 
 ```
-zplay "q 0 1", inject: "q 1 2 3 4"
+zplay "q 0 1", fuse: "q 1 2 3 4"
 ```
 
 ## Zip
@@ -221,6 +212,15 @@ zplay "q 0 1 2", stretch: 2 # Plays 0 0 1 1 2 2
 # Object transformations
 
 Object transformations are always run after the order transformations. Ordering of the melody does not affect the result of object transformations (other that some notes might be missing after the order transformations). Object transformations are processed in order form left to right.
+
+## Transpose
+
+Transpose melody by changing the each pitch individually
+
+```
+z1 "q 0 3 6 8", transpose: -3 # Transpose all pitched by -3
+z2 "q 0 3 6 8", transpose: [-3,-2,-1] # Transpose first pitch by -3, second by -2 ...
+```
 
 ## Augment
 
