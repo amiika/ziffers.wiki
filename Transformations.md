@@ -21,8 +21,17 @@ zplay (a*2+b*2+c*2+d*2+b+e)*2
 
 Transformations can also be executed with cycle specific options using using **cycle** or by using lambdas:
 ```
-z1 "q 0 1 2 3", cycle: {at: 2, harmonize: 3 }
+z1 "q 0 1 2 3", cycle: {at: 2, harmonize: 3 } # 2 = every second
 z2 "q 3 2 1 0", release:->(i){i%3} # i / first parameter is interpreted as the loop cycle
+```
+
+Alternatively a spesific range can be defined with the **at** parameter:
+
+```
+z1 "q 0 2 1 3",
+cycle: [
+  {at: 6, range: 1..2, retrograde: true} # Apply for 1 to 2, where whole cycle length is 6
+]
 ```
 
 Transformations can also be stored to the next cycles of the loop using **store: true**:
@@ -46,26 +55,8 @@ Splitted melody **retrograde: 3** where value is the number of parts the melody 
 
 ```
 zplay "i 1 2 vi%-2 3 4", chord_sleep: 0, retrograde: true
-zplay "0 1 2 3 4 5", retrograde: [0,1]
+zplay "0 1 2 3 4 5", retrograde: 1..2
 zplay "0 1 2 3 4 5", retrograde: 2
-```
-
-## Add
-
-Similar to transpose but applies the added value to whole sequence
-
-```
-z1 "q 0 3 6 8", add: -3
-z2 "q 0 3 6 8", add: [1,2,-1]
-```
-
-## Multiply
-
-Multiply the whole sequence
-
-```
-z1 "q 0 3 6 8", multiply: 2
-z2 "q 0 3 6 8", multiply: [2,-1,3]
 ```
 
 ## Reverse
@@ -215,11 +206,38 @@ Object transformations are always run after the order transformations. Ordering 
 
 ## Transpose
 
-Transpose melody by changing the each pitch individually
+Transpose pitches within the given key and scale
 
 ```
 z1 "q 0 3 6 8", transpose: -3 # Transpose all pitched by -3
 z2 "q 0 3 6 8", transpose: [-3,-2,-1] # Transpose first pitch by -3, second by -2 ...
+```
+
+## Inverse
+
+Inverses pitches within the given key and scale
+
+```
+z1 "q 0 3 6 8", inverse: -1
+z2 "q 0 3 6 8", inverse: [0,1-2,-1]
+```
+
+## Add
+
+Similar to transpose but applies the added value to whole sequence
+
+```
+z1 "q 0 3 6 8", add: -3
+z2 "q 0 3 6 8", add: [1,2,-1]
+```
+
+## Multiply
+
+Multiply the whole sequence
+
+```
+z1 "q 0 3 6 8", multiply: 2
+z2 "q 0 3 6 8", multiply: [2,-1,3]
 ```
 
 ## Augment
@@ -273,11 +291,11 @@ zplay "q 0 1 2 3", flex: -0.5
 
 ## Silence
 
-Changes the note to rest from the given index (0-n)
+Changes the note to rest from the given index (0-n) or array in loops
 
 ```
 zplay "q 0 1 2 3", silence: 2
-z1 "q 0 1 2 3 4", silence: ->(i){i}
+z1 "0 1 2 3", silence: [0,2,[0,2,3],3]
 ```
 
 # Loop transformations
