@@ -126,7 +126,8 @@ Default note length can also be changed via parameter, for example:
 ```
 # Plays short e f g notes for 1 note per beat.
 zplay "1 2 3", release:0.25, sleep: 0.25
-zplay "1 2 3", release: [0.25,0.5], sleep: [0.25,0.5] # Alternate for each note
+zplay "1 2 3", release: [0.25,0.5].ring, sleep: [0.25,0.5].ring # Alternate for each note
+z1 "1 2 3", release: [0.25,0.5], sleep: [0.25,0.5] # Alternate for each cycle
 ```
 
 # Rest or silence

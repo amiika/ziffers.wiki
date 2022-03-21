@@ -47,10 +47,13 @@ zplay "q 0 1 2 3", synth: :chipbass
 
 ## MIDI out for virtual or external synths and keyboards
 
-Use **port** and **channel** parameters to play external keyboards or virtual synths.
+Use **port** and **channel** parameters to play external keyboards or virtual synths. Send chord notes to different channels using **chord_channel**.
 
 ```
 zplay "(123..456)~", scale: :hex_sus, port: "loopmidi", channel: 3
+z1 "0 1 2", port: "loopmidi", channel: [0,1] # Send each cycle to different channels
+z1 "0 1 2", port: "loopmidi", channel: [0,1].ring # Send each pitch to different channels
+z1 "026 3", port: "loopmidi", chord_channel: [1,2,3] # Send chord notes to different channels
 ```
 
 ## Parse and play as midi notes
