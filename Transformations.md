@@ -395,3 +395,46 @@ z3 "q 0 ^0 3 [2,5,7] 7", scale: :minor,
   apply: {mod: 6, with_fx: :echo}
 
 ```
+
+# Chord transformations
+
+Some transformations can only be applied to chords
+
+## Tonnetz
+
+Tonnetz defines a [tonal pitch space for triads](https://en.wikipedia.org/wiki/Tonnetz). Ziffers tonnetz implementation is based on Oettingen/Riemann tonnetz with Neo-Riemannian PLR operations.
+
+Transformations for triads are done using groups of one step transformations:
+
+**p** (Parallel)
+**r** (Relative)
+**l** (Leading)
+
+Transformations can be grouped as two step transformations:
+
+**pr** and **pl** (Parallel)
+**rl** and **rp** (Relative)
+**lr** and **lp** (Leading)
+
+And continue to 3, 4, ... transformations. Tonnetz and the transformations can also be illustrated as a partial tonnetz (Oh Tannenbaum!):
+
+[[tonnetz.PNG|Tonnetz represented as a tree structure]]
+
+Examples:
+
+```
+# Play "o" as "original" is ignored
+zplay "i", tonnetz: "o p o p p l l lpr lpr"
+
+# Play transformations as a loop
+z1 "i", tonnetz: "o p lr lrp"
+
+# Store transformation for the next cycle using store: true
+z1 "024", tonnetz: "pl r", store: true
+
+# Do different transformations on different cycles of the loop
+z1 "024", cycle: [
+  {at: 2, tonnetz: "lr" },
+  {at: 4, tonnetz: "plr"}
+]
+```
