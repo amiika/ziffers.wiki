@@ -416,7 +416,7 @@ Transformations can be grouped as two step transformations:
 **rl** and **rp** (Relative)
 **lr** and **lp** (Leading)
 
-And continue to 3, 4, ... transformations. Tonnetz and the transformations can also be illustrated as a partial tonnetz (Oh Tannenbaum!):
+And continue to 3, 4, ... transformations. Tonnetz and the transformations can also be illustrated as a partial tonnetz (O Tannenbaum, o Tannenbaum! Wie treu sind deine Blätter ...):
 
 [[tonnetz.PNG|Tonnetz represented as a tree structure]]
 
