@@ -423,7 +423,7 @@ And continue to 3, 4, ... transformations. Tonnetz and the transformations can b
 Examples:
 
 ```
-# Play "o" as "original" is ignored
+# Other transformations than l,p,r are ignores, so for example "o" can be used to denote original chord
 zplay "i", tonnetz: "o p o p p l l lpr lpr"
 
 # Play transformations as a loop
@@ -437,4 +437,8 @@ z1 "024", cycle: [
   {at: 2, tonnetz: "lr" },
   {at: 4, tonnetz: "plr"}
 ]
+
+# Transformations can be applied to sequence of chords
+z1 "i v vi", synth: :hollow, sustain: 0.8,
+  tonnetz: "l lpr lp lrplr lrplrplrpl"
 ```
