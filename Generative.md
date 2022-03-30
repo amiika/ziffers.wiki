@@ -197,7 +197,7 @@ zplay "(1 3 4 6 7)~2" # Take different random 2: "3 6"
 
 zplay "(1 3 4 6 7)?2" # Take random 2: "3 3"
 
-z1 " (: (1,4)..[5,6,7] :3)~<qeeq>" # Create random range between randomized values and add note lengths
+z1 "<q. e e q>(: (1,4)..[5,6,7] :3)~" # Create random range between randomized values and add note lengths
 ```
 
 ## Assign list to control character
@@ -237,13 +237,13 @@ zplay pc_set
 
 ## Set note lengths
 
-**<qee> = note lengths**
+**<q e e> = note lengths**
 ```
-zplay "(1..4)<qe>" # With note lengths: "q2e2q3e4"
+zplay "<q e>(1..4)" # With note lengths: "q2 e2 q3 e4"
 
-zplay "(1 2 3 4 5)<qe>" # With note lengths: "q1e2q3e4q5"
+zplay "<q e>(1 2 3 4 5)" # With note lengths: "q1 e2 q3 e4 q5"
 
-zplay "(1..9+2)+1*2<qeq>" # Note lengths can be combined with any operations in a set
+zplay "<q e q>(1..9+2)+1*2" # Note lengths can be combined with any operations in a set
 ```
 
 ## Set looping
