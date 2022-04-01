@@ -276,16 +276,26 @@ Set's can also be transformed conditionally using alternating functions
 
 Examples:
 ```
-zplay "((1,5)){x<2?4}"
-zplay "(: (1,6) :5){x>3?x+10}"
-zplay "(0..20){x>7?x-(1,7):x+2}"
-zplay "(0..10){x>3?x-(1,4):x+(1,4)}"
+zplay "((1,5)){x<2?4}" # Simple function returning value based on condition
+zplay "(: (1,6) :5){x>3?x+10}" # Simple function doing addition based on condition
+zplay "(0..20){x>7?x-(1,7):x+2}" # Minus random values based on condition
+zplay "(0..10){x>3?x-(1,4):x+(1,4)}" # Minus or add ...
+z1 "q(1..10){x%10==0?(0,3):{x%5==0?(2,4):{x%3==0?(6,7):(3,5)}}}" # Multiple recursive conditional statements in function
 ```
 
-## Conditional assingments
+## Conditional statements
 
+Conditional statements can be used to create random melodies. Conditions can use %, (1,5) or [1,3,4] syntax to compare the result to some value.
+
+Examples:
 ```
-zplay "(: (%>0.5?0:2) :10)" -> "0 2 0 0 0 2 0 2"
+z1 "1 {%>0.5? e 3 1}" # Simple conditional statement returning one value or nothing
+z1 "{(1,4)>3?0:3}" # If random number is > 3 then 0 else 3
+z1 "2 {[1,3,2]==1?4:5}" # Random values based on comparison on random array
+z1 "{%<0.25? q 0 2 4 3 : q 2 4 e 3 5 3 1}" # Alternate patterns
+z1 "(: {%>0.5?0:2} :10)" # Repeat statements -> "0 2 0 0 0 2 0 2"
+z1 "{%>0.5 ? q 3 0 : {%<0.25 ? e 6 1 : e 0 5}}" # Loop recursive conditional statements
+z1 "{%<0.25? q 0 2 4 3 : q (0 1 2 3){x%2==0?x+1:x-2} }" # Conditional function inside conditional
 ```
 
 ## Set assignation

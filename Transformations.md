@@ -432,6 +432,9 @@ z1 "i", tonnetz: "o p lr lrp"
 # Store transformation for the next cycle using store: true
 z1 "024", tonnetz: "pl r", store: true
 
+# Arpeggios works also with the tonnetz transformations
+z1 "@(q 0 1 2) 246", tonnetz: "pl rl r", store: true
+
 # Do different transformations on different cycles of the loop
 z1 "024", cycle: [
   {at: 2, tonnetz: "lr" },
