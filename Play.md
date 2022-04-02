@@ -147,6 +147,16 @@ samples = {
 z1 breakbeat, use: samples
 ```
 
+## Splitting samples
+
+Samples can be splitted automatically using onset detection algorithm (same as using :onset in Sonic Pi). Splitted samples can be played using generative patterns.
+
+For example:
+```
+z1 "q 0 1 2 0 (4..6)~ e 5 (0,9)", split: :loop_amen
+z1 "q (2 1 5 2)<3,6>(4 2 3 0)", split: :loop_industrial
+```
+
 # Calling methods
 
 Methods can be called with zplay using **:method_name** syntax. Methods calls are timed just as any other sample or play events.
