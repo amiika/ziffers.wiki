@@ -200,13 +200,14 @@ zplay "(1 3 4 6 7)?2" # Take random 2: "3 3"
 z1 "<q. e e q>(: (1,4)..[5,6,7] :3)~" # Create random range between randomized values and add note lengths
 ```
 
-## Assign list to control character
+## Assign list to characters
 
-Lists can be assigned to control characters. This is a way of creating repeating randomized patterns and shortening the notation.
+Lists can be assigned to control characters. This is a way of creating repeating randomized patterns and shortening the notation. Assigned values can also be reused within new lists.
 
 ```
 zplay "A=(1..3 {(1,3)+2}) q A A A" # Repeats the assigned list
-zplay "A=(3 2 (1,5) 3) B=(? (1,3) 3) q A B A B"
+zplay "A=(3 2 (1,5) 3) B=(? (1,3) 3) q A B A B" # Repeat two separate lists
+z1 "q A=(0 2 1 4) B=(5 4 3 2) (A B)+[1,2,3,4]" # Assign lists and reuse in lists for arithmetic operations
 ```
 
 ## Lists and set theory
@@ -296,12 +297,6 @@ z1 "{%<0.25? q 0 2 4 3 : q 2 4 e 3 5 3 1}" # Alternate patterns
 z1 "(: {%>0.5?0:2} :10)" # Repeat statements -> "0 2 0 0 0 2 0 2"
 z1 "{%>0.5 ? q 3 0 : {%<0.25 ? e 6 1 : e 0 5}}" # Loop recursive conditional statements
 z1 "{%<0.25? q 0 2 4 3 : q (0 1 2 3){x%2==0?x+1:x-2} }" # Conditional function inside conditional
-```
-
-## Set assignation
-
-```
-"A=(1 2) A A A"
 ```
 
 # Post note
