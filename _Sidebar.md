@@ -18,6 +18,8 @@
 
 [Play](Play)
 
+[Samples](Samples)
+
 [Loop](Loop)
 
 [Effects](Effects)
