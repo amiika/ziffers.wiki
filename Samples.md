@@ -82,4 +82,5 @@ For example:
 ```
 z1 "q 0 1 2 0 (4..6)~ e 5 (0,9)", split: :loop_amen
 z1 "q (2 1 5 2)<3,6>(4 2 3 0)", split: :loop_industrial
+z1 "q 0 e (0,7) 1 q 4 (0,3)", split: :loop_breakbeat
 ```

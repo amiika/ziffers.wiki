@@ -72,21 +72,27 @@ Syntax: (onbeat)<2,4>(offbeat) where (offbeat) is optional (defaults to "r").
 # Basic syntax spreads everything inside a () set
 z1 "q (X)<2,4>", X: :bd_haus
 
-# List ( ) can be divided to multiple sets using ;
-z1 "q (X;S)<2,4>", X: :bd_haus, S: :drum_snare_soft
+# Multiple values create alternating patterns
+z1 "q (X S)<2,4>", X: :bd_haus, S: :drum_snare_soft
 
 # Third parameter rotates the euclid circle
-z1 "q (X;S)<3,6,1>", X: :bd_haus, S: :drum_snare_soft
+z1 "q (X S)<3,6,1>", X: :bd_haus, S: :drum_snare_soft
 
-# Last parameter defines the separator which is added between every "point of the euclidean circle".
-# This changes the separator from " " to " H "
-z1 "q (X;S)<6,9,3, H >", X: :bd_haus, S: :drum_snare_soft, H: :drum_cymbal_closed
+# Lists can also be defined for offbeat points using ()<>() syntax
+z1 "q (X S)<5,8>(H Z)", X: :bd_haus, S: :drum_snare_soft, H: :drum_cymbal_closed,
 
-# Sets can also be defined for offbeat points using ()<>() syntax
-z1 "q (X;S)<5,8>(H;Z)", X: :bd_haus, S: :drum_snare_soft, H: :drum_cymbal_closed,
+# Alternating pattern can also consist multiple notes
+z1 "((e 4 2) (e 0 ?))<6,8>(q6 q(5,7))" # Patterns (e 4 2) (e 0 ?) are alternating in on set and patterns q6 q(5,7) in offset
 
-# And the whole thing can also be used with the melodies
-z1 "(e 1 3;e 5 2)<5,7>(6;8)"
+# And the whole thing can also be used with the melodies.
+z1 "((e 1 3) (e 5 2))<5,7>(6 8)"
+
+# Or combination of samples and melodies. If note duration is changed within the pattern following rest duration must also be defined
+z1 "q (X (e 3 ? q))<5,7>", X: :bd_haus, S: :drum_snare_soft
+
+# Euclidean cycles and rotation can also be randomized:
+z1 "q (0 2)<[2,3],[4,5],[0,1,2]>(4 3)"
+z2 "q (0 2)<(1,4),(4,5)>(4 3)"
 ```
 
 # Rhythm with MIDI
