@@ -56,6 +56,35 @@ z1 "0 1 2", port: "loopmidi", channel: [0,1].ring # Send each pitch to different
 z1 "026 3", port: "loopmidi", chord_channel: [1,2,3] # Send chord notes to different channels
 ```
 
+### MIDI CC messages
+
+To parse and send separate CC messages in separate threads use **parse_cc** method:
+
+```
+z1 "30 60 50", parse_cc: 28, port: "loopmidi", channel: 1 # Sends 30 60 50 as MIDI CC messages
+```
+
+CC messages can be sent at the same time with the notes using **cc** and **value** or **mapping**:
+
+```
+z2 "0 1 2 3 4", port: "usb_midi_2", channel: 3, cc: 28, value: 30 # Send CC 28,30 just before midi is sent
+z2 "0 1 2 3 4", port: "usb_midi_2", channel: 3, cc: 28, mapping: {0=>20} # Send CC 28,20 when pc 0 is sent as midi
+```
+
+Midi notes can be mapped to pitches in some drum or modular synthetizers, for example Korg volca drum:
+
+```
+z2 "(1..6)~", port: "usb_midi_2", channel: 3, cc: 28, mapping: :volca_korg # Map midi notes to korg volca pitch
+```
+
+New mappings can be tested as array. Each value in array representes hz value and index represents CC value. Theres should be 255 values in the array ... or 127 if that CC supports only values up to 127.
+
+```
+z3 "0 1 2 3 4", port: "usb_midi_2", channel: 3, midi_to_cc: 28, mapping: [20.4,50.4,30.1,50.4,100.3] # ... and so on.
+```
+
+Consider committing new mappings to the github for ease of use.
+
 ## Parse and play as midi notes
 
 Plays midi notes using space separated midi notation:
