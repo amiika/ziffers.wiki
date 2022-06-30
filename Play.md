@@ -58,7 +58,7 @@ z1 "026 3", port: "loopmidi", chord_channel: [1,2,3] # Send chord notes to diffe
 
 ### MIDI CC messages
 
-To parse and send separate CC messages in separate threads use **parse_cc** method:
+To parse and send CC messages in separate threads use **parse_cc** method:
 
 ```
 z1 "30 60 50", parse_cc: 28, port: "loopmidi", channel: 1 # Sends 30 60 50 as MIDI CC messages
@@ -69,6 +69,14 @@ CC messages can be sent at the same time with the notes using **cc** and **value
 ```
 z2 "0 1 2 3 4", port: "usb_midi_2", channel: 3, cc: 28, value: 30 # Send CC 28,30 just before midi is sent
 z2 "0 1 2 3 4", port: "usb_midi_2", channel: 3, cc: 28, mapping: {0=>20} # Send CC 28,20 when pc 0 is sent as midi
+```
+
+Drum patterns can also be sent to external synths using MIDI mapping:
+
+```
+z1 "q (X)<4,7>(H)", port: "usb_midi_2", use: {:X=>{note: 60, channel: 1 }, :H=>{note: 62, channel: 2 }} # Send midi notes to different channels
+
+z2 "h r H q X X h H", port: "usb_midi_2", cc: 26, use: {:X=>{value: 120, note: 60, channel: 3 }, :H=>{cc: 27, value: ->(){rrand_i 50, 90}, note: 62, channel: 1 }} # Send midi notes and CC messages to different channels
 ```
 
 Midi notes can be mapped to pitches in some drum or modular synthetizers, for example Korg volca drum:
