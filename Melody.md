@@ -259,7 +259,7 @@ List of control characters:
 
 - **A** = :amp
 - **E** = :env_curve
-- **C** = :attack
+- **T** = :attack
 - **P** = :pan
 - **D** = :decay
 - **S** = :sustain
@@ -269,6 +269,7 @@ List of control characters:
 - **I** = :pitch
 - **K** = :key
 - **L** = :scale
+- **C** = :channel
 
 Examples:
 ```

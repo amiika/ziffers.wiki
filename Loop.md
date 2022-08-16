@@ -72,9 +72,16 @@ z2 "[r [C C] r [C C] ]", use: s # Predefined loop :z2
 
 ## Sync, cue and wait
 
-Ziffers loops can be controlled using cue, sync and wait. Syncing is required to sync new loops while live coding.
+Ziffers loops can be controlled using cue, sync and wait. Loops can be synced manually or automatically.
 
-Sync example:
+Automatic sync:
+```
+z0 "w 0" # All loops sync to z0 automatically
+z1 "q 1 2 3 4"
+z2 "q 3 r 5 r", transpose: -7, synth: :fm, sync: :z1
+```
+
+Manual sync:
 ```
 z1 "q 1 2 3 4"
 z2 "q 3 r 5 r", transpose: -7, synth: :fm, sync: :z1

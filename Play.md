@@ -56,6 +56,15 @@ z1 "0 1 2", port: "loopmidi", channel: [0,1].ring # Send each pitch to different
 z1 "026 3", port: "loopmidi", chord_channel: [1,2,3] # Send chord notes to different channels
 ```
 
+Default port and some shorthands (c=channel, p=port) can also be used:
+
+```
+Ziffers.port "loopmidi" # Define default port
+
+z1 "3 4 2", c: 1 # Use default port
+z2 "4 6 8", c: 2, p: "usb_midi" # Override default port
+```
+
 ### MIDI CC messages
 
 To parse and send CC messages in separate threads use **parse_cc** method:
@@ -140,9 +149,9 @@ zplay "|q 2 3 <! | q 1 2 > |  e 4 2 |" # Skips commented measure
 
 # Hash notation for options
 
-Ziffers melody options can also be changed using hash notation ***{key: val}**. Ziffers notation is parsed to array of hashes containing the parsed pitch classes and resolved notes.
+Ziffers melody options can also be changed using hash notation **{key: val}**. Ziffers notation is parsed to array of hashes containing the parsed pitch classes and resolved notes.
 
-Hash notation is applied to all pitches that comes after the hash. Alternatively given options can also be applied to list of notes using list notation  ***{key: val}(1..3)**
+Hash notation is applied to all pitches that comes after the hash. Alternatively given options can also be applied to list of notes using list notation  **{key: val}(1..3)**
 
 Examples:
 ```
