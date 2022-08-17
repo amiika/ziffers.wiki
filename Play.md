@@ -47,7 +47,7 @@ zplay "q 0 1 2 3", synth: :chipbass
 
 ## MIDI out for virtual or external synths and keyboards
 
-Use **port** and **channel** parameters to play external keyboards or virtual synths. Send chord notes to different channels using **chord_channel**.
+Use **port / p** and **channel / c** parameters to play external keyboards or virtual synths. Send chord notes to different channels using **chord_channel**.
 
 ```
 zplay "(123..456)~", scale: :hex_sus, port: "loopmidi", channel: 3
@@ -65,6 +65,16 @@ z1 "3 4 2", c: 1 # Use default port
 z2 "4 6 8", c: 2, p: "usb_midi" # Override default port
 ```
 
+Velocity can be controlled using **vel** with values 0-127 or **vel_f** between 0.0-1.0.
+
+Values can be modulated for each loop (with arrays) or for each value (using rings), for example:
+```
+z1 "1 3 2", vel: [20,40,90]
+z2 "3 2 4", vel_f: [0.1,0.4,1.0].ring
+z3 "q 1 3 2 4", c: 2, vel: (range 20,120, step:30)
+z4"q (1..7)?3+(0 1)", c: 2, vel_f: tweak(:quint,1.0,0.1,15).ring.mirror
+```
+
 ### MIDI CC messages
 
 To parse and send CC messages in separate threads use **parse_cc** method:
@@ -80,13 +90,41 @@ z2 "0 1 2 3 4", port: "usb_midi_2", channel: 3, cc: 28, value: 30 # Send CC 28,3
 z2 "0 1 2 3 4", port: "usb_midi_2", channel: 3, cc: 28, mapping: {0=>20} # Send CC 28,20 when pc 0 is sent as midi
 ```
 
-Drum patterns can also be sent to external synths using MIDI mapping:
+### Multi channel mode
+
+Multi channel mode is a fast way of controlling drum synths. Using **multi** parameter pitch classes are interpreted as midi channels.
+
+Basic usage:
+```
+z1 "q 1 [2 3]", multi: true # Notes default to 60
+```
+
+Array mapping for notes:
+```
+z1 "q 1 [2 3]", multi: [60,70] # Notes map to array index
+```
+
+Hash mapping for notes:
+```
+z1 "q 1 [2 3]", multi: {1=>60,2=>70} # Notes hash mapping
+```
+
+Lambdas can also be used to calculate the note on the fly:
+```
+z1 "q 4 [2 3]", multi: {4=>->(){rrand_i 60,70},2=>70}
+```
+
+### Drum pattern mapping
+
+Drum patterns can also be sent to external synths using MIDI mapping for control characters:
 
 ```
 z1 "q (X)<4,7>(H)", port: "usb_midi_2", use: {:X=>{note: 60, channel: 1 }, :H=>{note: 62, channel: 2 }} # Send midi notes to different channels
 
 z2 "h r H q X X h H", port: "usb_midi_2", cc: 26, use: {:X=>{value: 120, note: 60, channel: 3 }, :H=>{cc: 27, value: ->(){rrand_i 50, 90}, note: 62, channel: 1 }} # Send midi notes and CC messages to different channels
 ```
+
+### Pitch mappings
 
 Midi notes can be mapped to pitches in some drum or modular synthetizers, for example Korg volca drum:
 
