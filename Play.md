@@ -92,11 +92,11 @@ z2 "0 1 2 3 4", port: "usb_midi_2", channel: 3, cc: 28, mapping: {0=>20} # Send 
 
 ### Automate CC messages
 
-Midi CC messages can be automated using **automate**. Just turn some knobs on your synth, check out log for right port and channel, write ports and channel to the automate command and wiggle those knobs.
+Midi CC messages can be automated using **learn**. Just turn some knobs on your synth, check out log for right port and channel, write ports and channel to the automate command and wiggle those knobs.
 
 Automate records CC messages and sends those back automatically:
 ```
-automate knob: "cutoff", port_in: "2-_virus_ti_synth_5", port_out: "2-_virus_ti_synth_6", channel: 6, length: 5, stop: false
+learn knob: "cutoff", port_in: "2-_virus_ti_synth_5", port_out: "2-_virus_ti_synth_6", channel: 6, length: 5, stop: false
 ```
 
 ### Multi channel mode
