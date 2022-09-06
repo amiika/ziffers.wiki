@@ -112,3 +112,14 @@ Same rhythm can also be defined as more re-usable rhythmic pattern. It is easier
 # 12 kick - 90 hihat
 zplay "[: q K H [K K] H :4]", K: 12, H: 90, midi: true, port: "loopmidi", channel: 1
 ```
+
+Rhythmic patterns can also be sent to different channels with separate CC values using separate config:
+
+```
+M = {
+  X: {port: "port_1", channel: 3, note: 40},
+  H: {port: "port_2", channel: 2, note: 30, cc: 30, value: 50}
+}
+
+z1 "h X [h H,q X X,[q X e H H,q H X]]", use: M
+```

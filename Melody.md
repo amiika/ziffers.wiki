@@ -148,13 +148,18 @@ Sharps and flats are not sticky so you have to use it every time before the note
 
 # Microtonality
 
-Microtonality is supported by creating custom scales
+Microtonality is supported using default or custom scales
 
 ```
+zplay "q (0..7)", synth: :kalimba, scale: :ferahfeza # Default microtonal scales
 zplay "q 0 3 2 5 3 6", key: 59.34, scale: [0.3,0.12,1.234,2.2], synth: :kalimba # Custom microtonal key and scale
 zplay "q (: {(0.1,2.9)} {(3.1,6.9)} :30)", key: :D, scale: :minor, synth: :kalimba # Microtonal melody within given key and scale
 zplay "q {1.1 2.3 3.4}" # Multiple escaped microtonal pitches
 ```
+
+## Microtonality with MIDI pitch bend
+
+Microtonal notes are automatically converted and sent as pitch bend values. By default Ziffers expect pitch bend range to be +-1 semitones. You have to tweak the sound on your hardware synth / vst and set pitch bend to -1 / +1 semitones. Pitch bend range can be modified using **semitones** parameters, but changing number of semitones will affect the total pitch bend range and the accuracy of the transformed scale.
 
 # Octave change ^ _ or (oct)
 

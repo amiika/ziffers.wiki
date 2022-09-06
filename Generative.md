@@ -182,11 +182,11 @@ z1 "a (0..3*(1,7)) h ((0,2)..2*(1,9)) a (0..3*(-7,-5))", synth: :piano, key: :c4
 zplay "q (0..4*3)+(2..-5*2)"
 ```
 
-Sequences, random numbers and random picks can with set syntax **( )** to randomize or transform the set:
-
-**? = Randomize / take random n**
+Sequences, random numbers and random picks can be modified as lists using **( )** syntax:
 
 ```
+zplay "(0..7)" # Populate list
+
 zplay "(1..7)~" # Sequence in random order: "2135764"
 
 zplay "(1..7)~3" # Sequence from 1 to 7 take random 3: "152"
@@ -208,6 +208,30 @@ Lists can be assigned to control characters. This is a way of creating repeating
 zplay "A=(1..3 {(1,3)+2}) q A A A" # Repeats the assigned list
 zplay "A=(3 2 (1,5) 3) B=(? (1,3) 3) q A B A B" # Repeat two separate lists
 z1 "q A=(0 2 1 4) B=(5 4 3 2) (A B)+[1,2,3,4]" # Assign lists and reuse in lists for arithmetic operations
+```
+
+## Access and reverse list using index or ranges
+
+List values can be accessed using index values or ranges:
+
+```
+zplay "q (1..3)[2]" # Play value from index 2
+zplay "q (1..3)[1001]" # Wait what? Lists act like rings!
+zplay "q (1..3)~[2,6]" # Randomize and take 6 starting from index 2
+zplay "q (1..6)[(1,4)]" # Play value from random index
+zplay "q (0..7)[0..4]" # Populate list from 0 to 7 but only take first 4
+zplay "q (0..7)[3..]" # Take from index 3 to the end
+zplay "q (0..7)[..3]" # Take from end to the index 3
+zplay "q (0..7)[-2..3]" # Take from -2 to 3
+zplay "q A=(0..4) A (A)[0..3] (A)[..0]" # Assing list to value and modify it multiple times
+z1 "q (0..7)[(-2,3)..5]" # Or use any other random syntax inside accessors which makes things more interesting
+```
+
+Same works for ziffers "native" arrays also:
+
+```
+a = zparse "q 0..6"
+zplay a+a[0..4]+a[0..3]+a[..1]
 ```
 
 ## Lists and set theory
