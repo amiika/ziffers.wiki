@@ -42,11 +42,11 @@ zplay "vii%-2 iii%-1 vi%-1 ii v i%1 iv%2", chord_sleep: 0.25, key: :d, scale: :m
 List of all chord names:
 
 ```
-^maj	  = 047 # ^major or ^M
+^maj7   = 047 # ^major or ^M
 ^min  	= 037 # ^minor or ^m
 ^major7 = 04711 # ^maj7 or ^M7
-^7    	= 047T # ^dom7
-^m7  	  = 037{10} # ^minor7
+^7      = 047T # ^dom7
+^m7     = 037{10} # ^minor7
 ^aug    = 048 # ^augmented or ^a
 ^dim    = 036 # ^diminished or ^i
 ^dim7   = 0369 # ^diminished7 or ^i7
@@ -100,9 +100,9 @@ List of all chord names:
 
 # Some chords added to Sonic Pi via Monkeypatching
 
-^mM7 	    = 037{11} # https://en.wikipedia.org/wiki/Minor_major_seventh_chord
+^mM7      = 037{11} # https://en.wikipedia.org/wiki/Minor_major_seventh_chord
 ^maj7+5   = 048{11} # https://en.wikipedia.org/wiki/Augmented_major_seventh_chord
-^6+5 	    = 0489
+^6+5      = 0489
 ^maj7sus2 = 046
 ^maj7sus4 = 026
 ^7-5-3 	  = 036{10} # Missing altered chords: https://en.wikipedia.org/wiki/Altered_chord
