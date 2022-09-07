@@ -39,7 +39,7 @@ Chords can also be inverted using % char, for example %1 to invert all following
 zplay "vii%-2 iii%-1 vi%-1 ii v i%1 iv%2", chord_sleep: 0.25, key: :d, scale: :minor
 ```
 
-List of all chord names:
+List of all chord names (Pitch classes in chromatic scale):
 
 ```
 ^maj7   = 047       # ^major or ^M
