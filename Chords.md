@@ -42,18 +42,18 @@ zplay "vii%-2 iii%-1 vi%-1 ii v i%1 iv%2", chord_sleep: 0.25, key: :d, scale: :m
 List of all chord names:
 
 ```
-^maj7   = 047 # ^major or ^M
-^min  	= 037 # ^minor or ^m
-^major7 = 04711 # ^maj7 or ^M7
-^7      = 047T # ^dom7
-^m7     = 037{10} # ^minor7
-^aug    = 048 # ^augmented or ^a
-^dim    = 036 # ^diminished or ^i
-^dim7   = 0369 # ^diminished7 or ^i7
-^m7-5	  = 036{10} # ^m7b5 or ^halfdim or ^halfdiminished
+^maj7   = 047       # ^major or ^M
+^min  	= 037       # ^minor or ^m
+^major7 = 04711     # ^maj7 or ^M7
+^7      = 047T      # ^dom7
+^m7     = 037{10}   # ^minor7
+^aug    = 048       # ^augmented or ^a
+^dim    = 036       # ^diminished or ^i
+^dim7   = 0369      # ^diminished7 or ^i7
+^m7-5   = 036{10}   # ^m7b5 or ^halfdim or ^halfdiminished
 ^1    	= 0
 ^5    	= 07
-^+5  	  = 048
+^+5     = 048
 ^m+5  	= 038
 ^sus2   = 027
 ^sus4   = 057
