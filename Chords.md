@@ -8,6 +8,17 @@ zplay "[: i vi v :]" # Play chords as a sequence using default chord length of 1
 zplay "q [: iv 1 2 3 iii 2 3 4 ii 4 3 2 i 1 2 3 :]", chord_sleep: 0 # Play chord simultaniously with the melody using **chord_sleep**
 ```
 
+In major scale (or any other diatonic) roman numerals would correspond to these pitch classes:
+```
+i = 024
+ii = 135
+iii = 246
+iv = 357 or 35^0
+v = 468 or 46^1
+vi = 579 or 5^0^2
+vii = 68{10} or 6^1^3
+```
+
 Chord key is assigned with **key** parameter (defaults to major). Alternatively **chord_key** can be used to change the key for the chords.
 
 Chords can be customized by taking more notes from the scale or by using chord names. Works for major and minor scales only.

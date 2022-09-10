@@ -64,9 +64,13 @@ Don't ask how these actually work. I'v already forgotten :D
 
 ## Euclidean rhythm
 
-Euclidean rhythms can be used to create rhythms or complex rhythmic variation to melodies.
+Euclidean rhythms can be used to create rhythms or complex rhythmic variation to melodies. Ziffer's euclidean method is similar to Sonic Pi's spread method, but it extends it's features in many ways.
 
-Syntax: (onbeat)<2,4>(offbeat) where (offbeat) is optional (defaults to "r").
+Basic syntax: (onbeat)<2,4>(offbeat) where (offbeat) is optional (defaults to "r"). Onbeat / offbeat lists behaves as a ring.
+
+Set syntax: (onbeat)>2,4<(offbeat). The whole on/offbeat is inputted for each slot.
+
+Randomization: ((1,5) 2)<~2,4~<((3,4) 2). Generates new random elements for each slot in the spread. Works separately both ways: ((1,5) 2)<~2,4>((3,4)).
 
 ```
 # Basic syntax spreads everything inside a () set
@@ -74,6 +78,9 @@ z1 "q (X)<2,4>", X: :bd_haus
 
 # Multiple values create alternating patterns
 z1 "q (X S)<2,4>", X: :bd_haus, S: :drum_snare_soft
+
+# Changing direction inputs the whole list for each slot
+z1 "q (X S)>2,4>", X: :bd_haus, S: :drum_snare_soft
 
 # Third parameter rotates the euclid circle
 z1 "q (X S)<3,6,1>", X: :bd_haus, S: :drum_snare_soft
@@ -85,7 +92,11 @@ z1 "q (X S)<5,8>(H Z)", X: :bd_haus, S: :drum_snare_soft, H: :drum_cymbal_closed
 z1 "((e 4 2) (e 0 ?))<6,8>(q6 q(5,7))" # Patterns (e 4 2) (e 0 ?) are alternating in on set and patterns q6 q(5,7) in offset
 
 # And the whole thing can also be used with the melodies.
-z1 "((e 1 3) (e 5 2))<5,7>(6 8)"
+z1 "((e 1 3) (e 5 2))<5,7<(6 8)"
+
+# Each slot can be randomized individually. Test following separately to see the difference:
+z1 "((e (1,2) (3,6)) (e 5 2))<5,7<(q 6 (3,5))" # No randomization
+z1 "((e (1,2) (3,6)) (e 5 2))<~5,7~<(q 6 (3,5))" # Randomization
 
 # Or combination of samples and melodies. If note duration is changed within the pattern following rest duration must also be defined
 z1 "q (X (e 3 ? q))<5,7>", X: :bd_haus, S: :drum_snare_soft
