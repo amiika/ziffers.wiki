@@ -55,7 +55,8 @@ Totally random note lengths would sound well ... totally random, but since we of
 
 Example of two loops using random durations and different measure length:
 ```
-z0 "h 2 % [1 4 3, 2 4, 3 2 4 6, 1] | q 2 3 % 9 3"
+
+z0 "h 2 % [1 4 3, 2 4, 3 2 4 6, 1]| q 2 3 % 9 3", synth: :dtri, release: 0.1, attack: 0.1, sustain: 0.1, cutoff: 20
 
 z1 "h 3 2 % 3 [? 3, 3] | h 4 % ? ? 3", synth: :bass_foundation, octave: -2, measure_length: 2.0
 ```
