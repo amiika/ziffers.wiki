@@ -48,8 +48,19 @@ z1 "q 0 ? 1 ? 2 ? 3 ?"
 
 ```
 z1 "% ? % ?" # Can be used as random sleep
-z1 "{%>0.5?0:4} 3" # But mostly useful in conditional statements
+z1 "{%>0.5?0:4} 3" # or in conditional statements
 ```
+
+Totally random note lengths would sound well ... totally random, but since we often long for some sort of continuity, the random durations generated with the **%** are random within the measure length, which can be altered using **measure_length** parameter. By default measure length is 1.0.
+
+Example of two loops using random durations and different measure length:
+```
+z0 "h 2 % [1 4 3, 2 4, 3 2 4 6, 1] | q 2 3 % 9 3"
+
+z1 "h 3 2 % 3 [? 3, 3] | h 4 % ? ? 3", synth: :bass_foundation, octave: -2, measure_length: 2.0
+```
+
+It is completely optional to use the measure length. If the measures are full, all random relative durations will be 0.
 
 ## Random integer between x and y
 
