@@ -135,14 +135,11 @@ zplay "(1 2 3)<->(3 6 3)" # Difference of two sets
 ## List methods
 
 **!** Create unique set
-**@** Reflect list
 **&** Interpret integers as chords
 **$** Interpret integers as sequences
 
 ```
 zplay "(0 1 1 2)!" # ! Unique set: 0 1 2
-
-z1 "(1 2 3 4)@" # @ Reflect set. Nice for loops
 
 z1 "q ((-3..4){(3x+2)(3x^3)})$" # $ Splits generated integers 1432 -> 1 4 3 2
 
@@ -165,6 +162,27 @@ zplay "(10..12)&" # Sequence: 10 11 12
 zplay "(10..12)$" # Sequence: 1 0 1 1 1 2
 
 zplay "q (100..200+8)&" # Sequence of chords: 100 108 116 124 132 140 148 156 164 172 180 188 196
+```
+
+## List aliases
+
+In addition to list methods some transformations can also be called inside Ziffers syntax (For full list of transformations see Transformations-page).
+
+Shorthands defined for some transformations:
+
+**.r** Reflect set (aka .reflect)
+**.m** Mirror set (aka .mirror)
+**.rot** Rotate set (aka .rotate)
+**.s** Stretch (aka .stretch)
+**.sw** Swap (aka .swap)
+**.d** Deal (aka .deal)
+
+```
+z1 "(1 2 3 4).r" # @ Reflect set. Nice for loops
+z1 "(1 2 3 4).m" # @ Similar to reflect, but mirrors completely
+z1 "(1 2 3 4).rot" # Rotates set by 1
+z1 "(1 2 3 4).rot((1,4))" # Rotates set randomly
+z1 "(1 2 3 4).d((1,4))" # Deal randomly
 ```
 
 ## Sequences

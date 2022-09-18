@@ -198,6 +198,17 @@ Streches the notes given amount of times. Same method as in Sonic Pi.
 
 ```
 zplay "q 0 1 2", stretch: 2 # Plays 0 0 1 1 2 2
+zplay "(q 0 1 2).s(2)" # Shorthand
+```
+
+## Deal
+
+Deals the notes in imaginary decks and plays from left to right
+
+```
+zplay "1 2 3 4", deal: 2 # Deals two "decks" 3 1 and 2 4
+zplay "(1 2 3 4).d(2)" # Shorthand
+print zparse "1 2 3 4", deal: 3 # Array of [[4,1],[2],[3]] + hash crap
 ```
 
 # Object transformations

@@ -124,16 +124,38 @@ List of all chord names (Pitch classes in chromatic scale):
 
 ## Arpeggios
 
-You can also create melodies by playing chord arpeggios using G character and chords. You can use subset of ziffers notation to denote chord notes and note lengths (other than that might not work as expected).
-
-Arpeggio subset can be escaped using **'** right after the **G** character. Escaping is useful especially if combined with the note grouping. Alternatively **groups** parameter can be set to false.
+Arpeggios can be generated using the list syntax, where first list are the chords and the second list the indexes. See Generative-page for more information about the list notation.
 
 Examples:
 
+```
+zplay "(i ii iii iv v vi vii)@(q 0 1 2 1)"
+
+zplay "([: i^7 :3][: iv^dim7%-1 :3])@(q 0 1 e 2 1 0 1)", key: :d4, scale: :mixolydian
+
+zplay "([: i^7 :4][: iv%-1 :4])@(q 0 123)"
+
+zplay "([: i^7 :4] [: iv^7 :2] [: i^7 :2] v^7 iv^7 i^7 i^7)@(q 0 1 2 b3 3 b3 2 1)"
+
+zplay "((i ii iv)@(q 0 1 2 1))+(0 1 -1)" # Can be combined with other list transformations
+```
+
+FYI! Deprecated arpeggio notation (Might not work in the future):
 ```
 zplay "@(q 1 2 3 1) i ii iii iv v vi vii"
 
 zplay "@(q 0 1 e 2 1 0 1) [: i^7 :3][: iv^dim7%-1 :3]", key: :d4, scale: :mixolydian
 
 zplay "@(q 0 123) [: i^7 :4][: iv%-1 :4]"
+```
+
+### Horizontal arpeggio
+
+Horizontal arpeggios work in a similar way, but indexes work horizontally. This allows you to generate new melody out of existing one by manipulating the indexes.
+
+Examples:
+```
+zplay "(0 4 2 5 3 2)#(q 0 3 021)" # Selects 0 5 024
+zplay "(0 023)#(0 1 01 11)" # If chords are selected those are combined
+z1 "(0..7)#(q (0,4) ? 024)" # Indexes can be selected randomly
 ```

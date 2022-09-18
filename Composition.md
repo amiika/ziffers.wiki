@@ -8,11 +8,59 @@ Here are some things to help you out finding your own way!
 
 There are countless of ways to start composing. Melody first, chords first or rhythm first ... or maybe at the same time. Some like to throw the old rules to the bin and just wing it somehow. Do whatever feels good.
 
+## Song structure
+
+Typically songs follow a certain structure, like:
+
+Intro -> (Verse -> Chorus) <-> (Bridge -> Solo) -> Outro
+
+Structure can also be organized into sections (A-Z) with a certain length, for example:
+
+Section: 8 measures
+Form: AABA (32 measures)
+
+Sections can be combination of themes, verses, choruses or bridges and solos, or whatever. So in this case the example "AABA" could be
+(Intro -> Verse -> Chorus), (Verse -> Chorus), (Bridge -> Solo), (Chorus -> Outro)
+
+Instrumental pieces are often composed more freely and may follow some sort of simpler form, like:
+
+Intro -> (Buildup -> Hook) -> Outro
+
+Here buildup is just another word for a verse and hook is a type of instrumental chorus with some earworms in it.
+
+In the live coding setting, it may be difficult to follow such structures, as you are the composer, conductor and the orchestra at the same time (and sometimes the only audience as well). It is still important to have some sort of form in your head. In my book, it doesnt really matter what kind of form the music has, as long as it has some sort of repeating elements to come back to. In my confused mind the music is all about introducing melodically interesting themes, transitioning to new ones and then returning to the old ones that should already feel like familiar, warm and fuzzy.
+
+For a live coding and composition, you could use following simple structure as a guideline:
+
+Intro -> (Theme -> Transition) -> Outro
+
+In AABA form it could mean:
+
+(Intro -> A Theme), (A Theme), (B Theme), (A theme -> Outro)
+
 ## Rhythm first
 
+Percussion instruments and rhythm is usually used to outline the form of the song.
+
+In addition of keeping the rhythm, percussions can be used to emphasize transitions between the sections.
+
+It is perfectly fine to start with the percussions to introduce the beat and the general feel of the song. Start with something simple and build it up from there. Percussions don't have to be too complex.
+
+Starting with z0 syncs all following loops automatically. Stopping it will also stop loops z1-z9.
+
+```
+z0 "h X", X: :bd_haus # Metronome keeping everything in sync
+z1 "q r H", H: :drum_cymbal_closed
+```
+
+```
+z0 "h (X)<6,8>", X: :bd_haus
+z1 "q (H)<4,5>", H: :drum_cymbal_closed
+```
 
 ## Melody first
 
+... tbd.
 
 ##  Chords first
 
