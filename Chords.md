@@ -126,9 +126,9 @@ List of all chord names (Pitch classes in chromatic scale):
 
 Borrowed chords can be easily created using shorthand characters for modes (a-g). Combine chars with roman numerals, for example: iib (locrian), iiig (mixolydian).
 
-Suitable chord qualities for modal interchange can be found from the following table (or from internet):
+Suitable chord types for modal interchange can be found from the following table (or from the internet):
 
-| Char | Type  | Mode        |    |     |      |      |    |     |      |
+| Char | Type  | Mode        | i  | ii  | iii  | iv   | v  | vi  | vii  |
 | ---- | ----- | ----------- | -- | --- | ---- | ---- | -- | --- | ---- |
 | a    | Minor | :aeolian    | i  | II  | iii  | #iv¤ | V  | vi  | vii  |
 | b    | Minor | :locrian    | i¤ | bII | biii | iv   | bV | bVI | bvii |
@@ -138,12 +138,14 @@ Suitable chord qualities for modal interchange can be found from the following t
 | f    | Major | :lydian     | I  | II  | iii  | #iv¤ | V  | vi  | vii  |
 | g    | Major | :mixolydian | I  | ii  | iii¤ | IV   | v  | vi  | bVII |
 
-For example, some common chord progressions with modal interchange:
+Capital letters (meaning minor and major chords) etc. in the table are for info only. In ziffers, roman numerals are always in lower case, since chords are construcred from the given scale. Char column tells the character that is put after the roman numeral, like: "ia" or "ivg".
+
+Here are some common chord progressions with modal interchange:
 
 ```
 z1 "q i iiia iv iv", synth: :pluck, stretch: 4
 z1 "q i viia via i", synth: :pluck, stretch: 4
-z1 "q i viib vib viig^7", synth: :pluck, stretch: 4
+z1 "q i viib vib viig", synth: :pluck, stretch: 4
 ```
 
 ## Arpeggios
