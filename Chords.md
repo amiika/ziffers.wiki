@@ -128,7 +128,7 @@ Borrowed chords can be easily created using shorthand characters for modes (a-g)
 
 Suitable chord qualities for modal interchange can be found from the following table (or from internet):
 
-| Char | Type  | Mode        | Chords qualities                         |
+| Char | Type  | Mode        |    |     |      |      |    |     |      |
 | ---- | ----- | ----------- | -- | --- | ---- | ---- | -- | --- | ---- |
 | a    | Minor | :aeolian    | i  | II  | iii  | #iv¤ | V  | vi  | vii  |
 | b    | Minor | :locrian    | i¤ | bII | biii | iv   | bV | bVI | bvii |
