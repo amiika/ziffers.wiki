@@ -128,13 +128,13 @@ Borrowed chords can be easily created using shorthand characters for modes (a-g)
 
 Suitable chord qualities for modal interchange can be found from the following table (or from internet):
 
-| Char | Type  | Mode        |    |     |      |      |    |     |      |
-|-----------------------------------------------------------------------|
+| Char | Type  | Mode        | Chords qualities                         |
+| ---- | ----- | ----------- | -- | --- | ---- | ---- | -- | --- | ---- |
 | a    | Minor | :aeolian    | i  | II  | iii  | #iv¤ | V  | vi  | vii  |
 | b    | Minor | :locrian    | i¤ | bII | biii | iv   | bV | bVI | bvii |
 | c    | Major | :ionian     | I  | ii  | iii  | IV   | V  | vi  | vii¤ |
 | d    | Minor | :dorian     | i  | ii  | bIII | IV   | v  | vi¤ | bVII |
-| e    | Minor | :phrygian   | i  | bII | bIII | iv   | v¤ | bVI | bvii | 
+| e    | Minor | :phrygian   | i  | bII | bIII | iv   | v¤ | bVI | bvii |
 | f    | Major | :lydian     | I  | II  | iii  | #iv¤ | V  | vi  | vii  |
 | g    | Major | :mixolydian | I  | ii  | iii¤ | IV   | v  | vi  | bVII |
 
