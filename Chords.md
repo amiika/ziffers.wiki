@@ -122,6 +122,30 @@ List of all chord names (Pitch classes in chromatic scale):
 ^7-5+9	  = 046{10}{14}
 ```
 
+## Borrowed chords / Modal interchange
+
+Borrowed chords can be easily created using shorthand characters for modes (a-g). Combine chars with roman numerals, for example: iib (locrian), iiig (mixolydian).
+
+Suitable chord qualities for modal interchange can be found from the following table (or from internet):
+
+| Char | Type  | Mode        | Chords qualities                         |
+|-----------------------------------------------------------------------|
+| a    | Minor | :aeolian    | i  | II  | iii  | #iv¤ | V  | vi  | vii  |
+| b    | Minor | :locrian    | i¤ | bII | biii | iv   | bV | bVI | bvii |
+| c    | Major | :ionian     | I  | ii  | iii  | IV   | V  | vi  | vii¤ |
+| d    | Minor | :dorian     | i  | ii  | bIII | IV   | v  | vi¤ | bVII |
+| e    | Minor | :phrygian   | i  | bII | bIII | iv   | v¤ | bVI | bvii |
+| f    | Major | :lydian     | I  | II  | iii  | #iv¤ | V  | vi  | vii  |
+| g    | Major | :mixolydian | I  | ii  | iii¤ | IV   | v  | vi  | bVII |
+
+For example, some common chord progressions with modal interchange:
+
+```
+z1 "q i iiia iv iv", synth: :pluck, stretch: 4
+z1 "q i viia via i", synth: :pluck, stretch: 4
+z1 "q i viib vib viig^7", synth: :pluck, stretch: 4
+```
+
 ## Arpeggios
 
 Arpeggios can be generated using the list syntax, where first list are the chords and the second list the indexes. See Generative-page for more information about the list notation.

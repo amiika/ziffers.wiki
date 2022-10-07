@@ -58,6 +58,24 @@ z0 "h (X)<6,8>", X: :bd_haus
 z1 "q (H)<4,5>", H: :drum_cymbal_closed
 ```
 
+Example starting with simple "metronome" drums and adding second drumline. You can also try including the melody or bass lines first, before the expanded drum line.
+```
+samples = {
+  "K": :drum_bass_hard,
+  "S": :drum_snare_hard,
+  "C": :drum_cymbal_closed,
+  "O": :drum_cymbal_open
+}
+
+z0 "h K ``S", use: samples
+
+#z1 "[: q K C S C :15] q K K [K K] O", use: samples
+
+#z2 "R=((-3,5)) q 0 R 5 R 2 R 3 R", synth: :blade, scale: :mixolydian
+
+#z3 "[3,4,2] [0,-3,2]", octave: -2, synth: :bass_foundation
+```
+
 ## Melody first
 
 ... tbd.
@@ -102,4 +120,17 @@ Chord progressions can be used also for basslines. For example classic boogie wo
 ```
 zplay "@(q 0 1 2 b3 3 b3 2 1) [: i^7 :4] [: iv^7 :2] [: i^7 :2] v^7 iv^7 i^7 i^7"
 zplay "@(q 0 012 012 012) [: i iv i v%-1 i iv v i%2 :]"
+```
+
+Ambient chord progressions ...
+
+```
+z1 "8.0 vi iv%-2 i v%-2", key: :g, synth: :dark_ambience, release: 6.0, sustain: 2.0, res: 0.5, room: 200, amp: 2.0, decay: 2.0
+z2 "1.0 (vi%-2 iv%-2 i%-2 v%-2)@(0 2 1 (0..2)~ 0)", key: :g, synth: :organ_tonewheel, attack: 0.5, decay: 0.5, amp: 0.25
+```
+
+Modal interchange ...
+
+```
+z1 "(i^dim7 viib%-1 vif^i7%-3 viig^madd13%-1)@(q 0 1 e [3 2,2 3] q [1,0])", synth: :pluck
 ```
