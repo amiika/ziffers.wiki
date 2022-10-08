@@ -114,7 +114,7 @@ Examples:
   ```
 
 Additionally there are support for different array operations, such as:
- **<>** [zip](https://ruby-doc.org/core-3.0.2/Array.html#method-i-zip)
+ **<>** [zip(ish)](https://ruby-doc.org/core-3.0.2/Array.html#method-i-zip)
  **<*>** [pitch multiplication](https://en.wikipedia.org/wiki/Multiplication_(music))
  **<+>** [product](https://ruby-doc.org/core-3.0.2/Array.html#method-i-product)
  **<&>** [intersection](https://ruby-doc.org/core-3.0.2/Array.html#method-i-intersection)
@@ -124,7 +124,8 @@ Additionally there are support for different array operations, such as:
 Examples:
 
 ```
-zplay "(1 2 3)<>(3 6 3)" # Zip to sets
+zplay "(1 2 3)<>(3 6 3 2)" # Zip to sets, behaves like a ring if there are odd number of elements
+zplay "(q e)<>(3 6 3 2)" # Also works for note lengths or octaves etc.
 zplay "(1 2 3)<+>(3 6 3)" # Product of two sets
 zplay "(1 2 3)<*>(3 6 3)" # Two sets interval multiplication
 zplay "(1 2 3)<&>(3 6 3)" # Intersection of two sets
@@ -172,14 +173,17 @@ Shorthands defined for some transformations:
 
 **.r** Reflect set (aka .reflect)
 **.m** Mirror set (aka .mirror)
+**.i** Inverse pcs (aka .inverse)
 **.rot** Rotate set (aka .rotate)
 **.s** Stretch (aka .stretch)
 **.sw** Swap (aka .swap)
 **.d** Deal (aka .deal)
 
 ```
-z1 "(1 2 3 4).r" # @ Reflect set. Nice for loops
-z1 "(1 2 3 4).m" # @ Similar to reflect, but mirrors completely
+z1 "(1 2 3 4).r" # Reflect set. Nice for loops
+z1 "(1 2 3 4).m" # Similar to reflect, but mirrors completely
+z1 "(1 2 3 4).i" # Inverses pcs
+z1 "(1 2 3 4).i(3)" # Inverse transpose by 3
 z1 "(1 2 3 4).rot" # Rotates set by 1
 z1 "(1 2 3 4).rot((1,4))" # Rotates set randomly
 z1 "(1 2 3 4).d((1,4))" # Deal randomly
@@ -227,7 +231,7 @@ zplay "(1 3 4 6 7)~2" # Take different random 2: "3 6"
 
 zplay "(1 3 4 6 7)?2" # Take random 2: "3 3"
 
-z1 "<q. e e q>(: (1,4)..[5,6,7] :3)~" # Create random range between randomized values and add note lengths
+z1 "(q. e e q)<>(: (1,4)..[5,6,7] :3)~" # Create random range between randomized values and add note lengths by zipping
 ```
 
 ## Assign list to characters
@@ -290,18 +294,29 @@ pc_set = not_a_set.to_pc_set # Transform to pitch class set
 zplay pc_set
 ```
 
-## Set note lengths
+## List note lengths
 
-**<q e e> = note lengths**
+Use zip to set note lengths for the list:
+
 ```
-zplay "<q e>(1..4)" # With note lengths: "q2 e2 q3 e4"
+zplay "(q e)<>(1..4)" # With note lengths: "q 2 e 2 q 3 e 4"
 
-zplay "<q e>(1 2 3 4 5)" # With note lengths: "q1 e2 q3 e4 q5"
+zplay "(q e)<>(1 2 3 4 5)" # With note lengths: "q 1 e 2 q 3 e 4 q 5"
 
-zplay "<q e q>(1..9+2)+1*2" # Note lengths can be combined with any operations in a set
+zplay "(q e q)<>(1..9+2)+1*2" # Note lengths can be combined with any operations in a set
 ```
 
-## Set looping
+## Scales for lists
+
+Scales can be changed within the lists
+
+```
+zplay "<minor>(q 0 2 3 4 5 1) <major>(q 0 2 3 4 5 1)" # Set scales for different lists
+zplay "<a>(q 0 4 3 2) <c>(q 0 4 3 2) <f>(q 0 4 3 2)" # Use shorthands for modes
+zplay "L<mixolydian> 0 2 3 4 <minor>3 4 2 <major>(2 3 4 9)" # Too many ways to do the same thing ...
+```
+
+## Looping lists
 
 **(: :) = do n-times**
 ```
@@ -366,7 +381,7 @@ z2 "(036 468)*[1,-2,3,4]", scale: :minor
 
 Or some atonal mayhem:
 ```
-z1 "((((1,10)..(15,25))~*([2 3 1, -1 2 3, 5 3 2]))%24)<qee>", scale: :chromatic
+z1 "(q e e)<>((((1,10)..(15,25))~*([2 3 1, -1 2 3, 5 3 2]))%24)", scale: :chromatic
 z2 "q (0 31 2 46)*(2 [-1,-2,3] (3,4) (1,4))", scale: :chromatic
 ```
 
