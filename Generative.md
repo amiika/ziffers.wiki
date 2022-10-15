@@ -165,28 +165,34 @@ zplay "(10..12)$" # Sequence: 1 0 1 1 1 2
 zplay "q (100..200+8)&" # Sequence of chords: 100 108 116 124 132 140 148 156 164 172 180 188 196
 ```
 
-## List aliases
+## List transformations
 
 In addition to list methods some transformations can also be called inside Ziffers syntax (For full list of transformations see Transformations-page).
 
 Shorthands defined for some transformations:
 
-**.r** Reflect set (aka .reflect)
-**.m** Mirror set (aka .mirror)
-**.i** Inverse pcs (aka .inverse)
-**.rot** Rotate set (aka .rotate)
-**.s** Stretch (aka .stretch)
-**.sw** Swap (aka .swap)
-**.d** Deal (aka .deal)
+**<r>** Reflect set (aka reflect)
+**<m>** Mirror set (aka mirror)
+**<i>** Inverse pcs (aka inverse)
+**<rot>** Rotate set (aka rotate)
+**<s>** Stretch (aka stretch)
+**<sw>** Swap (aka swap)
+**<d>** Deal (aka deal)
+**<p>(index,items)** Get permutation with index, second parameter optional
 
 ```
-z1 "(1 2 3 4).r" # Reflect set. Nice for loops
-z1 "(1 2 3 4).m" # Similar to reflect, but mirrors completely
-z1 "(1 2 3 4).i" # Inverses pcs
-z1 "(1 2 3 4).i(3)" # Inverse transpose by 3
-z1 "(1 2 3 4).rot" # Rotates set by 1
-z1 "(1 2 3 4).rot((1,4))" # Rotates set randomly
-z1 "(1 2 3 4).d((1,4))" # Deal randomly
+z1 "q (1 2 3 4)<r>" # Reflect set. Nice for loops
+z1 "q (1 2 3 4)<m>" # Similar to reflect, but mirrors completely
+z1 "q (1 2 3 4)<i>" # Inverses pcs
+z1 "q (1 2 3 4)<i>(3)" # Inverse transpose by 3
+z1 "(q 0 1 2 3)<i>(0 -2 5 6)" # Cycle inversions
+z1 "q (1 2 3 4)<rot>" # Rotates set by 1
+z1 "q (1 2 3 4)<rot>((1,4))" # Rotates set randomly
+z1 "q (1 2 3 4)<d>((1,4))" # Deal randomly
+z1 "q (1 2 3 4)<p>(3,5)" # 3 note permutation index 5
+z1 "q (1 2 3 4)<p>(3,(0,5))" # 3 note permutation from random index
+z1 "(q 0 1 2 3)<p>(0 2 5 6)" # Cycle different permutations
+z1 "(i iva)@(q 0 1 2)<p>((0,7),2)" # Create arpeggios with random permutations size 2
 ```
 
 ## Sequences
