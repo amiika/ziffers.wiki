@@ -287,7 +287,7 @@ zplay "(1 2 q3)<|>(2 6 e3)" # Union of two sets with note lengths
 To change the behaviour use **Ziffers.set_eql_keys** method to define which keys are compared, for example:
 
 ```
-Ziffers.set_eql_keys([:pc,:sleep]) # Currently only global definition possible
+Ziffers.set_eql_keys([:pc,:duration]) # Currently only global definition possible
 
 zplay "(1 2 q3)<|>(2 6 e3)" # Union of two sets with different result
 ```

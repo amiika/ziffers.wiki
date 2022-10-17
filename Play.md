@@ -26,10 +26,10 @@ Plays ziffers syntax that is by default represented as pitch class integers 0-9.
 
 ```
 zplay 1 # Plays in :c :major
-zplay [1,2,3], key: "f", sleep: 0.25
+zplay [1,2,3], key: "f", duration: 0.25
 zplay "w1 h2 q3"
 zplay [[1,1],[2,0.5],[3,0.25]] # Is same as w1 h2 q3
-zplay rrand_i(1000, 100000000000000), sleep: 0.25 # Integer is parsed as a melody by default
+zplay rrand_i(1000, 100000000000000), duration: 0.25 # Integer is parsed as a melody by default
 zplay rrand_i(1000, 100000000000000), parse_chord: true # Use parse_chord to parse integer as chord
 ```
 
@@ -205,7 +205,7 @@ Examples:
 parsed = zparse "1"
 print parsed # Parsed and resolved melody
 
-parsed = zparse "{sleep: 0.25} 1"
+parsed = zparse "{duration: 0.25} 1"
 print parsed # Parsed melody with changed note duration
 
 parsed = zparse "{amp:2.5} {amp:3.0}(1 2) 3" # List notation applies to only those values in the list

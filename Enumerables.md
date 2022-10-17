@@ -27,8 +27,8 @@ z2 pi, rhythm: r_map, key: :c3, synth: :chipbass
 
 Or some very mathy jazz:
 ```
-z1 bruijn, sleep: ->(i){i%rrand_i(3,6)==0 ? 0.25 : 0.5}, scale: :blues_major, synth: :tri, amp: 0.5, release: 0.1, attack: 0.1, decay: 0.1
-z2 bruijn_walk, sleep: 0.5, key: :c3, synth: :fm
+z1 bruijn, duration: ->(i){i%rrand_i(3,6)==0 ? 0.25 : 0.5}, scale: :blues_major, synth: :tri, amp: 0.5, release: 0.1, attack: 0.1, decay: 0.1
+z2 bruijn_walk, duration: 0.5, key: :c3, synth: :fm
 ```
 
 ## Creating new enumerables
@@ -39,7 +39,7 @@ There couple of ways of creating enumerations. Using ranges and lazy enumeration
 ```
 # To infinity and beyond!
 sums = (1..Float::INFINITY).lazy.collect {|x| (x*x)}
-zplay sums, parse_chords: false, sleep: 0.125
+zplay sums, parse_chords: false, duration: 0.125
 ```
 
 Or by creating enumerations using Enumeration class:
@@ -82,7 +82,7 @@ Sequence in OEIS: [A000045](http://oeis.org/A000045)
 
 ```
 # Play fibonacci numbers as chords
-zplay fibonacci, sleep: 0.25
+zplay fibonacci, duration: 0.25
 ```
 
 ## **primes**: Prime numbers
@@ -91,10 +91,10 @@ Sequence in OEIS: [A000040](https://oeis.org/A000040)
 
 ```
 # Play primes as chords until 500
-zplay primes(500), sleep: 0.25
+zplay primes(500), duration: 0.25
 
 # Play primes as chords until memory runs out
-zplay primes, sleep: 0.25
+zplay primes, duration: 0.25
 ```
 
 ## Bruijn sequence
@@ -105,7 +105,7 @@ Sequence in OEIS: https://oeis.org/A000695
 ```
 n = bruijn.take(30)
 v = n.map {|n| n.to_s.split("") }.join(" ")
-zplay v, sleep: 0.25, synth: :piano
+zplay v, duration: 0.25, synth: :piano
 ```
 
 ## Bruijn walk sequence
@@ -116,14 +116,14 @@ Sequence in OEIS:	https://oeis.org/A059905
 ```
 n = bruijn_walk.take(30)
 v = n.map {|n| n.to_s.split("") }.join(" ")
-zplay v, sleep: 0.25, synth: :piano, octave: -2
+zplay v, duration: 0.25, synth: :piano, octave: -2
 ```
 
 ## **recaman**: Recaman
 
 ```
 # Play recaman sequence
-zplay recaman, sleep: 0.25
+zplay recaman, duration: 0.25
 ```
 
 ## **hoffQ**: Hofstadter Q-sequence
@@ -131,7 +131,7 @@ zplay recaman, sleep: 0.25
 Sequence in OEIS: [A005185](https://oeis.org/A005185)
 
 ```
-zplay hoffQ, sleep: 0.25, parse_chords: false, scale: :minor, rhythm: "eeqq"*2+"h q q"*2+"q e e q q"*2
+zplay hoffQ, duration: 0.25, parse_chords: false, scale: :minor, rhythm: "eeqq"*2+"h q q"*2+"q e e q q"*2
 ```
 
 ## **sterns**: Sterns sequence
@@ -139,7 +139,7 @@ zplay hoffQ, sleep: 0.25, parse_chords: false, scale: :minor, rhythm: "eeqq"*2+"
 Sequence in OEIS: [A002487](https://oeis.org/A002487)
 
 ```
-zplay sterns, sleep: 0.25, scale: :harmonic_minor
+zplay sterns, duration: 0.25, scale: :harmonic_minor
 ```
 
 ## **dress**: Dress sequences
@@ -154,7 +154,7 @@ zplay dress, synth: :chipbass, key: :d3, scale: :minor_pentatonic, rhythm: "eeqh
 Sequence in OEIS: [A000265](https://oeis.org/A000265)
 
 ```
-zplay frac2, sleep: 0.25
+zplay frac2, duration: 0.25
 ```
 
 ## **binrev(base=2)**: Reverse binary digits
@@ -163,7 +163,7 @@ Sequence in OEIS: [A030101](https://oeis.org/A030101)
 Optional parameter base, default=2.
 
 ```
-zplay binrev, sleep: 0.25
+zplay binrev, duration: 0.25
 ```
 
 ## **reverse_sum(n,base=10)**: Reverse sum of n in base x
@@ -190,14 +190,14 @@ Sequence in OEIS: [A000217](https://oeis.org/A000217)
 
 ```
 # Plays chords from triangular number sequence
-zplay triangular, sleep: 0.25
+zplay triangular, duration: 0.25
 ```
 
 ## **quadratic**: Quadratic function
 
 ```
 # Play values of y as chords
-z1 quadratic(1,100,1,-10,20), sleep: 0.2
+z1 quadratic(1,100,1,-10,20), duration: 0.2
 ```
 
 ### **aprog**: Arithmetic progression
@@ -205,11 +205,11 @@ z1 quadratic(1,100,1,-10,20), sleep: 0.2
 Create your own [Arithemitc progression](https://en.wikipedia.org/wiki/Arithmetic_progression).
 
 ```
-zplay aprog(1,4,5), sleep: 0.25
+zplay aprog(1,4,5), duration: 0.25
 print "Done!"
 
 # This one goes forever
-zplay aprog(1,4), sleep: 0.25
+zplay aprog(1,4), duration: 0.25
 ```
 
 ### **gprog**: Geometric progression
@@ -217,11 +217,11 @@ zplay aprog(1,4), sleep: 0.25
 Create your own [Geometric progression](https://en.wikipedia.org/wiki/Geometric_progression).
 
 ```
-zplay gprog(3,4,5), sleep: 0.25
+zplay gprog(3,4,5), duration: 0.25
 print "Done!"
 
 # This one goes forever
-zplay gprog(3,4), sleep: 0.25
+zplay gprog(3,4), duration: 0.25
 ```
 
 ## Continued fractions
@@ -251,7 +251,7 @@ zplay phi, rhythm: "eeqq"*2+"h q q"*2+"q e e q q"*2
 Sequence in OEIS: [A001113](http://oeis.org/A001113)
 
 ```
-zplay euler, sleep: 0.25
+zplay euler, duration: 0.25
 ```
 
 # Elementary cellular automaton
@@ -288,7 +288,7 @@ There are two type of markov chains implemented. Markov generator and markov ana
 Markov generator interprets integers (or hex strings) as markov chains. Input is interpreted as infinite chain, for example: 123 = 1 -> 2 -> 3 -> 1. More transitions between numbers will cause higher propability of changes, for example: 12344444444324, will repeat 4 more than the other numbers:
 
 ```
-zplay (markov_generator 12345), sleep: 0.25
+zplay (markov_generator 12345), duration: 0.25
 zplay markov_generator("034A34F3562G3"), rhythm: "hqq"*2+"qqeeee"*2
 ```
 

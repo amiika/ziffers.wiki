@@ -5,7 +5,7 @@ Chords can be played using groups of numbers "024 357" or using roman numerals: 
 ```
 zplay "[: i vi v :]" # Play chords as a sequence using default chord length of 1
 
-zplay "q [: iv 1 2 3 iii 2 3 4 ii 4 3 2 i 1 2 3 :]", chord_sleep: 0 # Play chord simultaniously with the melody using **chord_sleep**
+zplay "q [: iv 1 2 3 iii 2 3 4 ii 4 3 2 i 1 2 3 :]", chord_duration: 0 # Play chord simultaniously with the melody using **chord_duration**
 ```
 
 In major scale (or any other diatonic) roman numerals would correspond to these pitch classes:
@@ -47,7 +47,7 @@ zplay "i^maj*9" # Plays chord in 9 octaves (Current max)
 
 Chords can also be inverted using % char, for example %1 to invert all following chords up by one:
 ```
-zplay "vii%-2 iii%-1 vi%-1 ii v i%1 iv%2", chord_sleep: 0.25, key: :d, scale: :minor
+zplay "vii%-2 iii%-1 vi%-1 ii v i%1 iv%2", chord_duration: 0.25, key: :d, scale: :minor
 ```
 
 List of all chord names (Pitch classes in chromatic scale):

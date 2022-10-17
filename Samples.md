@@ -43,7 +43,7 @@ zplay "[: q X O e X X q O :2]", X: :bd_tek, O: :drum_snare_soft # Assign X and O
 zplay "[: q X O e X X q O :2]", use: {"X": :bd_tek, "O": :drum_snare_soft}
 
 # Sleep and other sample opts can be defined in hash
-zplay "[: O q X X X X :2]", X: :bd_tek, O: {sample: :ambi_choir, rate: 0.3, sleep: 0}
+zplay "[: O q X X X X :2]", X: :bd_tek, O: {sample: :ambi_choir, rate: 0.3, duration: 0}
 
 # Sample or midi mapping can also be edited in separate hash object
 n = {

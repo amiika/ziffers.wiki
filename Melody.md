@@ -37,7 +37,7 @@ zplay "q 0 1 2 3", scale: [1,2,1.234,2] # Custom scale via monkeypatch
 
 # Note lengths
 
-Default note length is a whole note **w**, meaning 1 beat of sleep after the note is played. Note lengths can be changed with characters, list notation or Z notation.
+Default note length is a whole note **w**, which means 4.0 beats of sleep after the note is played. Note lengths can be changed with characters, list notation or Z notation.
 
 Most common note length are:
 
@@ -54,28 +54,28 @@ zplay "|q 4 2 4 2 |q 4 5 4 2 |q 3 1 3 1 |q 3 4 3 1 |q 4 2 4 2 |q 4 5 4 2 | w4 |q
 ```
 
 ## List of all note length characters
-- **m** = Max = 15360 ticks = 8 beat
-- **k** = Max triplet = 10240 ticks = 5,333 beat
-- **l** = Long = 7680 ticks = 4 beats
-- **p** = Long triplet = 5120 ticks = 2,666 beat
-- **d** = Double whole = 3840 ticks = 2 beat
-- **c** = Double whole triplet = 2560 ticks = 1,333 beat
-- **w** = Whole = 1920 ticks = 1 beat
-- **y** = Whole triplet = 1280 = 0,666 beat
-- **h** = Half = 960 ticks = 0.5 beat
-- **n** = Half triplet = 640 ticks = 0.333 beats
-- **q** = Quarter = 480 ticks = 0.25 beat
-- **a** = Quarter triplet = 320 ticks = 0,1666 beat
-- **e** = Eighth = 240 ticks = 0.125 beat
-- **f** = Eight triplet = 160 ticks = 0,08333 beat
-- **s** = Sixteenth = 120 ticks = 0.0625 beat
-- **x** = Sixteenth triplet = 80 ticks = 0,041666 beat
-- **t** = Thirty-second = 60 ticks = 0.03125 beat
-- **g** = Thirty-second triplet = 40 ticks = 0,0208333 beat
-- **u** = Sixty-fourth = 30 ticks = 0.015625 beat
-- **j** = Sixty-fourth triplet = 20 ticks = 0,01041666 beat
-- **o** = Hundred twenty-eighth = 10 ticks = 0.005 beat
-- **z** = Zero = 0 ticks = 0 beat
+- **m** = Max = 15360 ticks = 8 duration
+- **k** = Max triplet = 10240 ticks = 5,333 duration
+- **l** = Long = 7680 ticks = 4 durations
+- **p** = Long triplet = 5120 ticks = 2,666 duration
+- **d** = Double whole = 3840 ticks = 2 duration
+- **c** = Double whole triplet = 2560 ticks = 1,333 duration
+- **w** = Whole = 1920 ticks = 1 duration
+- **y** = Whole triplet = 1280 = 0,666 duration
+- **h** = Half = 960 ticks = 0.5 duration
+- **n** = Half triplet = 640 ticks = 0.333 duration
+- **q** = Quarter = 480 ticks = 0.25 duration
+- **a** = Quarter triplet = 320 ticks = 0.1666 duration
+- **e** = Eighth = 240 ticks = 0.125 duration
+- **f** = Eight triplet = 160 ticks = 0,08333 duration
+- **s** = Sixteenth = 120 ticks = 0.0625 duration
+- **x** = Sixteenth triplet = 80 ticks = 0,041666 duration
+- **t** = Thirty-second = 60 ticks = 0.03125 duration
+- **g** = Thirty-second triplet = 40 ticks = 0,0208333 duration
+- **u** = Sixty-fourth = 30 ticks = 0.015625 duration
+- **j** = Sixty-fourth triplet = 20 ticks = 0,01041666 duration
+- **o** = Hundred twenty-eighth = 10 ticks = 0.005 duration
+- **z** = Zero = 0 ticks = 0 duration
 
 Note that **i**, **v** (chords), **r** (rest) and **b** (flat) are exceptions to a rule that all lower letters are note lengths!
 
@@ -124,10 +124,9 @@ zplay "q 2 6 h [1 3 2] q 5 1 h [4 3 2]"
 
 Default note length can also be changed via parameter, for example:
 ```
-# Plays short e f g notes for 1 note per beat.
-zplay "1 2 3", release:0.25, sleep: 0.25
-zplay "1 2 3", release: [0.25,0.5].ring, sleep: [0.25,0.5].ring # Alternate for each note
-z1 "1 2 3", release: [0.25,0.5], sleep: [0.25,0.5] # Alternate for each cycle
+zplay "1 2 3", release: 0.25, duration: 0.25
+zplay "1 2 3", release: [0.25,0.5].ring, duration: [0.25,0.5].ring # Alternate for each note
+z1 "1 2 3", release: [0.25,0.5], duration: [0.25,0.5] # Alternate for each cycle
 ```
 
 # Rest or silence
@@ -269,8 +268,8 @@ List of control characters:
 - **D** = :decay
 - **S** = :sustain
 - **R** = :release
-- **Z** = :sleep
-- **X** = :chordSleep
+- **Z** = :duration
+- **X** = :chord_duration
 - **I** = :pitch
 - **K** = :key
 - **L** = :scale
@@ -313,6 +312,7 @@ Slides the next note to next note or group of notes, for example:
 zplay "q ~09"
 zplay "q ~0123"
 zplay "q ~<0.1>01910 "
+zplay "q2 e 2 1 2 e ~<0.1>25 q. 4 2 e.. ~<0.1>25 4 q ~<0.15>2121", synth: :chiplead
 ```
 
 # Alternative degree based notation

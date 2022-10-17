@@ -54,7 +54,7 @@ Partial melody **retrograde: [2,4]** where first value is the start index and la
 Splitted melody **retrograde: 3** where value is the number of parts the melody is splitted before the reverse.
 
 ```
-zplay "i 1 2 vi%-2 3 4", chord_sleep: 0, retrograde: true
+zplay "i 1 2 vi%-2 3 4", chord_duration: 0, retrograde: true
 zplay "0 1 2 3 4 5", retrograde: 1..2
 zplay "0 1 2 3 4 5", retrograde: 2
 ```
@@ -64,7 +64,7 @@ zplay "0 1 2 3 4 5", retrograde: 2
 Reverses melody including the chords.
 
 ```
-zplay "i 1 2 vi%-2 3 4", chord_sleep: 0, reverse: true
+zplay "i 1 2 vi%-2 3 4", chord_duration: 0, reverse: true
 zplay "0 1 2 3", reverse: true
 ```
 
