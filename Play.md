@@ -154,7 +154,7 @@ Consider committing new mappings to the github for ease of use.
 Plays midi notes using space separated midi notation:
 
 ```
-zplay "[: q 53 53 53 57 h 60 q 53 53 < h 55 q 60 60 h 57 q 53 53 ; q 55 55 57 55 w 53 > :]", midi: true, synth: :piano
+zplay "[: q 53 53 53 57 h 60 q 53 53 <(h 55 q 60 60 h 57 q 53 53) (q 55 55 57 55 w 53)> :]", midi: true, synth: :piano
 ```
 
 ## Parse degrees from note names

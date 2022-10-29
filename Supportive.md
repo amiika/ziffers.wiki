@@ -67,8 +67,8 @@ Example of using Ziffers with default Sonic Pi methods:
 ```
 use_synth :piano
 
-ievanpolka = "[: q 0 e0 e0 0 1 | 2 0 0 2 | < 1 -1 -1 1 | 2 0 h0 ; q.4 e3 2 1 | 2 0 h0 > :]"\
-  "[: 4 e4 e4 3 2 | 1 -1 -1 1| < 3 e3 e3 2 1 | 2 0 0 2 ; 3 e3 e3 2 1 | 2 0 h0 > :]"
+ievanpolka = "[: q 0 e0 e0 0 1 | 2 0 0 2 <(1 -1 -1 1 | 2 0 h0) (q.4 e3 2 1 | 2 0 h0)> :]"\
+  "[: 4 e4 e4 3 2 | 1 -1 -1 1 <(3 e3 e3 2 1 | 2 0 0 2) (3 e3 e3 2 1 | 2 0 h0)> :]"
 
 n = zparse(ievanpolka,{key:"C", scale:"minor"})
 notes = n.notes

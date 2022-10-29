@@ -93,7 +93,7 @@ m = {
   O: { sample: :drum_cymbal_open, amp: ->(){rrand 0.5, 2.0}}
 }
 
-z1 "[:h [KH H] [SH H] [KH KH] <[SH H];[SH K]>:]", use: m
+z1 "[:h [KH H] [SH H] [KH KH] <[SH H] [SH K]>:]", use: m
 ```
 
 Note that use of **adjust** will override any sample spesific options.

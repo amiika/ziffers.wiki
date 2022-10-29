@@ -47,7 +47,7 @@ z1 "q 0 ? 1 ? 2 ? 3 ?"
 ## Random decimal (Between 1.0 and 0.01)
 
 ```
-z1 "% ? % ?" # Can be used as random sleep
+z1 "% ? % ?" # Can be used as random duration
 z1 "{%>0.5?0:4} 3" # or in conditional statements
 ```
 

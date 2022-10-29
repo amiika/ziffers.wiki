@@ -246,13 +246,29 @@ zplay "[: q 0 1 2 0 :] [: q 2 3 h4 :] [: [: e 4 5 4 3 q 2 0 :][: q 0 _4 h0 :] :]
 
 ## Alternative sections or numbered endings
 
-Use **< part ; part >** in repeats for alternative sections, like "[: 1 2 3 < 4 3 2 ; 5 4 3 > :]".
+Use cyclic syntax **<(part) (part)>** in repeats for alternative sections, like "[: 1 2 3 <(4 3 2) (5 4 3)> :]".
 
 Alternative endings in ievan polkka:
 
 ```
-zplay "[: q 0 e0 e0 0 1 | q 2 0 0 2 | < q 1 -1 -1 1 | q 2 0 h0  | ; | q.4 e3 q 2 1  | q 2 0 h0 > :] "\
-  "[: q 4 e4 e4 3 2 | q 1 -1 -1 1 | < q 3 e3 e3 2 1 | q 2 0 0 2 | ; | q 3 e3 e3 2 1 | q 2 0 h0 > :]", key: :g, scale: :minor
+zplay "[: q 0 e0 e0 0 1 | q 2 0 0 2 <(q 1 -1 -1 1 | q 2 0 h0) (q.4 e3 q 2 1  | q 2 0 h0)> :] "\
+  "[: q 4 e4 e4 3 2 | q 1 -1 -1 1 <(q 3 e3 e3 2 1 | q 2 0 0 2) (q 3 e3 e3 2 1 | q 2 0 h0)> :]", key: :g, scale: :minor
+```
+
+## Nested cycles
+
+Cycles can be also be nested and include any generative syntax:
+
+```
+zplay "[: 0 2 <1 (1,6) <4 7>> :6]" # Cycles with normal repeat
+zplay "(: 0 2 <1 (1,6) <4 7>> :6)" # Cycles with generative repeat
+```
+
+Cyclic syntax can also be used directly in loops to create alternating patterns:
+
+```
+z1 "<[2,5,0] 6 0 (1,5)>", scale: :ahirbhairav
+z1 "3 <3 6> 7 <2 1> 4 <3 <5 (e (1,4) 3)>>", scale: :bayati
 ```
 
 # Control characters
