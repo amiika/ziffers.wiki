@@ -19,6 +19,18 @@ e = a.transpose -3
 zplay (a*2+b*2+c*2+d*2+b+e)*2
 ```
 
+Alternatively numeric transformations can be done inline (not including augment, tonnetz etc.), for example:
+
+```
+zplay "(0 2 3 5)<inverse>(-2)" # Single inverse
+zplay "(0 2 3 5)<inverse>(-2 1 4 2)" # Multiple inverses in row
+z1 "(0 3 2 5)<retrograde> # Normal retrograde
+z1 "(0 3 2 5)<retrograde>((0,3))" # Retrograde from random index
+z1 "(e 0 3 6 8)<flex>(1 2 3)" # Stretch durations
+z1 "(e 0 3 6 8)<stretch>(1 2 3)" # Add number of notes
+zplay "(q 0 1 2 3)<fuse>(0 3 2 5)" # Creates one long melody by injecting intervals
+```
+
 Transformations can also be executed with cycle specific options using using **cycle** or by using lambdas:
 ```
 z1 "q 0 1 2 3", cycle: {at: 2, harmonize: 3 } # 2 = every second
@@ -198,7 +210,7 @@ Streches the notes given amount of times. Same method as in Sonic Pi.
 
 ```
 zplay "q 0 1 2", stretch: 2 # Plays 0 0 1 1 2 2
-zplay "(q 0 1 2).s(2)" # Shorthand
+zplay "(q 0 1 2)<stretch>(2 3 4)" # Inline
 ```
 
 ## Deal
@@ -209,6 +221,7 @@ Deals the notes in imaginary decks and plays from left to right
 zplay "1 2 3 4", deal: 2 # Deals two "decks" 3 1 and 2 4
 zplay "(1 2 3 4).d(2)" # Shorthand
 print zparse "1 2 3 4", deal: 3 # Array of [[4,1],[2],[3]] + hash crap
+z1 "(0..7)<deal>((2,6))" # Inline random dealing
 ```
 
 # Object transformations
@@ -222,6 +235,7 @@ Transpose pitches within the given key and scale
 ```
 z1 "q 0 3 6 8", transpose: -3 # Transpose all pitched by -3
 z2 "q 0 3 6 8", transpose: [-3,-2,-1] # Transpose first pitch by -3, second by -2 ...
+z3 "(q 0 3 6 8)<transpose>(3 4 2 1)" # Inline multiple transposes
 ```
 
 ## Inverse
@@ -231,6 +245,7 @@ Inverses pitches within the given key and scale
 ```
 z1 "q 0 3 6 8", inverse: -1
 z2 "q 0 3 6 8", inverse: [0,1-2,-1]
+z3 "(q 0 3 6 8)<i>(3 -2 4 -1)" # Inline inverse with shorthand
 ```
 
 ## Add
@@ -298,6 +313,7 @@ Flex will multiply or shorten the length of the melody
 zplay "q 0 1 2 3"
 zplay "q 0 1 2 3", flex: 1
 zplay "q 0 1 2 3", flex: -0.5
+z3 "(e 0 3 6 8)<flex>(1 2 3)" # Inline flex
 ```
 
 ## Silence

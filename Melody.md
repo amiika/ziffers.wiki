@@ -267,8 +267,10 @@ zplay "(: 0 2 <1 (1,6) <4 7>> :6)" # Cycles with generative repeat
 Cyclic syntax can also be used directly in loops to create alternating patterns:
 
 ```
-z1 "<[2,5,0] 6 0 (1,5)>", scale: :ahirbhairav
-z1 "3 <3 6> 7 <2 1> 4 <3 <5 (e (1,4) 3)>>", scale: :bayati
+z1 "<1 <2 <3 <4 <5 6>>>>>" # Even simple nested cycles forms nice melodies
+z1 "<(1 2) <(2 4) <(3 1) <(4 6) <(5 4) (6 2)>>>>>" # Nested cycles can contain lists
+z1 "<[2,5,0] 6 0 <(1,3) (3,6)>>", scale: :ahirbhairav # Or random syntax
+z1 "3 <3 6> 7 <2 1> 4 <3 <5 (e (1,4) 3)>>", scale: :bayati # Parallel and nested cycles can be combined
 ```
 
 # Control characters
