@@ -104,6 +104,20 @@ z1 "q (X (e 3 ? q))<5,7>", X: :bd_haus, S: :drum_snare_soft
 # Euclidean cycles and rotation can also be randomized:
 z1 "q (0 2)<[2,3],[4,5],[0,1,2]>(4 3)"
 z2 "q (0 2)<(1,4),(4,5)>(4 3)"
+
+# Euclidean cycles also support inner cycles, ~ flag evaluates the cycles within the first run.
+
+z1 "(<0 1 2> <3 2>)<2,4>(1 2)"    # First run: 0 1 3 2
+z1 "(<0 1 2> <3 2>)<2,4>(<1 2>)"  # First run: 0 1 3 1
+z1 "(<0 1 2> <3 2>)<2,4~>(<1 2>)" # First run: 0 1 3 2
+z1 "(<0 1 2> <3 2>)<4,8>(1 2)"    # First run: 0 1 3 2 0 1 3 2
+z1 "(<0 1 2> <3 2>)<~4,8>(1 2)"   # First run: 0 1 3 2 1 1 2 2
+
+# Euclidean cycles can also be cycled or Nested
+
+z1 "<(1 2 3)<1,5~>(4 (1,5) 6) (1 <2 3> 2)<2,5~>(<4 5 6>)>" # Cycles euclidean cycles
+z1 "(1 2 (1 2)<1,5~>(4 (1,5)))<1,5~>(4 (1 2 )<1,5~>(4 (1,5)) (1,5))" # Nested euclidean cycles
+
 ```
 
 # Rhythm with MIDI

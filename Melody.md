@@ -267,7 +267,8 @@ zplay "(: 0 2 <1 (1,6) <4 7>> :6)" # Cycles with generative repeat
 Cyclic syntax can also be used directly in loops to create alternating patterns:
 
 ```
-z1 "<1 <2 <3 <4 <5 6>>>>>" # Even simple nested cycles forms nice melodies
+z1 "<q e e q s s s s e e> <0 2 3 5 7 3>", key: :d3, synth: :organ_tonewheel, sustain: 0.1 # Parallel cycles of different sizes
+z1 "<1 <2 <3 <4 <5 6>>>>>" # Nested cycles to form simple melodies
 z1 "<(1 2) <(2 4) <(3 1) <(4 6) <(5 4) (6 2)>>>>>" # Nested cycles can contain lists
 z1 "<[2,5,0] 6 0 <(1,3) (3,6)>>", scale: :ahirbhairav # Or random syntax
 z1 "3 <3 6> 7 <2 1> 4 <3 <5 (e (1,4) 3)>>", scale: :bayati # Parallel and nested cycles can be combined
