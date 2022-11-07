@@ -1,6 +1,6 @@
 # Euclidean rhythm categories
 
-Euclidean rhythms are characterized here as **Even, Deep, Irregular** and rest by the number of consecutive beats as **Single, Double, Triple, Quad, Quintuple, Dense**.
+Euclidean rhythms are listed here by the necklace length and characterized as **Even, Deep, Irregular** or by the number of consecutive beats as **Single, Double, Triple, Quad, Quintuple** and rest as **Dense**.
 
 Even rhythms have all offbeats evenly spaced without any consecutive beats. Some rhythms can also be categorized as deep, using fancy mathematical [proofs](http://www.cccg.ca/proceedings/2005/84.pdf). Erdos deep rhythms are somehow distributed evenly in pairwise manner, but the explanation is beyond mere mortals. Erdos deep rhythms never have consecutive beats and are mostly evenly spaced with some irregularity. Winograd deep rhytms are also Erdos deep but also always have exactly one consecutive beat in the rhythm necklace. Irregular rhythms (also known as [Aksak](https://en.wikipedia.org/wiki/Aksak) have a combination of unequal beats and have sort of ethnic feel.
 
