@@ -5,7 +5,7 @@ Even rhythms have all offbeats evenly spaced without any consecutive beats. Some
 Rest of the euclidean rhythms fall into the categories characterized by number of consecutive beats. Single is used for uneven rhythms that dont quite qualify as irreqular, but also doesnt have any consecutive beats. Double is used for rhythms that have pair of onbeats in a row. Mixed Double is used for mixed pairs and single beats. Triple is used for three consecutive beats and so on ... Consecutive beats larger than 5 (**Quintuple**) are just marked as **Dense**
 
 | Euclid | Binary | Category    | Fancy proofs |
-| -----  | ------ | ----------- |
+| -----  | ------ | ----------- | ------------ |
 | <1,2>  | 10 | Deep | Erdos |
 | <2,2>  | 11 | Dense | |
 | <1,3>  | 100 | Deep | Erdos |
