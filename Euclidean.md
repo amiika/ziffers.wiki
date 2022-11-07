@@ -1,31 +1,63 @@
+# Euclidean rhythms
+
 Euclidean rhythms are characterized here as **Even, Deep, Irregular** and rest by the number of consecutive beats as **Single, Double, Triple, Quad, Quintuple, Dense**.
 
 Even rhythms have all offbeats evenly spaced without any consecutive beats. Some rhythms can also be categorized as deep, using fancy mathematical [proofs](http://www.cccg.ca/proceedings/2005/84.pdf). Erdos deep rhythms are somehow distributed evenly in pairwise manner, but the explanation is beyond mere mortals. Erdos deep rhythms never have consecutive beats and are mostly evenly spaced with some irregularity. Winograd deep rhytms are also Erdos deep but also always have exactly one consecutive beat in the rhythm necklace. Irregular rhythms (also known as [Aksak](https://en.wikipedia.org/wiki/Aksak) have a combination of unequal beats and have sort of ethnic feel.
 
 Rest of the euclidean rhythms fall into the categories characterized by number of consecutive beats. Single is used for uneven rhythms that dont quite qualify as irreqular, but also doesnt have any consecutive beats. Double is used for rhythms that have pair of onbeats in a row. Mixed Double is used for mixed pairs and single beats. Triple is used for three consecutive beats and so on ... Consecutive beats larger than 5 (**Quintuple**) are just marked as **Dense**
 
+## 2
+
+Even: 1 2
+
 | Euclid | Binary | Category    | Fancy proofs |
 | -----  | ------ | ----------- | ------------ |
 | <1,2>  | 10 | Deep | Erdos |
 | <2,2>  | 11 | Dense | |
+
+
+## 3
+
+Even: 1 3 
+Odd: 2
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,3>  | 100 | Deep | Erdos |
 | <2,3>  | 101 | Deep | Winograd |
 | <3,3>  | 111 | Dense | |
+
+## 4
+
+Even: 1 2 4
+Odd: 3
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,4>  | 1000 | Deep | Erdos |
 | <2,4>  | 1010 | Even - Deep | Erdos |
 | <3,4>  | 1011 | Triple | |
 | <4,4>  | 1111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,5>  | 10000 | Deep | Erdos |
 | <2,5>  | 10010 | Irregular | Authentic Aksak |
 | <3,5>  | 10110 | Deep | Winograd |
 | <4,5>  | 10111 | Dense | |
 | <5,5>  | 11111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,6>  | 100000 | Deep | Erdos |
 | <2,6>  | 100100 | Deep | Erdos |
 | <3,6>  | 101010 | Even - Deep | Erdos |
 | <4,6>  | 101101 | Double | |
 | <5,6>  | 101111 | Dense | |
 | <6,6>  | 111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,7>  | 1000000 | Deep | Erdos |
 | <2,7>  | 1000100 | Deep | Erdos |
 | <3,7>  | 1001010 | Irregular | Authentic Aksak |
@@ -33,6 +65,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <5,7>  | 1011101 | Mixed Triple | |
 | <6,7>  | 1011111 | Dense | |
 | <7,7>  | 1111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,8>  | 10000000 | Deep | Erdos |
 | <2,8>  | 10001000 | Deep | Erdos |
 | <3,8>  | 10010100 | Irregular | Pseudo Aksak |
@@ -41,6 +76,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <6,8>  | 10111011 | Triple | |
 | <7,8>  | 10111111 | Dense | |
 | <8,8>  | 11111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,9>  | 100000000 | Deep | Erdos |
 | <2,9>  | 100001000 | Deep | Erdos |
 | <3,9>  | 100100100 | Deep | Erdos |
@@ -50,6 +88,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <7,9>  | 101111011 | Dense | |
 | <8,9>  | 101111111 | Dense | |
 | <9,9>  | 111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,10> | 1000000000 | Deep | Erdos |
 | <2,10> | 1000010000 | Deep | Erdos |
 | <3,10> | 1000100100 | Deep | Erdos |
@@ -60,6 +101,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <8,10>  | 1011110111 | Dense | |
 | <9,10>  | 1011111111 | Dense | |
 | <10,10> | 1111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,11>  | 10000000000 | Deep | Erdos |
 | <2,11>  | 10000010000 | Deep | Erdos |
 | <3,11>  | 10001001000 | Deep | Erdos |
@@ -71,6 +115,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <9,11>  | 10111110111 | Dense | |
 | <10,11> | 10111111111 | Dense | |
 | <11,11> | 11111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,12>  | 100000000000 | Deep | Erdos |
 | <2,12>  | 100000100000 | Deep | Erdos |
 | <3,12>  | 100010001000 | Deep | Erdos |
@@ -83,6 +130,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <10,12> | 101111101111 | Dense | |
 | <11,12> | 101111111111 | Dense | |
 | <12,12> | 111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,13>  | 1000000000000 | Deep | Erdos |
 | <2,13>  | 1000000100000 | Deep | Erdos |
 | <3,13>  | 1000010001000 | Deep | Erdos |
@@ -96,6 +146,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <11,13> | 1011111101111 | Dense | |
 | <12,13> | 1011111111111 | Dense | |
 | <13,13> | 1111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,14>  | 10000000000000 | Deep | Erdos |
 | <2,14>  | 10000001000000 | Deep | Erdos |
 | <3,14>  | 10000100010000 | Deep | Erdos |
@@ -110,6 +163,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <12,14> | 10111111011111 | Dense | |
 | <13,14> | 10111111111111 | Dense | |
 | <14,14> | 11111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,15>  | 100000000000000 | Deep | Erdos |
 | <2,15>  | 100000001000000 | Deep | Erdos |
 | <3,15>  | 100001000010000 | Deep | Erdos |
@@ -125,6 +181,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <13,15> | 101111111011111 | Dense | |
 | <14,15> | 101111111111111 | Dense | |
 | <15,15> | 111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,16>  | 1000000000000000 | Deep | Erdos |
 | <2,16>  | 1000000010000000 | Deep | Erdos |
 | <3,16>  | 1000001000010000 | Deep | Erdos |
@@ -141,6 +200,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <14,16> | 1011111110111111 | Dense | |
 | <15,16> | 1011111111111111 | Dense | |
 | <16,16> | 1111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,17>  | 10000000000000000 | Deep | Erdos |
 | <2,17>  | 10000000010000000 | Deep | Erdos |
 | <3,17>  | 10000010000100000 | Deep | Erdos |
@@ -158,6 +220,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <15,17> | 10111111110111111 | Dense | |
 | <16,17> | 10111111111111111 | Dense | |
 | <17,17> | 11111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,18>  | 100000000000000000 | Deep | Erdos |
 | <2,18>  | 100000000100000000 | Deep | Erdos |
 | <3,18>  | 100000100000100000 | Deep | Erdos |
@@ -176,6 +241,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <16,18> | 101111111101111111 | Dense | |
 | <17,18> | 101111111111111111 | Dense | |
 | <18,18> | 111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,19>  | 1000000000000000000 | Deep | Erdos |
 | <2,19>  | 1000000000100000000 | Deep | Erdos |
 | <3,19>  | 1000000100000100000 | Deep | Erdos |
@@ -195,6 +263,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <17,19> | 1011111111101111111 | Dense | |
 | <18,19> | 1011111111111111111 | Dense | |
 | <19,19> | 1111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,20>  | 10000000000000000000 | Deep | Erdos |
 | <2,20>  | 10000000001000000000 | Deep | Erdos |
 | <3,20>  | 10000001000001000000 | Deep | Erdos |
@@ -215,6 +286,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <18,20> | 10111111111011111111 | Dense | |
 | <19,20> | 10111111111111111111 | Dense | |
 | <20,20> | 11111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,21>  | 100000000000000000000 | Deep | Erdos |
 | <2,21>  | 100000000001000000000 | Deep | Erdos |
 | <3,21>  | 100000010000001000000 | Deep | Erdos |
@@ -236,6 +310,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <19,21> | 101111111111011111111 | Dense | |
 | <20,21> | 101111111111111111111 | Dense | |
 | <21,21> | 111111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,22>  | 1000000000000000000000 | Deep | Erdos |
 | <2,22>  | 1000000000010000000000 | Deep | Erdos |
 | <3,22>  | 1000000010000001000000 | Deep | Erdos |
@@ -258,6 +335,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <20,22> | 1011111111110111111111 | Dense | |
 | <21,22> | 1011111111111111111111 | Dense | |
 | <22,22> | 1111111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,23>  | 10000000000000000000000 | Deep | Erdos |
 | <2,23>  | 10000000000010000000000 | Deep | Erdos |
 | <3,23>  | 10000000100000010000000 | Deep | Erdos |
@@ -281,6 +361,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <21,23> | 10111111111110111111111 | Dense | |
 | <22,23> | 10111111111111111111111 | Dense | |
 | <23,23> | 11111111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,24>  | 100000000000000000000000 | Deep | Erdos |
 | <2,24>  | 100000000000100000000000 | Deep | Erdos |
 | <3,24>  | 100000001000000010000000 | Deep | Erdos |
@@ -305,6 +388,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <22,24> | 101111111111101111111111 | Dense | |
 | <23,24> | 101111111111111111111111 | Dense | |
 | <24,24> | 111111111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,25>  | 1000000000000000000000000 | Deep | Erdos |
 | <2,25>  | 1000000000000100000000000 | Deep | Erdos |
 | <3,25>  | 1000000001000000010000000 | Deep | Erdos |
@@ -330,6 +416,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <23,25> | 1011111111111101111111111 | Dense | |
 | <24,25> | 1011111111111111111111111 | Dense | |
 | <25,25> | 1111111111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,26>  | 10000000000000000000000000 | Deep | Erdos |
 | <2,26>  | 10000000000001000000000000 | Deep | Erdos |
 | <3,26>  | 10000000010000000100000000 | Deep | Erdos |
@@ -356,6 +445,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <24,26> | 10111111111111011111111111 | Dense | |
 | <25,26> | 10111111111111111111111111 | Dense | |
 | <26,26> | 11111111111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,27>  | 100000000000000000000000000 | Deep | Erdos |
 | <2,27>  | 100000000000001000000000000 | Deep | Erdos |
 | <3,27>  | 100000000100000000100000000 | Deep | Erdos |
@@ -383,6 +475,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <25,27> | 101111111111111011111111111 | Dense | |
 | <26,27> | 101111111111111111111111111 | Dense | |
 | <27,27> | 111111111111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,28>  | 1000000000000000000000000000 | Deep | Erdos |
 | <2,28>  | 1000000000000010000000000000 | Deep | Erdos |
 | <3,28>  | 1000000000100000000100000000 | Deep | Erdos |
@@ -411,6 +506,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <26,28> | 1011111111111110111111111111 | Dense | |
 | <27,28> | 1011111111111111111111111111 | Dense | |
 | <28,28> | 1111111111111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,29>  | 10000000000000000000000000000 | Deep | Erdos |
 | <2,29>  | 10000000000000010000000000000 | Deep | Erdos |
 | <3,29>  | 10000000001000000001000000000 | Deep | Erdos |
@@ -440,6 +538,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <27,29> | 10111111111111110111111111111 | Dense | |
 | <28,29> | 10111111111111111111111111111 | Dense | |
 | <29,29> | 11111111111111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,30>  | 100000000000000000000000000000 | Deep | Erdos |
 | <2,30>  | 100000000000000100000000000000 | Deep | Erdos |
 | <3,30>  | 100000000010000000001000000000 | Deep | Erdos |
@@ -470,6 +571,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <28,30> | 101111111111111101111111111111 | Dense | |
 | <29,30> | 101111111111111111111111111111 | Dense | |
 | <30,30> | 111111111111111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,31>  | 1000000000000000000000000000000 | Deep | Erdos |
 | <2,31>  | 1000000000000000100000000000000 | Deep | Erdos |
 | <3,31>  | 1000000000010000000001000000000 | Deep | Erdos |
@@ -501,6 +605,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <29,31> | 1011111111111111101111111111111 | Dense | |
 | <30,31> | 1011111111111111111111111111111 | Dense | |
 | <31,31> | 1111111111111111111111111111111 | Dense | |
+
+| Euclid | Binary | Category    | Fancy proofs |
+| -----  | ------ | ----------- | ------------ |
 | <1,32>  | 10000000000000000000000000000000 | Deep | Erdos |
 | <2,32>  | 10000000000000001000000000000000 | Deep | Erdos |
 | <3,32>  | 10000000000100000000010000000000 | Deep | Erdos |
