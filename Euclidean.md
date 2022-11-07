@@ -6,7 +6,7 @@ Even rhythms have all offbeats evenly spaced without any consecutive beats. Some
 
 Rest of the euclidean rhythms fall into the categories characterized by number of consecutive beats. Single is used for uneven rhythms that dont quite qualify as irreqular, but also doesnt have any consecutive beats. Double is used for rhythms that have pair of onbeats in a row. Mixed Double is used for mixed pairs and single beats. Triple is used for three consecutive beats and so on ... Consecutive beats larger than 5 (**Quintuple**) are just marked as **Dense**
 
-## 2
+## <n,2>
 
 Even: 1 2
 
@@ -18,7 +18,7 @@ Even: 1 2
 
 ## 3
 
-Even: 1 3 
+Even: 1 3
 Odd: 2
 
 | Euclid | Binary | Category    | Fancy proofs |
@@ -39,6 +39,11 @@ Odd: 3
 | <3,4>  | 1011 | Triple | |
 | <4,4>  | 1111 | Dense | |
 
+## 5
+
+Even: 1 5
+Odd: 2 3 4
+
 | Euclid | Binary | Category    | Fancy proofs |
 | -----  | ------ | ----------- | ------------ |
 | <1,5>  | 10000 | Deep | Erdos |
@@ -46,6 +51,38 @@ Odd: 3
 | <3,5>  | 10110 | Deep | Winograd |
 | <4,5>  | 10111 | Dense | |
 | <5,5>  | 11111 | Dense | |
+
+## 6
+
+Even: 1 2 3 6 Odd: 4 5
+Even: 1 7 Odd: 2 3 4 5 6
+Even: 1 2 4 8 Odd: 3 5 6 7
+Even: 1 3 9 Odd: 2 4 5 6 7 8
+Even: 1 2 5 10 Odd: 3 4 6 7 8 9
+Even: 1 11 Odd: 2 3 4 5 6 7 8 9 10
+Even: 1 2 3 4 6 12 Odd: 5 7 8 9 10 11
+Even: 1 13 Odd: 2 3 4 5 6 7 8 9 10 11 12
+Even: 1 2 7 14 Odd: 3 4 5 6 8 9 10 11 12 13
+Even: 1 3 5 15 Odd: 2 4 6 7 8 9 10 11 12 13 14
+Even: 1 2 4 8 16 Odd: 3 5 6 7 9 10 11 12 13 14 15
+Even: 1 17 Odd: 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+Even: 1 2 3 6 9 18 Odd: 4 5 7 8 10 11 12 13 14 15 16 17
+Even: 1 19 Odd: 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+Even: 1 2 4 5 10 20 Odd: 3 6 7 8 9 11 12 13 14 15 16 17 18 19
+Even: 1 3 7 21 Odd: 2 4 5 6 8 9 10 11 12 13 14 15 16 17 18 19 20
+Even: 1 2 11 22 Odd: 3 4 5 6 7 8 9 10 12 13 14 15 16 17 18 19 20 21
+Even: 1 23 Odd: 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+Even: 1 2 3 4 6 8 12 24 Odd: 5 7 9 10 11 13 14 15 16 17 18 19 20 21 22 23
+Even: 1 5 25 Odd: 2 3 4 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+Even: 1 2 13 26 Odd: 3 4 5 6 7 8 9 10 11 12 14 15 16 17 18 19 20 21 22 23 24 25
+Even: 1 3 9 27 Odd: 2 4 5 6 7 8 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+Even: 1 2 4 7 14 28 Odd: 3 5 6 8 9 10 11 12 13 15 16 17 18 19 20 21 22 23 24 25 26 27
+Even: 1 29 Odd: 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+Even: 1 2 3 5 6 10 15 30 Odd: 4 7 8 9 11 12 13 14 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+Even: 1 31 Odd: 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+
+Even: 1 2 4 8 16 32
+Odd: 3 5 6 7 9 10 11 12 13 14 15 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
 
 | Euclid | Binary | Category    | Fancy proofs |
 | -----  | ------ | ----------- | ------------ |
