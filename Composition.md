@@ -76,6 +76,12 @@ z0 "h K ``S", use: samples
 #z3 "[3,4,2] [0,-3,2]", octave: -2, synth: :bass_foundation
 ```
 
+### Euclidean rhythms
+
+... tbd.
+
+See list of [euclidean rhythms](Euclidean).
+
 ## Melody first
 
 ... tbd.

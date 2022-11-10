@@ -2,9 +2,11 @@
 
 Euclidean rhythms are listed here by the necklace length and characterized as **Even, Deep, Irregular** or by the number of consecutive beats as **Single, Double, Triple, Quad, Quintuple** and rest as **Dense**.
 
-Even rhythms have all offbeats evenly spaced without any consecutive beats. Some rhythms can also be categorized as deep, using fancy mathematical [proofs](http://www.cccg.ca/proceedings/2005/84.pdf). Erdos deep rhythms are somehow distributed evenly in pairwise manner, but the explanation is beyond mere mortals. Erdos deep rhythms never have consecutive beats and are mostly evenly spaced with some irregularity. Winograd deep rhytms are also Erdos deep but also always have exactly one consecutive beat in the rhythm necklace. Irregular rhythms (also known as [Aksak](https://en.wikipedia.org/wiki/Aksak) have a combination of unequal beats and have sort of ethnic feel.
+Categories Even, Deep and Irregular (Aksak) are described in The Distance Geometry of Music](https://www.sciencedirect.com/science/article/pii/S0925772108001156). Even rhythms have all offbeats evenly spaced without any consecutive beats. Some rhythms can also be categorized as deep (Erdos or Winograd), using fancy mathematical [proofs](http://www.cccg.ca/proceedings/2005/84.pdf).
 
-Rest of the euclidean rhythms fall into the categories characterized by number of consecutive beats. Single is used for uneven rhythms that dont quite qualify as irreqular, but also doesnt have any consecutive beats. Double is used for rhythms that have pair of onbeats in a row. Mixed Double is used for mixed pairs and single beats. Triple is used for three consecutive beats and so on ... Consecutive beats larger than 5 (**Quintuple**) are just marked as **Dense**
+For a rhythm to be Winograd-deep, all the distances must appear a unique number of times. In order to be an Erdos-deep, it is only required that any distance that appears must have a unique multiplicity. In Erdos-deep rhythms have points equally spaced around the necklace and all Winograd-deep rhytms are also Erdos deep but also always have exactly one consecutive beat in the rhythm necklace. Irregular rhythms (also known as [Aksak](https://en.wikipedia.org/wiki/Aksak) have a combination of unequal beats and have sort of ethnic feel.
+
+Rest of the euclidean rhythms fall into the categories characterized by number of consecutive beats. **Single** is used for uneven rhythms that dont qualify as irreqular, but also doesnt have any consecutive beats. **Double** is used for rhythms that have pair of onbeats in a row. **Mixed Double** is used for mixed pairs and single beats. **Triple** is used for three consecutive beats and so on ... Consecutive beats larger than 5 (**Quintuple**) are just marked as **Dense**
 
 ## 2
 

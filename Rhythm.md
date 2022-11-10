@@ -22,6 +22,14 @@ z1 "0 1 2 3", rhythm: "qeeqee"*3+"eeqh"*4
 z2 "(1..8)~", key: :c3, rhythm: "eeq"
 ```
 
+By default rhythmic motives are phased in loop cycles. Use **phase_rhythm: false** to not phase the rhythms.
+
+```
+# Test separately
+z1 "2 0 4", rhythm: "qee" # Phased
+z1 "2 0 4", rhythm: "qee", phase_rhythm: false # Not phased
+```
+
 ## Note length mapping
 
 Custom lengths can be assigned to each note using lengths parameter. This can be useful in gerative melodies:
@@ -30,37 +38,70 @@ Custom lengths can be assigned to each note using lengths parameter. This can be
 zplay "1 2 3", rhythm: {0=>"h",1=>"q",2=>"h",3=>"q",4=>"e",5=>"e",6=>"q",7=>"q",8=>"e"}
 ```
 
-## Hex beats
+## Integer mapping
 
-Hex is transformed to binary where consecutive one's are counted together and divided by the total length of the binary sequence.
+Rhythm can be an integer, which is by default mapped to default lengths: [0.125, 0.25, 0.375, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0]
 
 ```
-zplay "1 2 3", rhythm: {hex: 0x0F }
-zplay "0 1 2 3 4 5", rhythm: {hex: 0x1234 }
+# Test separately
+z1 "2 0 4", rhythm: 12345 # Integers are mapped to default lengths
+z1 "2 0 4", rhythm: "01234" # If you want to start with zero
+```
+
+## Binary beats
+
+Binary arrays, string or hex are transformed to binary representation where consecutive one's are counted together as interval arrays and divided by the total length of the sequence.
+
+```
+zplay "1 2 3", rhythm: {binary: 0x0F }
+zplay "0 1 2 3 4 5", rhythm: {binary: 0x1234 }
+zplay "0 1 2 3 4 5", rhythm: {binary: "foobar", ratio: 2.0 }
+zplay "0 1 2 3 4 5", rhythm: {binary: spread(4,5) }
+zplay "0 1 2 3 4 5", rhythm: {binary: [1,0,0,0,1,0,1,0,0], ratio: 3.0}
 ```
 
 ## Schillinger resultants
 
-Schillinger rhythm is calculated using major and minor generators by finding the common product, for example:
+ [Schillinger](https://en.wikipedia.org/wiki/Schillinger_System) rhythm is produced by the interference of two (or more) synchronized monomial periodicities. A periodicity consisting of greater value is the **major** generator and the the smaller **minor** generator:
 
 ```
 zplay "0 1 2 3 4 5", rhythm: {major: 7, minor: 3}
 ```
 
-Secondary interference pattern may also be used:
+Secondary counter can be added using **secondary: true**. This affects the way the interfernces are evaluated and makes the rhythm sequences longer.
 
 ```
-zplay "0 1 2 3 4 5", rhythm: {major: 7, minor: 3, secondary: 5}
+zplay "0 1 2 3 4 5", rhythm: {major: 7, minor: 3, secondary: true}
 ```
 
-Or a third:
+Adding third generator is another way making the rhythmic patterns longer and more interesting:
 
 ```
-zplay "0 1 2 3 4 5", rhythm: {major: 7, minor: 3, third: 5}
-zplay "0 1 2 3 4 5", rhythm: {major: 7, minor: 3, third: 5, complementary: 6}
+zplay "(3 5 2 5)+(0 4 2 1)", rhythm: {major: 7, minor: 3, third: 5}
 ```
 
-Don't ask how these actually work. I'v already forgotten :D
+Using third generator and **complementary: true** minor and major generators are multiplied together, which makes the overall rhythm sequence shorter and the actual durations longer:
+
+```
+zplay "(3 5 2 5)+(0 4 2 1)", rhythm: {major: 7, minor: 3, third: 5, complementary: true}
+```
+
+These generators are described in the [Schillinger's System of Composition Chapter 2](https://archive.org/details/SchillingerSystem/Schillinger%20System%20of%20Musical%20Composition/).
+
+## Adjusting note lengths
+
+By default schillinger rhythm and binary beats are calculated from the interval array of the binary (for example [1,0,0,1,0]->[3,2]) by dividing using the total length and the ratio (default 1.0).
+Default durations for intervals are (0-9) = e q q. h h. w w. d d. l or 0.125, 0.25, 0.375, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0.
+
+Alternative way to map binary to durations is to define a mapping from the intervals to some durations using **durs**. For durations not to phase to the beginning the length of the array must be 10:
+
+```
+# Test separately
+z1 "0 1 2 3", rhythm: spread(19,32), durs: [0.1,0.2,0.3] # Shorted arrays will phase
+z1 "0 1 2 3", rhythm: spread(19,32), durs: [0.1,0.2,0.3], phase_rhythm: false # Unwanted phasing can be avoided
+z1 "0 1 2 3", rhythm: {binary: ->(){rrand_i(100,600)}, durs: [0.01, 0.1, 0.125, 0.25, 0.45, 0.5, 0.75, 1.0]} # Can be indluded in the rhythm object
+z1 "(0 5 3 1 3 6 8 3 1 3)+(1,4)", rhythm: {major: 9, minor: 4, durs: [0.05, 0.1, 0.125, 0.133333, 0.25, 0.375, 0.5, 0.75, 1.0]}
+```
 
 ## Euclidean rhythm
 
@@ -117,6 +158,8 @@ z1 "<(1 2 3)<1,5>(4 (1,5) 6) (1 <2 3> 2)<2,5>(<4 5 6>)>" # Cycles euclidean cycl
 z1 "(1 2 (1 2)<1,5>(4 (1,5)))<1,5>(4 (1 2 )<1,5>(4 (1,5)) (1,5))" # Nested euclidean cycles
 
 ```
+
+See list of all possible (up to 32) [euclidean rhythms](Euclidean) for some ideas.
 
 # Rhythm with MIDI
 

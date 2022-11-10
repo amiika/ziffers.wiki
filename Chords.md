@@ -148,6 +148,15 @@ z1 "q i viia via i", synth: :pluck, stretch: 4
 z1 "q i viib vib viig", synth: :pluck, stretch: 4
 ```
 
+## Voice Leading
+
+In voice leading chords are rearranged in a way that each voice moves as little as possible when moving from chord to another. Voice leading uses taxi cab metric algorithm described in The Geometry of Music by Dmitri Tymoczko.
+
+```
+zplay "(i v vi) (i v vi)<lead>"
+zplay "(035 136 432) (035 136 432)<lead>"
+```
+
 ## Arpeggios
 
 Arpeggios can be generated using the list syntax, where first list are the chords and the second list the indexes. See Generative-page for more information about the list notation.

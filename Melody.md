@@ -287,11 +287,9 @@ List of control characters:
 - **D** = :decay
 - **S** = :sustain
 - **R** = :release
-- **Z** = :duration
 - **X** = :chord_duration
 - **I** = :pitch
 - **K** = :key
-- **L** = :scale
 - **C** = :channel
 
 Examples:
@@ -299,7 +297,7 @@ Examples:
 zplay "q P1 0 1 2 P-1 0 3 4"
 zplay "q A<0.1> 0 1 2 A<2.0> 0 1 2"
 zplay "q C<0.1> 0 1 2 C<2.0> 0 1 2"
-zplay "q 0 3 5 L<minor> 0 3 5 "
+zplay "q 0 3 5 [minor] 0 3 5 "
 zplay "q 0 3 5 K<g3> 0 3 5 "
 zplay "q X0 123 5 3 2 X<0.5> 123 5 3 2"
 ```
