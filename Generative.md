@@ -120,6 +120,7 @@ Additionally there are support for different array operations, such as:
  **<&>** [intersection](https://ruby-doc.org/core-3.0.2/Array.html#method-i-intersection)
  **<|>** [union](https://ruby-doc.org/core-3.0.2/Array.html#method-i-union)
  **<->** [difference](https://ruby-doc.org/core-3.0.2/Array.html#method-i-difference)
+ **<1-n>** [interpolation](https://slonimsky.netlify.app/)
 
 Examples:
 
@@ -131,6 +132,7 @@ zplay "(1 2 3)<*>(3 6 3)" # Two sets interval multiplication
 zplay "(1 2 3)<&>(3 6 3)" # Intersection of two sets
 zplay "(1 2 3)<|>(3 6 3)" # Union of two sets
 zplay "(1 2 3)<->(3 6 3)" # Difference of two sets
+zplay "(1 3 2 4)<4>(1 -2 3)" # Shorthand for scale interpolation
 ```
 
 ## List methods
