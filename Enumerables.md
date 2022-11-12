@@ -21,7 +21,7 @@ zplay reverse_sum(589865754), parse_chords: false, rhythm: {0=>"q", 1=>"e",2=>"e
 Enumerables can also be used as parallel loops. Here euler meets pi:
 ```
 r_map = {0=>"h", 1=>"q",2=>"q",3=>"h",4=>"w",5=>"q",6=>"q", 7=>"q",8=>"e",9=>"q"}
-z1 euler, rhythm: r_map , key: :c3, synth: :chiplead
+z1 euler, rhythm: r_map , key: :c3, synth: :chiplead # Synth options can be modified on the fly
 z2 pi, rhythm: r_map, key: :c3, synth: :chipbass
 ```
 
@@ -123,7 +123,7 @@ zplay v, duration: 0.25, synth: :piano, octave: -2
 
 ```
 # Play recaman sequence
-zplay recaman, duration: 0.25
+zplay recaman, duration: 0.25, synth: :hollow, release: 2.0
 ```
 
 ## **hoffQ**: Hofstadter Q-sequence
@@ -235,7 +235,7 @@ Everybody loves π. Now you can listen to it forever (until your computer crashe
 Sequence in OEIS: [A000796](https://oeis.org/A000796)
 
 ```
-zplay pi, rhythm: [0.125,0.125,0.25]
+z1 pi, rhythm: [0.125,0.125,0.25], synth: :winwood_lead, release: ->(){rrand(0.01,0.5)}, res: 0.1, attack: ->(){rrand(0.01,0.5)}
 ```
 
 ### **phi**: Phi (Golden ratio)
@@ -243,7 +243,7 @@ zplay pi, rhythm: [0.125,0.125,0.25]
 Sequence in OEIS: [A001622](http://oeis.org/A001622)
 
 ```
-zplay phi, rhythm: "eeqq"*2+"h q q"*2+"q e e q q"*2
+z1 phi, rhythm: "eeqq"*2+"h q q"*2+"q e e q q"*2
 ```
 
 ### **euler**: Euler's number (e)
@@ -251,7 +251,7 @@ zplay phi, rhythm: "eeqq"*2+"h q q"*2+"q e e q q"*2
 Sequence in OEIS: [A001113](http://oeis.org/A001113)
 
 ```
-zplay euler, duration: 0.25
+z1 euler, duration: 0.25, synth: :organ_tonewheel, amp: 0.5, tierce: 3.0, fundamental: 2.0, larigot: 2.0
 ```
 
 # Elementary cellular automaton
