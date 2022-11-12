@@ -24,16 +24,35 @@ Alternatively degree based notation 1-9 can be used. See [degree notation](#Alte
 
 Ziffers supports all the scales defined in Sonic Pi. See list of supported scales in Sonic Pi's help or directly from the [source](https://www.rubydoc.info/github/samaaron/sonic-pi/SonicPi/Scale).
 
-Custom scales are also supported (via nasty monkeypatch). Scale is generated from the array of integers or floats represeting the steps in the scale.
-
 Examples:
 
 ```
 zplay "q 0 1 2 3"
 zplay "q 0 1 2 3", scale: :minor # Scale from the Sonic pi
 zplay "q 0 1 2 3", scale: :jiao # Another one
+```
+
+## Custom scales
+
+Custom scales are also supported (via nasty monkeypatch). Scale is generated from the array of integers or floats represeting the steps in the scale. For custom scale inspiration see for example [Ian Rings collection of scales](https://ianring.com/musictheory/scales/) where each scale has **Interval structure** defined as an array.
+
+Examples:
+```
+zplay "0 1 2 3 4 5", scale: [3, 2, 4, 2, 1], synth: :piano # https://ianring.com/musictheory/scales/2601
 zplay "q 0 1 2 3", scale: [1,2,1.234,2] # Custom scale via monkeypatch
 ```
+
+In theory it is also possible to construct a scale from any binary number, by constructing a interval structure from the binary, for example [1,0,0,1,0] -> [3,2]. This can be easily done by ziffers **scalenator** method, for example:
+
+```
+zplay "e 0 4 3 6 8 2 1", scale: scalenator(100), synth: :piano # Integer as binary
+zplay "e 0 4 3 6 8 2 1", scale: scalenator(123), synth: :piano # Test variations
+zplay "e 0 4 3 6 8 2 1", scale: scalenator(spread(7,12)), synth: :piano # Also work for euclidean spread (it's just fancy binary)
+zplay "e 0 4 3 6 8 2 1", scale: scalenator("foobaba"), synth: :piano # String as binary
+zplay "e 0 4 3 6 8 2 1", scale: scalenator("whoisfoobaba?"), synth: :piano # String as binary
+```
+
+Fun times.
 
 # Note lengths
 
@@ -47,7 +66,7 @@ Most common note length are:
 - **e** = Eight (Quaver)
 - **s** = Sixteenth (Semiquaver)
 
-Note lengths can be defined for all following notes or for single notes by grouping the note lenght characters. For example note lengths in Blue bird song can be defined using characters **q** (Quarter notes) for most of the notes and **w** (Whole notes) by grouping the character with the specific note integer:
+Note lengths can be defined for all following notes or for single notes by grouping the note length characters. For example note lengths in Blue bird song can be defined using characters **q** (Quarter notes) for most of the notes and **w** (Whole notes) by grouping the character with the specific note integer:
 
 ```
 zplay "|q 4 2 4 2 |q 4 5 4 2 |q 3 1 3 1 |q 3 4 3 1 |q 4 2 4 2 |q 4 5 4 2 | w4 |q 4 3 2 1 | w0 |"
@@ -160,11 +179,11 @@ zplay "q {1.1 2.3 3.4}" # Multiple escaped microtonal pitches
 
 Microtonal notes are automatically converted and sent as pitch bend values. By default Ziffers expect pitch bend range to be +-1 semitones. You have to tweak the sound on your hardware synth / vst and set pitch bend to -1 / +1 semitones. Pitch bend range can be modified using **semitones** parameters, but changing number of semitones will affect the total pitch bend range and the accuracy of the transformed scale.
 
-# Octave change ^ _ or (oct)
+# Octave change ^ _ or [oct]
 
-Octave can be adjusted up by one using *^* or down by one using *_* for all the following notes. Alternatively octave can be changed directly to given value using *(number)* for example *(1)* to change the octave to 1.
+Octave can be adjusted up by one using *^* or down by one using *_* for all the following notes. Alternatively octave can be changed directly to given value using *[number]* for example *[1]* to change the octave to 1.
 
-Single octave changes can be grouped to single notes or chords, for example *(2) _3 3* will first change octave to 2 and then next note's octave is set down by one.
+Single octave changes can be grouped to single notes or chords, for example *[2] _3 3* will first change octave to 2 and then next note's octave is set down by one.
 
 Octave is reseted automatically to default when measures are denoted with *|*.
 
