@@ -27,7 +27,7 @@ Ziffers supports all the scales defined in Sonic Pi. See list of supported scale
 Examples:
 
 ```
-zplay "q 0 1 2 3"
+zplay "q 0 1 2 3" # Defaults to :major
 zplay "q 0 1 2 3", scale: :minor # Scale from the Sonic pi
 zplay "q 0 1 2 3", scale: :jiao # Another one
 ```
@@ -36,28 +36,34 @@ zplay "q 0 1 2 3", scale: :jiao # Another one
 
 Scale names can be listed in Sonic pi using **scale_names** method. Same content here listed in a table:
 
-|               |         |             |             |                     |                    |            |           |           |
-| ------------- | ------- | ----------- | ----------- | ------------------- | ------------------ | ---------- | --------- | --------- |
-|	:acem_asiran 	|	:cargah	|	:ferahfeza	|	:hirajoshi	|	:kurdili_hicazkar_3 |	:melodic_minor_asc |	:nihavend	|	:sehnaz_2	|	:uzzal_2	|
-|	:acem_kurdi	|	:chinese	|	:ferahfeza_2	|	:hungarian_minor	|	:kurdili_hicazkar_4		|	:melodic_minor_desc		|	:nihavend_2	|	:sehnaz_3	|	:whole	|
-|	:acemli_rast	|	:chromatic	|	:ferahnak	|	:huseyni	|	:kurdili_hicazkar_5		|	:messiaen1		|	:octatonic	|	:sehnaz_4	|	:whole_tone	|
-|	:aeolian	|	:diatonic	|	:gong	|	:huseyni_2	|	:leading_whole		|	:messiaen2		|	:pelog	|	:sevkefza	|	:yegah	|
-|	:aeolian1b	|	:diminished	|	:gulizar	|	:huzzam	|	:locrian		|	:messiaen3		|	:phrygian	|	:sevkefza_2	|	:yegah_2	|
-|	:aeolian3s	|	:diminished2	|	:harmonic_major	|	:huzzam_2	|	:locrian2s		|	:messiaen4		|	:phrygian3s	|	:sevkefza_3	|	:yu	|
-|	:aeolian7s	|	:dorian	|	:harmonic_minor	|	:indian	|	:locrian6s		|	:messiaen5		|	:phrygian4b	|	:shang	|	:zhi	|
-|	:ahirbhairav	|	:dorian4s	|	:hex_aeolian	|	:ionian	|	:locrian7b		|	:messiaen6		|	:phrygian6s	|	:spanish	|	:zirguleli_hicaz	|
-|	:augmented	|	:dorian5b	|	:hex_dorian	|	:ionian1s	|	:locrian_major		|	:messiaen7		|	:prometheus	|	:sultani_yegah	|	:zirguleli_hicaz_2	|
-|	:augmented2	|	:dorian7s	|	:hex_major6	|	:ionian5s	|	:lydian		|	:minor		|	:purvi	|	:sultani_yegah_2	|	:zirguleli_suznak	|
-|	:bartok	|	:dugah	|	:hex_major7	|	:ionian6b	|	:lydian2s		|	:minor_pentatonic		|	:rast	|	:super_locrian	|	:zirguleli_suznak_2	|
-|	:bayati	|	:dugah_2	|	:hex_phrygian	|	:isfahan	|	:lydian3b		|	:mixolydian		|	:ritusen	|	:suzidil	|	:zirguleli_suznak_3	|
-|	:bayati_2	|	:egyptian	|	:hex_sus	|	:isfahan_2	|	:lydian5s		|	:mixolydian1s		|	:romanian_minor	|	:suzidil_2	|		|
-|	:bayati_araban	|	:enigmatic	|	:hicaz	|	:iwato	|	:lydian_minor		|	:mixolydian2b		|	:saba	|	:suznak	|		|
-|	:bestenigar	|	:evcara	|	:hicaz_2	|	:jiao	|	:mahur		|	:mixolydian4s		|	:scriabin	|	:suznak_2	|		|
-|	:bhairav	|	:evcara_2	|	:hicaz_humayun	|	:karcigar	|	:major		|	:muhayyer		|	:sedaraban	|	:tahir	|		|
-|	:blues_major	|	:evcara_3	|	:hicaz_humayun_2	|	:kumoi	|	:major_pentatonic		|	:neapolitan_major		|	:sedaraban_2	|	:tahir_2	|		|
-|	:blues_minor	|	:evcara_4	|	:hicazkar	|	:kurdi	|	:marva		|	:neapolitan_minor		|	:segah	|	:todi	|		|
-|	:buselik	|	:evic	|	:hicazkar_2	|	:kurdili_hicazkar	|	:melodic_major		|	:neva		|	:segah_2	|	:ussak	|		|
-|	:buselik_2	|	:evic_2	|	:hindu	|	:kurdili_hicazkar_2	|	:melodic_minor		|	:neva_2		|	:sehnaz	|	:uzzal	|		|
+|               |         |             |             |                     |
+| ------------- | ------- | ----------- | ----------- | ------------------- |
+|	:acem_asiran 	|	:dorian	|	:huseyni_2		|	:melodic_minor_asc		|	:segah	|
+|	:acem_kurdi	|	:dorian4s	|	:huzzam		|	:melodic_minor_desc		|	:segah_2	|
+|	:acemli_rast	|	:dorian5b	|	:huzzam_2		|	:messiaen1		|	:sehnaz	|
+|	:aeolian	|	:ferahfeza	|	:indian		|	:messiaen2		|	:sehnaz_2	|
+|	:aeolian1b	|	:ferahfeza_2	|	:ionian		|	:messiaen3		|	:sehnaz_3	|
+|	:aeolian3s	|	:ferahnak	|	:ionian1s		|	:messiaen4		|	:sehnaz_4	|
+|	:aeolian7s	|	:gong	|	:kurdili_hicazkar_3		|	:messiaen5		|	:sevkefza	|
+|	:ahirbhairav	|	:gulizar	|	:kurdili_hicazkar_4		|	:messiaen6		|	:sevkefza_2	|
+|	:augmented	|	:harmonic_major	|	:kurdili_hicazkar_5		|	:messiaen7		|	:sevkefza_3	|
+|	:augmented2	|	:harmonic_minor	|	:leading_whole		|	:nihavend		|	:shang	|
+|	:bartok	|	:hex_aeolian	|	:locrian		|	:nihavend_2		|	:spanish	|
+|	:bayati	|	:hex_dorian	|	:locrian2s		|	:octatonic		|	:sultani_yegah	|
+|	:bayati_2	|	:hex_major6	|	:locrian6s		|	:pelog		|	:uzzal_2	|
+|	:bayati_araban	|	:hex_major7	|	:locrian7b		|	:phrygian		|	:whole	|
+|	:bestenigar	|	:hex_phrygian	|	:locrian_major		|	:phrygian3s		|	:whole_tone	|
+|	:bhairav	|	:hex_sus	|	:lydian		|	:phrygian4b		|	:yegah	|
+|	:blues_major	|	:hicaz	|	:lydian2s		|	:phrygian6s		|	:yegah_2	|
+|	:blues_minor	|	:hicaz_2	|	:lydian3b		|	:prometheus		|	:yu	|
+|	:buselik	|	:hicaz_humayun	|	:lydian5s		|	:purvi		|	:zhi	|
+|	:buselik_2	|	:hicaz_humayun_2	|	:lydian_minor		|	:rast		|	:zirguleli_hicaz	|
+|	:cargah	|	:hicazkar	|	:mahur		|	:ritusen		|	:zirguleli_hicaz_2	|
+|	:chinese	|	:hicazkar_2	|	:major		|	:romanian_minor		|	:zirguleli_suznak	|
+|	:chromatic	|	:hindu	|	:major_pentatonic		|	:saba		|	:zirguleli_suznak_2	|
+|	:diatonic	|	:hirajoshi	|	:marva		|	:scriabin		|	:zirguleli_suznak_3	|
+|	:diminished	|	:hungarian_minor	|	:melodic_major		|	:sedaraban		|		|
+|	:diminished2	|	:huseyni	|	:melodic_minor		|	:sedaraban_2		|		|
 
 
 ## Custom scales
@@ -66,8 +72,9 @@ Custom scales are also supported (via nasty monkeypatch). Scale is generated fro
 
 Examples:
 ```
-zplay "0 1 2 3 4 5", scale: [3, 2, 4, 2, 1], synth: :piano # https://ianring.com/musictheory/scales/2601
-zplay "q 0 1 2 3", scale: [1,2,1.234,2] # Custom scale via monkeypatch
+zplay "0 1 2 3 4 5", synth: :piano, scale: [3, 2, 4, 2, 1] # For from: https://ianring.com/musictheory/scales/2601
+zplay "0 4 2 5 6", scale: [0.15, 0.5, 1.0, 1.2, 4.4, 4.5] # Scales can also be decimals
+zplay "q 0 1 2 3", scale: [1,2,1.234,2] # Or integers and decimals
 ```
 
 In theory it is also possible to construct a scale from any binary number, by constructing a interval structure from the binary, for example [1,0,0,1,0] -> [3,2]. This can be easily done by ziffers **scalenator** method, for example:
