@@ -34,37 +34,44 @@ zplay "q 0 1 2 3", scale: :jiao # Another one
 
 ## Scale names
 
-Scale names can be listed in Sonic pi using **scale_names** method. Same content here listed in a table:
+Scale names can be listed in Sonic pi using **scale_names** method or browsed as table in here:
 
 |               |         |             |             |                     |
 | ------------- | ------- | ----------- | ----------- | ------------------- |
-|	:acem_asiran 	|	:dorian	|	:huseyni_2		|	:melodic_minor_asc		|	:segah	|
-|	:acem_kurdi	|	:dorian4s	|	:huzzam		|	:melodic_minor_desc		|	:segah_2	|
-|	:acemli_rast	|	:dorian5b	|	:huzzam_2		|	:messiaen1		|	:sehnaz	|
-|	:aeolian	|	:ferahfeza	|	:indian		|	:messiaen2		|	:sehnaz_2	|
-|	:aeolian1b	|	:ferahfeza_2	|	:ionian		|	:messiaen3		|	:sehnaz_3	|
-|	:aeolian3s	|	:ferahnak	|	:ionian1s		|	:messiaen4		|	:sehnaz_4	|
-|	:aeolian7s	|	:gong	|	:kurdili_hicazkar_3		|	:messiaen5		|	:sevkefza	|
-|	:ahirbhairav	|	:gulizar	|	:kurdili_hicazkar_4		|	:messiaen6		|	:sevkefza_2	|
-|	:augmented	|	:harmonic_major	|	:kurdili_hicazkar_5		|	:messiaen7		|	:sevkefza_3	|
-|	:augmented2	|	:harmonic_minor	|	:leading_whole		|	:nihavend		|	:shang	|
-|	:bartok	|	:hex_aeolian	|	:locrian		|	:nihavend_2		|	:spanish	|
-|	:bayati	|	:hex_dorian	|	:locrian2s		|	:octatonic		|	:sultani_yegah	|
-|	:bayati_2	|	:hex_major6	|	:locrian6s		|	:pelog		|	:uzzal_2	|
-|	:bayati_araban	|	:hex_major7	|	:locrian7b		|	:phrygian		|	:whole	|
-|	:bestenigar	|	:hex_phrygian	|	:locrian_major		|	:phrygian3s		|	:whole_tone	|
-|	:bhairav	|	:hex_sus	|	:lydian		|	:phrygian4b		|	:yegah	|
-|	:blues_major	|	:hicaz	|	:lydian2s		|	:phrygian6s		|	:yegah_2	|
-|	:blues_minor	|	:hicaz_2	|	:lydian3b		|	:prometheus		|	:yu	|
-|	:buselik	|	:hicaz_humayun	|	:lydian5s		|	:purvi		|	:zhi	|
-|	:buselik_2	|	:hicaz_humayun_2	|	:lydian_minor		|	:rast		|	:zirguleli_hicaz	|
-|	:cargah	|	:hicazkar	|	:mahur		|	:ritusen		|	:zirguleli_hicaz_2	|
-|	:chinese	|	:hicazkar_2	|	:major		|	:romanian_minor		|	:zirguleli_suznak	|
-|	:chromatic	|	:hindu	|	:major_pentatonic		|	:saba		|	:zirguleli_suznak_2	|
-|	:diatonic	|	:hirajoshi	|	:marva		|	:scriabin		|	:zirguleli_suznak_3	|
-|	:diminished	|	:hungarian_minor	|	:melodic_major		|	:sedaraban		|		|
-|	:diminished2	|	:huseyni	|	:melodic_minor		|	:sedaraban_2		|		|
-
+|	:acem_asiran	|	 :acem_kurdi	|	 :acemli_rast	|	 :aeolian	|	 :aeolian1b	|
+|	 :aeolian3s	|	 :aeolian7s	|	 :ahirbhairav	|	 :augmented	|	 :augmented2	|
+|	 :bartok	|	 :bayati	|	 :bayati_2	|	 :bayati_araban	|	 :bestenigar	|
+|	 :bhairav	|	 :blues_major	|	 :blues_minor	|	 :buselik	|	 :buselik_2	|
+|	 :cargah	|	 :chinese	|	 :chromatic	|	 :diatonic	|	 :diminished	|
+|	 :diminished2	|	 :dorian	|	 :dorian4s	|	 :dorian5b	|	 :dorian7s	|
+|	 :dugah	|	 :dugah_2	|	 :egyptian	|	 :enigmatic	|	 :evcara	|
+|	 :evcara_2	|	 :evcara_3	|	 :evcara_4	|	 :evic	|	 :evic_2	|
+|	 :ferahfeza	|	 :ferahfeza_2	|	 :ferahnak	|	 :gong	|	 :gulizar	|
+|	 :harmonic_major	|	 :harmonic_minor	|	 :hex_aeolian	|	 :hex_dorian	|	 :hex_major6	|
+|	 :hex_major7	|	 :hex_phrygian	|	 :hex_sus	|	 :hicaz	|	 :hicaz_2	|
+|	 :hicaz_humayun	|	 :hicaz_humayun_2	|	 :hicazkar	|	 :hicazkar_2	|	 :hindu	|
+|	 :hirajoshi	|	 :hungarian_minor	|	 :huseyni	|	 :huseyni_2	|	 :huzzam	|
+|	 :huzzam_2	|	 :indian	|	 :ionian	|	 :ionian1s	|	 :ionian5s	|
+|	 :ionian6b	|	 :isfahan	|	 :isfahan_2	|	 :iwato	|	 :jiao	|
+|	 :karcigar	|	 :kumoi	|	 :kurdi	|	 :kurdili_hicazkar	|	 :kurdili_hicazkar_2	|
+|	 :kurdili_hicazkar_3	|	 :kurdili_hicazkar_4	|	 :kurdili_hicazkar_5	|	 :leading_whole	|	 :locrian	|
+|	 :locrian2s	|	 :locrian6s	|	 :locrian7b	|	 :locrian_major	|	 :lydian	|
+|	 :lydian2s	|	 :lydian3b	|	 :lydian5s	|	 :lydian_minor	|	 :mahur	|
+|	 :major	|	 :major_pentatonic	|	 :marva	|	 :melodic_major	|	 :melodic_minor	|
+|	 :melodic_minor_asc	|	 :melodic_minor_desc	|	 :messiaen1	|	 :messiaen2	|	 :messiaen3	|
+|	 :messiaen4	|	 :messiaen5	|	 :messiaen6	|	 :messiaen7	|	 :minor	|
+|	 :minor_pentatonic	|	 :mixolydian	|	 :mixolydian1s	|	 :mixolydian2b	|	 :mixolydian4s	|
+|	 :muhayyer	|	 :neapolitan_major	|	 :neapolitan_minor	|	 :neva	|	 :neva_2	|
+|	 :nihavend	|	 :nihavend_2	|	 :octatonic	|	 :pelog	|	 :phrygian	|
+|	 :phrygian3s	|	 :phrygian4b	|	 :phrygian6s	|	 :prometheus	|	 :purvi	|
+|	 :rast	|	 :ritusen	|	 :romanian_minor	|	 :saba	|	 :scriabin	|
+|	 :sedaraban	|	 :sedaraban_2	|	 :segah	|	 :segah_2	|	 :sehnaz	|
+|	 :sehnaz_2	|	 :sehnaz_3	|	 :sehnaz_4	|	 :sevkefza	|	 :sevkefza_2	|
+|	 :sevkefza_3	|	 :shang	|	 :spanish	|	 :sultani_yegah	|	 :sultani_yegah_2	|
+|	 :super_locrian	|	 :suzidil	|	 :suzidil_2	|	 :suznak	|	 :suznak_2	|
+|	 :tahir	|	 :tahir_2	|	 :todi	|	 :ussak	|	 :uzzal	|
+|	 :uzzal_2	|	 :whole	|	 :whole_tone	|	 :yegah	|	 :yegah_2	|
+|	 :yu	|	 :zhi	|	 :zirguleli_hicaz	|	 :zirguleli_hicaz_2	|	 :zirguleli_suznak	|
 
 ## Custom scales
 
