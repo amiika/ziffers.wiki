@@ -22,7 +22,7 @@ Alternatively degree based notation 1-9 can be used. See [degree notation](#Alte
 
 # Scales
 
-Ziffers supports all the scales defined in Sonic Pi. See list of supported scales in Sonic Pi's help or directly from the [source](https://www.rubydoc.info/github/samaaron/sonic-pi/SonicPi/Scale).
+Ziffers supports all the scales defined in Sonic Pi. See list of supported scales in Sonic Pi's help or directly from the [source](https://www.rubydoc.info/github/samaaron/sonic-pi/SonicPi/Scale). Ziffer's also includes some extra scales described by Oliver Prehn in [Scales of harmonies](https://www.newjazz.dk/Compendiums/scales_of_harmonies.pdf) in [NewJazz](https://newjazz.dk/) page.
 
 Examples:
 
@@ -31,6 +31,34 @@ zplay "q 0 1 2 3"
 zplay "q 0 1 2 3", scale: :minor # Scale from the Sonic pi
 zplay "q 0 1 2 3", scale: :jiao # Another one
 ```
+
+## Scale names
+
+Scale names can be listed in Sonic pi using **scale_names** method. Same content here listed in a table:
+
+|               |         |             |             |                     |                    |            |           |           |
+| ------------- | ------- | ----------- | ----------- | ------------------- | ------------------ | ---------- | --------- | --------- |
+|	:acem_asiran 	|	:cargah	|	:ferahfeza	|	:hirajoshi	|	:kurdili_hicazkar_3 |	:melodic_minor_asc |	:nihavend	|	:sehnaz_2	|	:uzzal_2	|
+|	:acem_kurdi	|	:chinese	|	:ferahfeza_2	|	:hungarian_minor	|	:kurdili_hicazkar_4		|	:melodic_minor_desc		|	:nihavend_2	|	:sehnaz_3	|	:whole	|
+|	:acemli_rast	|	:chromatic	|	:ferahnak	|	:huseyni	|	:kurdili_hicazkar_5		|	:messiaen1		|	:octatonic	|	:sehnaz_4	|	:whole_tone	|
+|	:aeolian	|	:diatonic	|	:gong	|	:huseyni_2	|	:leading_whole		|	:messiaen2		|	:pelog	|	:sevkefza	|	:yegah	|
+|	:aeolian1b	|	:diminished	|	:gulizar	|	:huzzam	|	:locrian		|	:messiaen3		|	:phrygian	|	:sevkefza_2	|	:yegah_2	|
+|	:aeolian3s	|	:diminished2	|	:harmonic_major	|	:huzzam_2	|	:locrian2s		|	:messiaen4		|	:phrygian3s	|	:sevkefza_3	|	:yu	|
+|	:aeolian7s	|	:dorian	|	:harmonic_minor	|	:indian	|	:locrian6s		|	:messiaen5		|	:phrygian4b	|	:shang	|	:zhi	|
+|	:ahirbhairav	|	:dorian4s	|	:hex_aeolian	|	:ionian	|	:locrian7b		|	:messiaen6		|	:phrygian6s	|	:spanish	|	:zirguleli_hicaz	|
+|	:augmented	|	:dorian5b	|	:hex_dorian	|	:ionian1s	|	:locrian_major		|	:messiaen7		|	:prometheus	|	:sultani_yegah	|	:zirguleli_hicaz_2	|
+|	:augmented2	|	:dorian7s	|	:hex_major6	|	:ionian5s	|	:lydian		|	:minor		|	:purvi	|	:sultani_yegah_2	|	:zirguleli_suznak	|
+|	:bartok	|	:dugah	|	:hex_major7	|	:ionian6b	|	:lydian2s		|	:minor_pentatonic		|	:rast	|	:super_locrian	|	:zirguleli_suznak_2	|
+|	:bayati	|	:dugah_2	|	:hex_phrygian	|	:isfahan	|	:lydian3b		|	:mixolydian		|	:ritusen	|	:suzidil	|	:zirguleli_suznak_3	|
+|	:bayati_2	|	:egyptian	|	:hex_sus	|	:isfahan_2	|	:lydian5s		|	:mixolydian1s		|	:romanian_minor	|	:suzidil_2	|		|
+|	:bayati_araban	|	:enigmatic	|	:hicaz	|	:iwato	|	:lydian_minor		|	:mixolydian2b		|	:saba	|	:suznak	|		|
+|	:bestenigar	|	:evcara	|	:hicaz_2	|	:jiao	|	:mahur		|	:mixolydian4s		|	:scriabin	|	:suznak_2	|		|
+|	:bhairav	|	:evcara_2	|	:hicaz_humayun	|	:karcigar	|	:major		|	:muhayyer		|	:sedaraban	|	:tahir	|		|
+|	:blues_major	|	:evcara_3	|	:hicaz_humayun_2	|	:kumoi	|	:major_pentatonic		|	:neapolitan_major		|	:sedaraban_2	|	:tahir_2	|		|
+|	:blues_minor	|	:evcara_4	|	:hicazkar	|	:kurdi	|	:marva		|	:neapolitan_minor		|	:segah	|	:todi	|		|
+|	:buselik	|	:evic	|	:hicazkar_2	|	:kurdili_hicazkar	|	:melodic_major		|	:neva		|	:segah_2	|	:ussak	|		|
+|	:buselik_2	|	:evic_2	|	:hindu	|	:kurdili_hicazkar_2	|	:melodic_minor		|	:neva_2		|	:sehnaz	|	:uzzal	|		|
+
 
 ## Custom scales
 
