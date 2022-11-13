@@ -49,9 +49,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | Euclid | Binary | Category    | Type | Etymylogy |
 | -----  | ------ | ----------- | ------------ | ---------- |
 | <1,5>  | 10000 | Deep | Erdos | |
-| <2,5>  | 10010 | Irregular | Authentic Aksak | classical music, jazz, Greece, Macedonia, Namibia, Persia, Rwanda |
-| <3,5>  | 10110 | Deep | Winograd | |
-| <4,5>  | 10111 | Dense | | |
+| <2,5>  | 10010 | Irregular | Authentic Aksak | Classical music, Jazz, Greece, Macedonia, Namibia, Persia, Rwanda |
+| <3,5>  | 10110 | Deep | Winograd | Korean, Rumanian, Persia |
+| <4,5>  | 10111 | Dense | | Greece |
 | <5,5>  | 11111 | Dense | | |
 
 ## 6
@@ -65,7 +65,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <2,6>  | 100100 | Deep | Erdos | |
 | <3,6>  | 101010 | Even - Deep | Erdos | |
 | <4,6>  | 101101 | Double | | |
-| <5,6>  | 101111 | Dense | | |
+| <5,6>  | 101111 | Dense | | Arab |
 | <6,6>  | 111111 | Dense | | |
 
 ## 7
@@ -78,9 +78,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <1,7>  | 1000000 | Deep | Erdos | |
 | <2,7>  | 1000100 | Deep | Erdos | |
 | <3,7>  | 1001010 | Irregular | Authentic Aksak | Bulgaria, Greece, Sudan, Turkestan |
-| <4,7>  | 1011010 | Deep | Winograd | |
-| <5,7>  | 1011101 | Mixed Triple | | |
-| <6,7>  | 1011111 | Dense | | |
+| <4,7>  | 1011010 | Deep | Winograd | Bulgaria |
+| <5,7>  | 1011101 | Mixed Triple | | Arab |
+| <6,7>  | 1011111 | Dense | | Greek |
 | <7,7>  | 1111111 | Dense | | |
 
 ## 8
@@ -92,11 +92,11 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | -----  | ------ | ----------- | ------------ | ---------- |
 | <1,8>  | 10000000 | Deep | Erdos | |
 | <2,8>  | 10001000 | Even - Deep | Erdos | |
-| <3,8>  | 10010100 | Irregular | Pseudo Aksak | |
+| <3,8>  | 10010100 | Irregular | Pseudo Aksak | Central Africa, Greece, India, Latin America, West Africa, Sudan |
 | <4,8>  | 10101010 | Even | | |
-| <5,8>  | 10110101 | Mixed Double | | |
+| <5,8>  | 10110101 | Mixed Double | | Egypt, Korea, Latin America, West Africa |
 | <6,8>  | 10111011 | Triple | | |
-| <7,8>  | 10111111 | Dense | | |
+| <7,8>  | 10111111 | Dense | | Libya |
 | <8,8>  | 11111111 | Dense | | |
 
 ## 9
@@ -109,10 +109,10 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <1,9>  | 100000000 | Deep | Erdos | |
 | <2,9>  | 100001000 | Deep | Erdos | |
 | <3,9>  | 100100100 | Even - Deep | Erdos | |
-| <4,9>  | 100101010 | Deep - Irregular | Erdos - Quasi Aksak | |
-| <5,9>  | 101101010 | Deep | Winograd | |
+| <4,9>  | 100101010 | Deep - Irregular | Erdos - Quasi Aksak | Greece, Macedonia, Turkey, Zaïre |
+| <5,9>  | 101101010 | Deep | Winograd | Arab |
 | <6,9>  | 101101101 | Double | | |
-| <7,9>  | 101111011 | Dense | | |
+| <7,9>  | 101111011 | Dense | | Greece |
 | <8,9>  | 101111111 | Dense | | |
 | <9,9>  | 111111111 | Dense | | |
 
@@ -130,7 +130,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <4,10> | 1001010010 | Irregular | Pseudo Aksak | |
 | <5,10>  | 1010101010 | Even | | |
 | <6,10>  | 1011010110 | Mixed Double | | |
-| <7,10>  | 1011101101 | Mixed Triple | | |
+| <7,10>  | 1011101101 | Mixed Triple | | Turkey |
 | <8,10>  | 1011110111 | Dense | | |
 | <9,10>  | 1011111111 | Dense | | |
 | <10,10> | 1111111111 | Dense | | |
@@ -144,9 +144,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | -----  | ------ | ----------- | ------------ | ---------- |
 | <1,11>  | 10000000000 | Deep | Erdos | |
 | <2,11>  | 10000010000 | Deep | Erdos | |
-| <3,11>  | 10001001000 | Deep | Erdos | |
-| <4,11>  | 10010100100 | Irregular | Authentic Aksak | |
-| <5,11>  | 10010101010 | Irregular | Authentic Aksak | |
+| <3,11>  | 10001001000 | Deep | Erdos | North India |
+| <4,11>  | 10010100100 | Irregular | Authentic Aksak | Southern India, Serbia |
+| <5,11>  | 10010101010 | Irregular | Authentic Aksak | Classical music, Bulgaria, Northern India, Serbia |
 | <6,11>  | 10110101010 | Deep | Winograd | |
 | <7,11>  | 10110101101 | Mixed Double | | |
 | <8,11>  | 10111011011 | Mixed Triple| | |
@@ -165,13 +165,13 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <2,12>  | 100000100000 | Even - Deep | Erdos | |
 | <3,12>  | 100010001000 | Even - Deep | Erdos | |
 | <4,12>  | 100100100100 | Even | | |
-| <5,12>  | 100101010010 | Irregular | Pseudo Aksak | |
+| <5,12>  | 100101010010 | Irregular | Pseudo Aksak | Macedonia, South Africa |
 | <6,12>  | 101010101010 | Even | | |
-| <7,12>  | 101101010110 | Mixed Double | | |
+| <7,12>  | 101101010110 | Mixed Double | | West Africa |
 | <8,12>  | 101101101101 | Double | | |
 | <9,12>  | 101110111011 | Triple | | |
 | <10,12> | 101111101111 | Dense | | |
-| <11,12> | 101111111111 | Dense | | |
+| <11,12> | 101111111111 | Dense | | Oman |
 | <12,12> | 111111111111 | Dense | | |
 
 ## 13
@@ -185,8 +185,8 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <2,13>  | 1000000100000 | Deep | Erdos | |
 | <3,13>  | 1000010001000 | Deep | Erdos | |
 | <4,13>  | 1000100100100 | Deep | Erdos | |
-| <5,13>  | 1001010010010 | Irregular | Authentic Aksak | |
-| <6,13>  | 1001010101010 | Irregular | Authentic Aksak | |
+| <5,13>  | 1001010010010 | Irregular | Authentic Aksak | Macedonia |
+| <6,13>  | 1001010101010 | Irregular | Authentic Aksak | Macedonia |
 | <7,13>  | 1011010101010 | Deep | Winograd | |
 | <8,13>  | 1011010110110 | Mixed Double | | |
 | <9,13>  | 1011101101101 | Mixed Triple | | |
@@ -204,13 +204,13 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | -----  | ------ | ----------- | ------------ | ---------- |
 | <1,14>  | 10000000000000 | Deep | Erdos | |
 | <2,14>  | 10000001000000 | Even - Deep | Erdos | |
-| <3,14>  | 10000100010000 | Deep | Erdos | |
+| <3,14>  | 10000100010000 | Deep | Erdos | North India |
 | <4,14>  | 10001001000100 | Single | | |
 | <5,14>  | 10010100100100 | Irregular | Pseudo Aksak | |
 | <6,14>  | 10010101001010 | Irregular | Pseudo Aksak | |
 | <7,14>  | 10101010101010 | Even | | |
 | <8,14>  | 10110101011010 | Mixed Double| | |
-| <9,14>  | 10110101101101 | Mixed Double | | |
+| <9,14>  | 10110101101101 | Mixed Double | | Algeria |
 | <10,14> | 10111011011101 | Triple | | |
 | <11,14> | 10111101110111 | Mixed Quad| | |
 | <12,14> | 10111111011111 | Dense | | |
@@ -227,10 +227,10 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <1,15>  | 100000000000000 | Deep | Erdos | |
 | <2,15>  | 100000001000000 | Deep | Erdos | |
 | <3,15>  | 100001000010000 | Even - Deep | Erdos | |
-| <4,15>  | 100010010001000 | Deep | Erdos | |
+| <4,15>  | 100010010001000 | Deep | Erdos | North India |
 | <5,15>  | 100100100100100 | Even | | |
 | <6,15>  | 100101001010010 | Irregular | Quasi Aksak | |
-| <7,15>  | 100101010101010 | Deep - Irregular | Erdos - Quasi Aksak | |
+| <7,15>  | 100101010101010 | Deep - Irregular | Erdos - Quasi Aksak | Bulgaria |
 | <8,15>  | 101101010101010 | Deep | Winograd | |
 | <9,15>  | 101101011010110 | Mixed Double| | |
 | <10,15> | 101101101101101 | Double | | |
@@ -251,11 +251,11 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <2,16>  | 1000000010000000 | Even - Deep | Erdos | |
 | <3,16>  | 1000001000010000 | Deep | Erdos | |
 | <4,16>  | 1000100010001000 | Even | | |
-| <5,16>  | 1000100100100100 | Deep | Erdos | |
+| <5,16>  | 1000100100100100 | Deep | Erdos | Brazilian, West Africa |
 | <6,16>  | 1001010010010100 | Irregular | Pseudo Aksak | |
-| <7,16>  | 1001010101001010 | Irregular | Pseudo Aksak | |
+| <7,16>  | 1001010101001010 | Irregular | Pseudo Aksak | Brazilian, Macedonian, West Africa |
 | <8,16>  | 1010101010101010 | Even | | |
-| <9,16>  | 1011010101011010 | Mixed Double | | |
+| <9,16>  | 1011010101011010 | Mixed Double | | West and Central African, and Brazilia |
 | <10,16> | 1011010110110101 | Mixed Double | | |
 | <11,16> | 1011101101101101 | Mixed Triple | | |
 | <12,16> | 1011101110111011 | Triple | | |
@@ -277,8 +277,8 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <4,17>  | 10000100010001000 | Deep | Erdos | |
 | <5,17>  | 10001001001000100 | Deep | Erdos | |
 | <6,17>  | 10010100100100100 | Irregular | Authentic Aksak | |
-| <7,17>  | 10010101001010010 | Irregular | Authentic Aksak | |
-| <8,17>  | 10010101010101010 | Irregular | Authentic Aksak | |
+| <7,17>  | 10010101001010010 | Irregular | Authentic Aksak | Macedonia |
+| <8,17>  | 10010101010101010 | Irregular | Authentic Aksak | Bulgaria |
 | <9,17>  | 10110101010101010 | Deep | Winograd | |
 | <10,17> | 10110101011010110 | Mixed Double| | |
 | <11,17> | 10110101101101101 | Mixed Double | | |
@@ -302,7 +302,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <4,18>  | 100001000100001000 | Single | | |
 | <5,18>  | 100010010001000100 | Deep | Erdos | |
 | <6,18>  | 100100100100100100 | Even | | |
-| <7,18>  | 100101001001010010 | Irregular | Pseudo Aksak | |
+| <7,18>  | 100101001001010010 | Irregular | Pseudo Aksak | Bulgaria |
 | <8,18>  | 100101010100101010 | Irregular | Pseudo Aksak | |
 | <9,18>  | 101010101010101010 | Even | | |
 | <10,18> | 101101010101101010 | Mixed Double| | |
@@ -329,7 +329,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <5,19>  | 1000100100010001000 | Deep | Erdos | |
 | <6,19>  | 1000100100100100100 | Deep | Erdos | |
 | <7,19>  | 1001010010010010100 | Irregular | Authentic Aksak | |
-| <8,19>  | 1001010100101001010 | Irregular | Authentic Aksak | |
+| <8,19>  | 1001010100101001010 | Irregular | Authentic Aksak | Bulgaria |
 | <9,19>  | 1001010101010101010 | Irregular | Authentic Aksak | |
 | <10,19> | 1011010101010101010 | Deep | Winograd | |
 | <11,19> | 1011010101101011010 | Mixed Double | | |
@@ -414,7 +414,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <6,22>  | 1000100100010001001000 | Even | | |
 | <7,22>  | 1000100100100100100100 | Deep | Erdos | |
 | <8,22>  | 1001010010010010100100 | Irregular | Pseudo Aksak | |
-| <9,22>  | 1001010100101001010010 | Irregular | Pseudo Aksak | |
+| <9,22>  | 1001010100101001010010 | Irregular | Pseudo Aksak | Bulgaria |
 | <10,22> | 1001010101010010101010 | Irregular | Pseudo Aksak | |
 | <11,22> | 1010101010101010101010 | Even | | |
 | <12,22> | 1011010101010110101010 | Mixed Double| | |
@@ -444,7 +444,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <6,23>  | 10001001000100010001000 | Deep | Erdos | |
 | <7,23>  | 10001001001001000100100 | Deep | Erdos | |
 | <8,23>  | 10010100100100100100100 | Irregular | Authentic Aksak | |
-| <9,23>  | 10010100100101001010010 | Irregular | Authentic Aksak | |
+| <9,23>  | 10010100100101001010010 | Irregular | Authentic Aksak |  Bulgaria |
 | <10,23> | 10010101010010101001010 | Irregular | Authentic Aksak | |
 | <11,23> | 10010101010101010101010 | Irregular | Authentic Aksak | |
 | <12,23> | 10110101010101010101010 | Deep | Winograd | |
@@ -475,9 +475,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <6,24>  | 100010001000100010001000 | Even | | |
 | <7,24>  | 100010010010001001000100 | Deep | Erdos | |
 | <8,24>  | 100100100100100100100100 | Even | | |
-| <9,24>  | 100101001001010010010100 | Irregular | Pseudo Aksak | |
+| <9,24>  | 100101001001010010010100 | Irregular | Pseudo Aksak | Central Africa |
 | <10,24> | 100101010010100101010010 | Irregular | Pseudo Aksak | |
-| <11,24> | 100101010101010010101010 | Irregular | Pseudo Aksak | |
+| <11,24> | 100101010101010010101010 | Irregular | Pseudo Aksak | Central African and Bulgaria |
 | <12,24> | 101010101010101010101010 | Even | | |
 | <13,24> | 101101010101010110101010 | Mixed Double | | |
 | <14,24> | 101101010110101101010110 | Mixed Double | | |
