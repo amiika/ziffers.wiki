@@ -72,6 +72,7 @@ Scale names can be listed in Sonic pi using **scale_names** method or browsed as
 |	 :tahir	|	 :tahir_2	|	 :todi	|	 :ussak	|	 :uzzal	|
 |	 :uzzal_2	|	 :whole	|	 :whole_tone	|	 :yegah	|	 :yegah_2	|
 |	 :yu	|	 :zhi	|	 :zirguleli_hicaz	|	 :zirguleli_hicaz_2	|	 :zirguleli_suznak	|
+|	 :zirguleli_suznak_2	|	 :zirguleli_suznak_3)	|		|		|		|
 
 ## Custom scales
 
@@ -92,6 +93,13 @@ zplay "e 0 4 3 6 8 2 1", scale: scalenator(123), synth: :piano # Test variations
 zplay "e 0 4 3 6 8 2 1", scale: scalenator(spread(7,12)), synth: :piano # Also work for euclidean spread (it's just fancy binary)
 zplay "e 0 4 3 6 8 2 1", scale: scalenator("foobaba"), synth: :piano # String as binary
 zplay "e 0 4 3 6 8 2 1", scale: scalenator("whoisfoobaba?"), synth: :piano # String as binary
+```
+
+Scales (and key etc.) can also be changed on the fly:
+
+```
+z1 "e 0 1 2 3 4", scale: scalenator("a") # Change to b, c, d or any.
+z1 "e 0 1 2 3 4", scale: ->(i,n) {a=["foo","baba","etf"] ; scalenator(a[n%a.length]) } # Or write a lambda
 ```
 
 Fun times.
