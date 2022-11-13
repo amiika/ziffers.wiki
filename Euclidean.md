@@ -2,7 +2,7 @@
 
 Euclidean rhythms are listed here by the necklace length and characterized as **Even, Deep, Irregular** or by the number of consecutive beats as **Single, Double, Triple, Quad, Quintuple** and rest as **Dense**.
 
-Categories Even, Deep and Irregular (Aksak) are described in [The Distance Geometry of Music](https://www.sciencedirect.com/science/article/pii/S0925772108001156). Even rhythms have all offbeats evenly spaced without any consecutive beats. Some rhythms can also be categorized as deep (Erdos or Winograd), using fancy mathematical [proofs](http://www.cccg.ca/proceedings/2005/84.pdf).
+Categories Even, Deep and Irregular (Aksak) are described in [The Distance Geometry of Music](https://www.sciencedirect.com/science/article/pii/S0925772108001156) (Etymologies are also mostly derived from the same source). Even rhythms have all offbeats evenly spaced without any consecutive beats. Some rhythms can also be categorized as deep (Erdos or Winograd), using fancy mathematical [proofs](http://www.cccg.ca/proceedings/2005/84.pdf).
 
 For a rhythm to be Winograd-deep, all the distances must appear a unique number of times. In order to be an Erdos-deep, it is only required that any distance that appears must have a unique multiplicity. In Erdos-deep rhythms have points equally spaced around the necklace and all Winograd-deep rhytms are also Erdos deep but also always have exactly one consecutive beat in the rhythm necklace. Irregular rhythms (also known as [Aksak](https://en.wikipedia.org/wiki/Aksak) have a combination of unequal beats and have sort of ethnic feel.
 
@@ -36,9 +36,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 
 | Euclid | Binary | Category    | Type | Etymylogy |
 | -----  | ------ | ----------- | ------------ | ---------- |
-| <1,4>  | 1000 | Deep | Erdos | |
+| <1,4>  | 1000 | Deep | Erdos | Classic |
 | <2,4>  | 1010 | Even - Deep | Erdos | |
-| <3,4>  | 1011 | Triple | | Brazil, Bali rhythms), (Colombia, Greece, Spain, Persia, Trinidad necklaces |
+| <3,4>  | 1011 | Triple | | Brazil, Bali, Colombia, Greece, Spain, Persia, Trinidad |
 | <4,4>  | 1111 | Dense | | |
 
 ## 5
@@ -92,7 +92,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | -----  | ------ | ----------- | ------------ | ---------- |
 | <1,8>  | 10000000 | Deep | Erdos | |
 | <2,8>  | 10001000 | Even - Deep | Erdos | |
-| <3,8>  | 10010100 | Irregular | Pseudo Aksak | Central Africa, Greece, India, Latin America, West Africa, Sudan |
+| <3,8>  | 10010100 | Irregular | Pseudo Aksak | Balinese, Central Africa, Greece, India, Latin America, West Africa, Sudan |
 | <4,8>  | 10101010 | Even | | |
 | <5,8>  | 10110101 | Mixed Double | | Egypt, Korea, Latin America, West Africa |
 | <6,8>  | 10111011 | Triple | | |
@@ -126,7 +126,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | -----  | ------ | ----------- | ------------ | ---------- |
 | <1,10> | 1000000000 | Deep | Erdos | |
 | <2,10> | 1000010000 | Even - Deep | Erdos | |
-| <3,10> | 1000100100 | Deep | Erdos | |
+| <3,10> | 1000100100 | Deep | Erdos | India |
 | <4,10> | 1001010010 | Irregular | Pseudo Aksak | |
 | <5,10>  | 1010101010 | Even | | |
 | <6,10>  | 1011010110 | Mixed Double | | |
@@ -162,13 +162,13 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | Euclid | Binary | Category    | Type | Etymylogy |
 | -----  | ------ | ----------- | ------------ | ---------- |
 | <1,12>  | 100000000000 | Deep | Erdos | |
-| <2,12>  | 100000100000 | Even - Deep | Erdos | |
-| <3,12>  | 100010001000 | Even - Deep | Erdos | |
-| <4,12>  | 100100100100 | Even | | |
-| <5,12>  | 100101010010 | Irregular | Pseudo Aksak | Macedonia, South Africa |
-| <6,12>  | 101010101010 | Even | | |
-| <7,12>  | 101101010110 | Mixed Double | | West Africa |
-| <8,12>  | 101101101101 | Double | | |
+| <2,12>  | 100000100000 | Even - Deep | Erdos | Africa |
+| <3,12>  | 100010001000 | Even - Deep | Erdos | Africa |
+| <4,12>  | 100100100100 | Even | | African |
+| <5,12>  | 100101010010 | Irregular | Pseudo Aksak | Spain, Macedonia, South Africa |
+| <6,12>  | 101010101010 | Even | | Africa |
+| <7,12>  | 101101010110 | Mixed Double | | West Africa, Cuba |
+| <8,12>  | 101101101101 | Double | | Guinea |
 | <9,12>  | 101110111011 | Triple | | |
 | <10,12> | 101111101111 | Dense | | |
 | <11,12> | 101111111111 | Dense | | Oman |
@@ -226,9 +226,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | -----  | ------ | ----------- | ------------ | ---------- |
 | <1,15>  | 100000000000000 | Deep | Erdos | |
 | <2,15>  | 100000001000000 | Deep | Erdos | |
-| <3,15>  | 100001000010000 | Even - Deep | Erdos | |
+| <3,15>  | 100001000010000 | Even - Deep | Erdos | India |
 | <4,15>  | 100010010001000 | Deep | Erdos | North India |
-| <5,15>  | 100100100100100 | Even | | |
+| <5,15>  | 100100100100100 | Even | | Rap, Rumba, Son, Gahu |
 | <6,15>  | 100101001010010 | Irregular | Quasi Aksak | |
 | <7,15>  | 100101010101010 | Deep - Irregular | Erdos - Quasi Aksak | Bulgaria |
 | <8,15>  | 101101010101010 | Deep | Winograd | |
@@ -351,7 +351,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | -----  | ------ | ----------- | ------------ | ---------- |
 | <1,20>  | 10000000000000000000 | Deep | Erdos | |
 | <2,20>  | 10000000001000000000 | Deep | Erdos | |
-| <3,20>  | 10000001000001000000 | Deep | Erdos | |
+| <3,20>  | 10000001000001000000 | Deep | Erdos | India |
 | <4,20>  | 10000100001000010000 | Even | | |
 | <5,20>  | 10001000100010001000 | Even | | |
 | <6,20>  | 10001001001000100100 | Even | | |
@@ -359,7 +359,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <8,20>  | 10010100101001010010 | Irregular | Pseudo Aksak | |
 | <9,20>  | 10010101010100101010 | Irregular | Pseudo Aksak | |
 | <10,20> | 10101010101010101010 | Even | | |
-| <11,20> | 10110101010101101010 | Mixed Double | | |
+| <11,20> | 10110101010101101010 | Mixed Double | | West and Central Africa |
 | <12,20> | 10110101101011010110 | Mixed Double | | |
 | <13,20> | 10110101101101101101 | Mixed Double | | |
 | <14,20> | 10111011011011101101 | Mixed Triple | | |
@@ -479,7 +479,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <10,24> | 100101010010100101010010 | Irregular | Pseudo Aksak | |
 | <11,24> | 100101010101010010101010 | Irregular | Pseudo Aksak | Central African and Bulgaria |
 | <12,24> | 101010101010101010101010 | Even | | |
-| <13,24> | 101101010101010110101010 | Mixed Double | | |
+| <13,24> | 101101010101010110101010 | Mixed Double | | West and Central Africa |
 | <14,24> | 101101010110101101010110 | Mixed Double | | |
 | <15,24> | 101101011011010110110101 | Mixed Double | | |
 | <16,24> | 101101101101101101101101 | Double | | |
