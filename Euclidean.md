@@ -94,9 +94,9 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <2,8>  | 10001000 | Even - Deep | Erdos | |
 | <3,8>  | 10010100 | Irregular | Pseudo Aksak | Balinese, Central Africa, Greece, India, Latin America, West Africa, Sudan |
 | <4,8>  | 10101010 | Even | | |
-| <5,8>  | 10110101 | Mixed Double | | Egypt, Korea, Latin America, West Africa |
+| <5,8>  | 10110101 | Mixed Double | | Egypt, Korea, Latin America, West Africa, Cuba |
 | <6,8>  | 10111011 | Triple | | |
-| <7,8>  | 10111111 | Dense | | Libya |
+| <7,8>  | 10111111 | Dense | | Libya, Tuareng |
 | <8,8>  | 11111111 | Dense | | |
 
 ## 9
@@ -167,7 +167,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <4,12>  | 100100100100 | Even | | African |
 | <5,12>  | 100101010010 | Irregular | Pseudo Aksak | Spain, Macedonia, South Africa |
 | <6,12>  | 101010101010 | Even | | Africa |
-| <7,12>  | 101101010110 | Mixed Double | | West Africa, Cuba |
+| <7,12>  | 101101010110 | Mixed Double | | West Africa, Ghana, Cuba |
 | <8,12>  | 101101101101 | Double | | Guinea |
 | <9,12>  | 101110111011 | Triple | | |
 | <10,12> | 101111101111 | Dense | | |
@@ -228,7 +228,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <2,15>  | 100000001000000 | Deep | Erdos | |
 | <3,15>  | 100001000010000 | Even - Deep | Erdos | India |
 | <4,15>  | 100010010001000 | Deep | Erdos | North India |
-| <5,15>  | 100100100100100 | Even | | Rap, Rumba, Son, Gahu |
+| <5,15>  | 100100100100100 | Even | | |
 | <6,15>  | 100101001010010 | Irregular | Quasi Aksak | |
 | <7,15>  | 100101010101010 | Deep - Irregular | Erdos - Quasi Aksak | Bulgaria |
 | <8,15>  | 101101010101010 | Deep | Winograd | |
@@ -251,7 +251,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | <2,16>  | 1000000010000000 | Even - Deep | Erdos | |
 | <3,16>  | 1000001000010000 | Deep | Erdos | |
 | <4,16>  | 1000100010001000 | Even | | |
-| <5,16>  | 1000100100100100 | Deep | Erdos | Brazilian, West Africa |
+| <5,16>  | 1000100100100100 | Deep | Erdos | Brazilian, West Africa, Rap, Rumba, Son, Gahu |
 | <6,16>  | 1001010010010100 | Irregular | Pseudo Aksak | |
 | <7,16>  | 1001010101001010 | Irregular | Pseudo Aksak | Brazilian, Macedonian, West Africa |
 | <8,16>  | 1010101010101010 | Even | | |
