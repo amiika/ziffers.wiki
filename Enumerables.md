@@ -119,6 +119,23 @@ v = n.map {|n| n.to_s.split("") }.join(" ")
 zplay v, duration: 0.25, synth: :piano, octave: -2
 ```
 
+## Inventory sequence
+
+Video about the sequence in Numberphile: https://www.youtube.com/watch?v=rBU9E-ZOZAI
+Sequence in OEIS: http://oeis.org/A342585
+
+```
+# Getting first 100 from the sequence
+n = inventory.take(100)
+print n
+```
+
+Playing sequence directly with some rhythm mapping:
+```
+use_bpm 170
+z1 inventory, rhythm: {0=>"s",1=>"e",2=>"e.",2=>"q"}, synth: :chiplead
+```
+
 ## **recaman**: Recaman
 
 ```

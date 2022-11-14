@@ -92,7 +92,7 @@ Rest of the euclidean rhythms fall into the categories characterized by number o
 | -----  | ------ | ----------- | ------------ | ---------- |
 | <1,8>  | 10000000 | Deep | Erdos | |
 | <2,8>  | 10001000 | Even - Deep | Erdos | |
-| <3,8>  | 10010100 | Irregular | Pseudo Aksak | Balinese, Central Africa, Greece, India, Latin America, West Africa, Sudan |
+| <3,8>  | 10010100 | Irregular | Pseudo Aksak | Balinese, Central Africa, Greece, India, Latin America, West Africa, Sudan, Cuba |
 | <4,8>  | 10101010 | Even | | |
 | <5,8>  | 10110101 | Mixed Double | | Egypt, Korea, Latin America, West Africa, Cuba |
 | <6,8>  | 10111011 | Triple | | |
