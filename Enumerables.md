@@ -119,6 +119,51 @@ v = n.map {|n| n.to_s.split("") }.join(" ")
 zplay v, duration: 0.25, synth: :piano, octave: -2
 ```
 
+## Morse Thue sequence
+
+Morse Thue sequence is propably the mostly used sequence in fractal music.
+
+Sequence in OEIS: https://oeis.org/A010060
+```
+print thue_morse.take(100).to_a
+```
+
+Morse Thue sequence can be used to generate number sequences in any base (only defaults to binary):
+```
+melody =  thue_morse(6).take(100).to_a
+rhythm = thue_morse(3).take(16).to_a
+
+zplay melody, synth: :piano, scale: :egyptian, rhythm: rhythm
+```
+
+Alternatively sequence can be counted in binary and modded to spesified range using second parameter:
+```
+mt_scale = scalenator(thue_morse.take(100).to_a)
+mt_melody =  thue_morse(2,7)
+mt_rhythm = thue_morse(4).take(16).to_a
+
+zplay mt_melody, scale: mt_scale, rhythm: mt_rhythm, synth: :dark_ambience, ring: 0.9, room: tweak(:sine,2,20,10).mirror, reverb_time: 100
+```
+
+Well ... still sounds like crap but maybe you can make something interesting out of it.
+
+## Van Eck's sequence
+
+Numberphile video about the sequence: https://www.youtube.com/watch?v=etMJxB-igrc&t=422s
+Sequence in OEIS: http://oeis.org/A181391
+
+```
+# Getting first 100 from the sequence
+n = vanecks.take(100)
+print n
+```
+
+Playing sequence directly with some rhythm mapping:
+```
+use_bpm 200
+z1 vanecks, rhythm: "qee", synth: :piano
+```
+
 ## Inventory sequence
 
 Video about the sequence in Numberphile: https://www.youtube.com/watch?v=rBU9E-ZOZAI

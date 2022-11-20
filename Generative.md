@@ -242,13 +242,14 @@ zplay "(1 3 4 6 7)?2" # Take random 2: "3 3"
 z1 "(q. e e q)<>(: (1,4)..[5,6,7] :3)~" # Create random range between randomized values and add note lengths by zipping
 ```
 
-## Assign list to characters
+## Assign values to variables
 
-Lists can be assigned to control characters. This is a way of creating repeating randomized patterns and shortening the notation. Assigned values can also be reused within new lists.
+Values can be assigned to control characters. This is a way of creating repeating randomized patterns and shortening the notation. Assigned values can also be reused within new lists.
 
 ```
 zplay "A=(1..3 {(1,3)+2}) q A A A" # Repeats the assigned list
 zplay "A=(3 2 (1,5) 3) B=(? (1,3) 3) q A B A B" # Repeat two separate lists
+z1 "A=(1,4) B=? C=[4,5,6] A B A C B A B C B A" # Assign different random values and play as pattern
 z1 "q A=(0 2 1 4) B=(5 4 3 2) (A B)+[1,2,3,4]" # Assign lists and reuse in lists for arithmetic operations
 ```
 
@@ -334,9 +335,9 @@ zplay "(: 1..3 (4,6) :3)~ # Create sequence add random number and randomize orde
 
 ```
 
-## Polynomial functions
+## List functions
 
-Set's can be transformed using polynomial functions. Each term of the polynomial function is added at the end of the set, for example: (n..n){(2x^2)(x+2)}
+Lists can be transformed using syntax inspired by polynomial functions. Each term of the polynomial function is added at the end of the set, for example: (n..n){(2x^2)(x+2)}. The x in the function (0 1 2){2x} is evaluated using numbers in the list (0 1 2). The n in the function (3 2 1){n*x} is the index in the list and would be evaluated as (0\*3 1\*2 2\*1).
 
 Examples:
 ```
@@ -346,6 +347,7 @@ zplay "q (0 1 2){(2x)-(3x)}" # Polynomial sets substracted
 z1 "q (0 1 2){((1,2)x-1)(x-[4,1,-1])}" # Random polynomial functions
 z1 "q ( (1,4) ){(2x-1)+(2x-(4,6))+(x-(1,4))}" # Multiple additive polynomial functions
 zplay "(0..10){x-(1,7)}" # Random polynomial function applied to range
+z1 "(3..0){(n*x)+n}" # Function using the list index
 ```
 
 ## Conditional functions

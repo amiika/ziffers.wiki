@@ -45,6 +45,32 @@ zplay "q 0 1 2 3"
 zplay "q 0 1 2 3", synth: :chipbass
 ```
 
+## Envelopes and other synth options
+
+Envelopes for built in synths works [just like in Sonic Pi](https://github.com/sonic-pi-net/sonic-pi/blob/dev/etc/doc/tutorial/02.4-Durations-with-Envelopes.md). For most of the synths there are some predefined ADSR values and usually release defaults to 1.0.
+
+Changing envelopes in Ziffers:
+```
+zplay "h 0 1 2 3", synth: :blade, attack: 0.25, decay: 0.125, sustain: 0.5, release: 0.125
+zplay "h 0 1 2 3", synth: :blade, adsr: [0.25,0.125,0.5,0.125] # Shorthand to do the same thing
+```
+
+Sometimes it might be useful to have ADSR envelope that is relative to the note length. Set **relative_adsr** to true in that case.
+```
+Ziffers.set_default_opts({relative_adsr: true})
+zplay "h 0 1 2 3", synth: :blade, release: 1.0
+```
+
+You can also change any other synth parameters in the same way. For all synth options see help in Sonic Pi:
+
+```
+zplay "h 0 1 2 3", synth: :fm
+zplay "h 0 1 2 3", synth: :fm, divisor: 100
+z1 "h 0 1 2 3", synth: :fm, divisor: tweak(:quint,50,100,10).mirror # Change divisor over time
+```
+
+For tweak and use of other effects see [Effects page](Effects).
+
 ## MIDI out for virtual or external synths and keyboards
 
 Use **port / p** and **channel / c** parameters to play external keyboards or virtual synths. Send chord notes to different channels using **chord_channel**.
@@ -59,10 +85,11 @@ z1 "026 3", port: "loopmidi", chord_channel: [1,2,3] # Send chord notes to diffe
 Default port and some shorthands (c=channel, p=port) can also be used:
 
 ```
-Ziffers.port "loopmidi" # Define default port
+port "loopmidi" # Define default port
+channel: 1
 
-z1 "3 4 2", c: 1 # Use default port
-z2 "4 6 8", c: 2, p: "usb_midi" # Override default port
+z1 "3 4 2" # Use default port and channel
+z2 "4 6 8", c: 2, p: "usb_midi" # Override default port and channel
 ```
 
 Velocity can be controlled using **vel** with values 0-127 or **vel_f** between 0.0-1.0.
