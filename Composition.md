@@ -8,6 +8,8 @@ Here are some things to help you out finding your own way!
 
 There are countless of ways to start composing. Melody first, chords first or rhythm first ... or maybe at the same time. Some like to throw the old rules to the bin and just wing it somehow. Do whatever feels good.
 
+Composing can be seen as a process that starts either bottom-up or top-down. Either start with the experimentation and use the promising materials or start with structure first. In top-down approach you start with the conceptualization and the song structure thinking about the nature of the parts and relationships between passages.
+
 ## Song structure
 
 Typically songs follow a certain structure, like:

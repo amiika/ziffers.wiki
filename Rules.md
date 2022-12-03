@@ -139,3 +139,12 @@ z1 "q 0 1 e 2 3 4 5", reset: true, seed: 3, rules: {
   "4"=>"[0,2]"
 }
 ```
+
+# Manual string rewrite
+
+String rewrite system can also be called manually using either **string_rewrite** or **string_generations**.
+
+```
+print string_rewrite "0 1 2 3", {"0"=>"4","3"=>"2","2"=>"0","4"=>"3"}, 5 # axiom, rules, generations, separator
+print string_generations "0 1 2 3", {"0"=>"4","3"=>"2","2"=>"0","4"=>"3"}, 5, " " # axiom, rules, generations, separator
+```
