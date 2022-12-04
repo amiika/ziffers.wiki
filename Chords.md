@@ -53,7 +53,7 @@ zplay "vii%-2 iii%-1 vi%-1 ii v i%1 iv%2", chord_duration: 0.25, key: :d, scale:
 List of all chord names (Pitch classes in chromatic scale):
 
 ```
-^maj7   = 047       # ^major or ^M
+^major  = 047       # ^M
 ^min  	= 037       # ^minor or ^m
 ^major7 = 04711     # ^maj7 or ^M7
 ^7      = 047T      # ^dom7

@@ -137,9 +137,11 @@ zplay "(1 3 2 4)<4>(1 -2 3)" # Shorthand for scale interpolation
 
 ## List methods
 
-**!** Create unique set
-**&** Interpret integers as chords
-**$** Interpret integers as sequences
+**!** Unique: Create unique set
+
+**&** Combine: Interpret integers as chords
+
+**$** Separate: Interpret integers as sequences
 
 ```
 zplay "(0 1 1 2)!" # ! Unique set: 0 1 2
@@ -158,7 +160,7 @@ zplay "(((10,50),(100,1000)))&" # Generates random chord between random numbers
 
 zplay "(((10,50),(100,1000)))$" # Generates random list from random numbers
 
-zplay "10..12" # Sequence: =10 =11 =12
+zplay "10..12" # Sequence: {10} {11} {12}
 
 zplay "(10..12)&" # Sequence: 10 11 12
 
