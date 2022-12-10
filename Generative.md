@@ -6,13 +6,13 @@ Generative syntax is a way of defining aleatory melodies (which is a fancy word 
 z1 "[: q ? ? ? 0 ? ? ? (1,2) [6,7] (1,2) [6,7] (1,2) [6,7] (1,2) [6,[7 2,8,9 3,11]] :]"
 ```
 
-Random syntax can also be recursive which will eventually melt your brain:
+Random syntax can also be nested which will eventually melt your brain:
 
 ```
 z1 "([1,4,5,3],[(6,7),(6,[8,10,11]),(6,[9,10,39])])" # This is a loop of a single note
 ```
 
-As you might have noticed, everything can be recursive, meaning that you can put random numbers inside your random numbers (yo dawg) and create pretty crazy combinations:
+As you might have noticed, everything can be nested, meaning that you can put random numbers inside your random numbers (yo dawg) and create pretty crazy (and mostly completely useless) combinations:
 
 ```
 zplay "(1,(2,[4,5,(6,9),10]))" # Plays a random note 1 between 2 between 4 or 5 or 6 between 9 ... and so on.
@@ -29,7 +29,9 @@ Lists are also pretty nifty for doing all sorts of things, for example:
 ```
 z1 "q (0 1 2 3)+(1,3)" # Adding random stuff to set
 
-zplay "q (0 1 2 3)*(-1 1 -1 1)" # Cartesian product
+zplay "q (0 1 2 3)+(-1 1 -1 1)" # Cartesian sum
+
+zplay "q (1 2 3 4)*(-1 1 -1 1)" # Cartesian product
 
 z1 "q (1 2 3 4)+[1 3, 2 2, 3 1]" # Cartesian sum with a random set
 

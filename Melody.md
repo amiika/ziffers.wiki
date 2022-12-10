@@ -72,7 +72,7 @@ Scale names can be listed in Sonic pi using **scale_names** method or browsed as
 |	 :tahir	|	 :tahir_2	|	 :todi	|	 :ussak	|	 :uzzal	|
 |	 :uzzal_2	|	 :whole	|	 :whole_tone	|	 :yegah	|	 :yegah_2	|
 |	 :yu	|	 :zhi	|	 :zirguleli_hicaz	|	 :zirguleli_hicaz_2	|	 :zirguleli_suznak	|
-|	 :zirguleli_suznak_2	|	 :zirguleli_suznak_3)	|		|		|		|
+|	 :zirguleli_suznak_2	|	 :zirguleli_suznak_3	|		|		|		|
 
 ## Custom scales
 
@@ -123,28 +123,32 @@ zplay "|q 4 2 4 2 |q 4 5 4 2 |q 3 1 3 1 |q 3 4 3 1 |q 4 2 4 2 |q 4 5 4 2 | w4 |q
 ```
 
 ## List of all note length characters
-- **m** = Max = 15360 ticks = 8 duration
-- **k** = Max triplet = 10240 ticks = 5,333 duration
-- **l** = Long = 7680 ticks = 4 durations
-- **p** = Long triplet = 5120 ticks = 2,666 duration
-- **d** = Double whole = 3840 ticks = 2 duration
-- **c** = Double whole triplet = 2560 ticks = 1,333 duration
-- **w** = Whole = 1920 ticks = 1 duration
-- **y** = Whole triplet = 1280 = 0,666 duration
-- **h** = Half = 960 ticks = 0.5 duration
-- **n** = Half triplet = 640 ticks = 0.333 duration
-- **q** = Quarter = 480 ticks = 0.25 duration
-- **a** = Quarter triplet = 320 ticks = 0.1666 duration
-- **e** = Eighth = 240 ticks = 0.125 duration
-- **f** = Eight triplet = 160 ticks = 0,08333 duration
-- **s** = Sixteenth = 120 ticks = 0.0625 duration
-- **x** = Sixteenth triplet = 80 ticks = 0,041666 duration
-- **t** = Thirty-second = 60 ticks = 0.03125 duration
-- **g** = Thirty-second triplet = 40 ticks = 0,0208333 duration
-- **u** = Sixty-fourth = 30 ticks = 0.015625 duration
-- **j** = Sixty-fourth triplet = 20 ticks = 0,01041666 duration
-- **o** = Hundred twenty-eighth = 10 ticks = 0.005 duration
-- **z** = Zero = 0 ticks = 0 duration
+
+|	Character	|	Note length	|	Note name (US)	|	Note name (UK)	|	Ticks	|
+| - | --- | ------- | ----- | ----- |
+|	m	|	8.0	|	Maxima	|	Large	|	15360	|
+|	k	|	5.333	|	Triplet long	|	Triplet large	|	10240	|
+|	l	|	4.0	|	Long	|	Longa	|	7680	|
+|	p	|	2.667	|	Triplet whole	|	Triplet longa	|	5120	|
+|	d	|	2.0	|	Double whole note	|	Breve	|	3840	|
+|	c	|	1.333	|	Triplet whole	|	Triplet breve	|	2560	|
+|	w	|	1.0	|	Whole note	|	Semibreve	|	1920	|
+|	y	|	0.667	|	Triplet half	|	Triplet semibreve	|	1280	|
+|	h	|	0.5	|	Half note 	|	Minim	|	960	|
+|	n	|	0.333	|	Triplet quarter	|	Triplet minim	|	640	|
+|	q	|	0.25	|	Quarter note	|	Crotchet	|	480	|
+|	a	|	0.167	|	Triplet 8th	|	Triplet crochet 	|	320	|
+|	e	|	0.125	|	8th note	|	Quaver	|	240	|
+|	f	|	0.083	|	Triplet 16th	|	Triplet quaver	|	160	|
+|	s	|	0.0625	|	16th note	|	Semiquaver	|	120	|
+|	x	|	0.042	|	Triplet 32th	|	Triplet semiquaver	|	80	|
+|	t	|	0.031	|	32th note	|	Demisemiquaver	|	60	|
+|	g	|	0.021	|	Triplet 32th	|	Triplet demi-semiquaver	|	40	|
+|	u	|	0.016	|	64th note	|	Hemidemisemiquaver	|	30	|
+|	j	|	0.0078	|	Triplet 128th	|	Triplet Hemidemisemiquaver	|	15	|
+|	o	|	0.00416	|	128th	|	Semihemidemisemiquaver	|	8	|
+|	z	|	0.0	|	No length	|	No length	|	0	|
+
 
 Note that **i**, **v** (chords), **r** (rest) and **b** (flat) are exceptions to a rule that all lower letters are note lengths!
 
@@ -229,11 +233,11 @@ zplay "q {1.1 2.3 3.4}" # Multiple escaped microtonal pitches
 
 Microtonal notes are automatically converted and sent as pitch bend values. By default Ziffers expect pitch bend range to be +-1 semitones. You have to tweak the sound on your hardware synth / vst and set pitch bend to -1 / +1 semitones. Pitch bend range can be modified using **semitones** parameters, but changing number of semitones will affect the total pitch bend range and the accuracy of the transformed scale.
 
-# Octave change ^ _ or [oct]
+# Octave change ^ _ or <oct>
 
-Octave can be adjusted up by one using *^* or down by one using *_* for all the following notes. Alternatively octave can be changed directly to given value using *[number]* for example *[1]* to change the octave to 1.
+Octave can be adjusted up by one using *^* or down by one using *_* for all the following notes. Alternatively octave can be changed directly to given value using *<number>* for example *<1>* to change the octave to 1.
 
-Single octave changes can be grouped to single notes or chords, for example *[2] _3 3* will first change octave to 2 and then next note's octave is set down by one.
+Single octave changes can be grouped to single notes or chords, for example *<2> _3 3* will first change octave to 2 and then next note's octave is set down by one.
 
 Octave is reseted automatically to default when measures are denoted with *|*.
 
