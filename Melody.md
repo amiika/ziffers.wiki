@@ -104,6 +104,18 @@ z1 "e 0 1 2 3 4", scale: ->(i,n) {a=["foo","baba","etf"] ; scalenator(a[n%a.leng
 
 Fun times.
 
+## Inline key and scale
+
+Key and scale can be changed also using inline notation. Key can be changed using Scientific Pitch Notation <[a-z0-9]>. Scale can be changed using the scale names or modes <[a-z]>.
+
+Examples:
+```
+zplay "<c3> 0 1 2 3 <d3> 0 1 2 3 <e3> 0 1 2 3" # Changing keys
+zplay "<a> 0 1 2 3 <b> 0 1 2 3 <c> 0 1 2 3" # Changing modes/scales, as a=aeolian, b=locrian etc.
+zplay "<major> 0 1 2 3 <minor> 0 1 2 3" # Changing keys
+zplay "<a3> <minor> 0 1 2 3 <major> <c4> 0 1 2 3" # Changing both key and scale
+```
+
 # Note lengths
 
 Default note length is a whole note **w**, which means 4.0 beats of sleep after the note is played. Note lengths can be changed with characters, list notation or Z notation.
