@@ -20,8 +20,6 @@
 
 [Samples](Samples)
 
-[Loop](Loop)
-
 [Effects](Effects)
 
 [Supportive](Supportive)

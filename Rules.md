@@ -13,12 +13,13 @@ Rules replaces everything as a text, so you can use it with any Ziffers syntax l
 ```
 Ziffers.debug
 
-zplay "@(q 0 4 123) i iv",
+zplay "( i iv )@(e 0 2 1 3 q 123)",
 rules: {
   " i "=>" i^m7 iv ",
   " iv "=>" vii iii i ",
   " vii "=>" iv ii "
 }, gen: 6, scale: :blues_major, stable: true
+
 ```
 
 Stable parameter can be used to generate generative syntax, for example the most inefficient way to create random numbers between random numbers:
@@ -32,12 +33,12 @@ rules: {
 }, gen: 6, stable: true
 ```
 
-Rule keys can be strings or regular expressions that represents the string to be matched and replaced. You can feed back the matched string with $ or ${1-9} if using regexp groups. Use evaluate syntax **=(...)**  to evaluate mathematical expressions:
+Rule keys can be strings or regular expressions that represents the string to be matched and replaced. You can feed back the matched string with $ or ${1-9} if using regexp groups. Use evaluate syntax **{...}** to evaluate mathematical expressions. Some rules may take some time to evaluate and it is more likely to take some time with more generations. To adjust some time off for the string rewrite to parse use **rewrite_time** to set numbers of beats to sleep before trying to play the results.
 
 ```
-zplay "1", rules: {/(3)1/=>"q =($1+1) 1 =($1+2)",/[1-7]/=>"e313"}, gen: 4, parse_chords: false
+zplay "1", rules: {/e (3) ([0-7])/=>"q {$1+1} $2 {$1+(0,3)}",/([qe] )*[1-7]/=>"e 3 1 3"}, gen: 6, rewrite_time: 3 # Using regexgroups $1 and $2
 sleep 2
-zplay "123", rules: {/[1-9]/=>"=($*1) [e,q] =($*2)"}, gen: 4, parse_chords: false
+zplay "1 2 3", rules: {/[1-9]/=>"({$*2} [e,q] {$*3})%7"}, gen: 4 # Using single regex and doing mod 7 to the result pitches
 ```
 
 Rules can also be combined with loops, for example:
@@ -48,7 +49,7 @@ z1 "q 0 1 e 2 3 q 1", rules: {"0"=>"1", "1"=>"3", "3"=>"(1,6)", /[0-9]/=>"3" }
 
 ```
 z2 "q0", synth: :dull_bell, scale: :gong, rules: {
-  /e([0-6]) e([0-6])/ => "q=($1+2) q=($2+1)",
+  /e([0-6]) e([0-6])/ => "q{$1+2} q{$2+1}",
   /q([0-5]) q([0-5]) q([0-5])/ => "q(0,5)",
   /q[0-5]/ => "e0 e(2,4)"
 }
@@ -114,7 +115,7 @@ z2 melody, synth: :chiplead, replace: {"0"=>"r","2"=>"r","4"=>"r"}
 
 Markov chains can also be created using the **rules** that will produce next set of notes in a way that the end result does not grow. This type of rule somewhat similar to cellular automata.
 
-This type of rules can be played in a loop, for example:
+This type of rules can be played in a loop without worrying about the ever enlarging expansions of the sequences, for example:
 ```
 z1 "q 1", seed: 1, rules: {
   "1"=>"2",
@@ -123,7 +124,7 @@ z1 "q 1", seed: 1, rules: {
 }
 ```
 
-Note that use of **seed** is mandatory with this type of rules in a loop. Alternatively you can define **gen**, but the loop then plays only that given generation.
+Alternatively you can define generation using **gen**, but the loop then plays only that given generation. **seed** parameter can also be used to change the randomization seed for the generative syntax in the substitutions.
 
 Notice that editing the rules and running the code again wont start automatically from the first generation. Use **reset** to if you want to start from the beginning when running the code.
 
