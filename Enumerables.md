@@ -14,21 +14,21 @@ Then consider a sequence of numbers **6 18 54 162 486 1458 4374**. These numbers
 
 Examples of combining rhythm with the number sequences:
 ```
-zplay pi, rhythm: "eeqq"*2+"h q q"*2+"q e e q q"*2 # This will take some time to finish...
-zplay reverse_sum(589865754), parse_chords: false, rhythm: {0=>"q", 1=>"e",2=>"e",3=>"q",4=>"e",5=>"q",6=>"q", 7=>"q",8=>"e",9=>"q"}
+zplay pi, rhythm: "s s e e"*2+"q e e"*2+"e s s e e"*2 # This will take some time to finish...
+zplay reverse_sum(589865754), rhythm: {0=>"e", 1=>"s",2=>"s",3=>"q",4=>"s",5=>"e",6=>"e", 7=>"s",8=>"e",9=>"s"}
 ```
 
 Enumerables can also be used as parallel loops. Here euler meets pi:
 ```
-r_map = {0=>"h", 1=>"q",2=>"q",3=>"h",4=>"w",5=>"q",6=>"q", 7=>"q",8=>"e",9=>"q"}
+r_map = {0=>"e", 1=>"s",2=>"s",3=>"q",4=>"s",5=>"e",6=>"e", 7=>"s",8=>"e",9=>"s"}
 z1 euler, rhythm: r_map , key: :c3, synth: :chiplead # Synth options can be modified on the fly
 z2 pi, rhythm: r_map, key: :c3, synth: :chipbass
 ```
 
 Or some very mathy jazz:
 ```
-z1 bruijn, duration: ->(i){i%rrand_i(3,6)==0 ? 0.25 : 0.5}, scale: :blues_major, synth: :tri, amp: 0.5, release: 0.1, attack: 0.1, decay: 0.1
-z2 bruijn_walk, duration: 0.5, key: :c3, synth: :fm
+z1 bruijn, duration: ->(i){i%rrand_i(3,6)==0 ? 0.0625 : 0.125}, scale: :blues_major, synth: :tri, amp: 0.5, release: 0.1, attack: 0.1, decay: 0.1
+z2 bruijn_walk, duration: 0.125, key: :c3, synth: :fm
 ```
 
 ## Creating new enumerables
@@ -44,7 +44,7 @@ zplay sums, parse_chords: false, duration: 0.125
 
 Or by creating enumerations using Enumeration class:
 ```
-def awesomeness(n=6,variance=3)
+def awesomeness(n=20,variance=3)
   mem = [rrand_i(0,7)]
   Enumerator.new do |y|
     until mem.length>=n do
@@ -56,7 +56,7 @@ def awesomeness(n=6,variance=3)
 end
 
 # Loop cycles the finite enumerations
-z1 awesomeness, rhythm: "qee", synth: :dark_ambience, release: 0.1
+z1 awesomeness, rhythm: "e s s", release: 0.1
 ```
 
 # Integer sequences

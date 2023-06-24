@@ -76,13 +76,35 @@ Scale names can be listed in Sonic pi using **scale_names** method or browsed as
 
 ## Custom scales
 
-Custom scales are also supported (via nasty monkeypatch). Scale is generated from the array of integers or floats represeting the steps in the scale. For custom scale inspiration see for example [Ian Rings collection of scales](https://ianring.com/musictheory/scales/) where each scale has **Interval structure** defined as an array.
+Custom scales are also supported (via Sonic Pi monkeypatch). Scale can be generated from array of integers or floats represeting the steps in the scale OR microtonl scales by using [extended Scala notation](https://github.com/xenharmonic-devs/scale-workshop) used by [Scale workshop](https://sevish.com/scaleworkshop).
 
-Examples:
+For custom scale inspiration see for example [Ian Rings collection of scales](https://ianring.com/musictheory/scales/) where each scale has **Interval structure** defined as an array.
+
+Array examples:
 ```
 zplay "0 1 2 3 4 5", synth: :piano, scale: [3, 2, 4, 2, 1] # For from: https://ianring.com/musictheory/scales/2601
 zplay "0 4 2 5 6", scale: [0.15, 0.5, 1.0, 1.2, 4.4, 4.5] # Scales can also be decimals
 zplay "q 0 1 2 3", scale: [1,2,1.234,2] # Or integers and decimals
+```
+
+Scala examples:
+```
+# Inline example. Wendy Carlos Alpha scale.
+z0 "s (-2 5 2 0)+(4 2 1 6)", key: :E4, scale: '''78. 156. 234. 312. 390. 468. 546. 624. 702.''', synth: :dull_bell
+
+# Some example monzos
+z0 "s (-2 5 2 0)+(4 2 1 6)", key: :E4, scale: '''[-1 0 1> [-2 0 1> [-3 0 1>'''
+
+# Multiline example
+z0 "s (0 4 2 8)+(0 3 2 -2)", key: :D3, scale: '''
+3\17
+5\17
+7\17
+10\17
+13\17
+15\17
+17\17
+'''
 ```
 
 In theory it is also possible to construct a scale from any binary number, by constructing a interval structure from the binary, for example [1,0,0,1,0] -> [3,2]. This can be easily done by ziffers **scalenator** method, for example:
@@ -417,7 +439,9 @@ zplay "q ~<0.1>01910 "
 zplay "q2 e 2 1 2 e ~<0.1>25 q. 4 2 e.. ~<0.1>25 4 q ~<0.15>2121", synth: :chiplead
 ```
 
-# Alternative degree based notation
+# Alternative number modes
+
+## Degree based notation
 
 Ziffers notation defaults to 0-based notation that is based on a musical set theory. Historically ziffers used degree based notation, which can be more intuitive or familiar to some users. Degree based notation is still supported (via parameter), but some set theory based transformations may misbehave if this mode is used.
 
@@ -434,4 +458,14 @@ Degree based notation can be configured as a default, add this line to: "~/.soni
 ```
 require '~/ziffers/ziffers.rb'
 Ziffers.set_degree_based true
+```
+
+## Interval numbers
+
+Alternative interval sequencing notation inspired by Frank Zappa. Use **intervals** to define starting point for the sequence. When **intervals** is used number sequence is interpreted as sequence of interval additions. Examples:
+
+```
+zplay "s 0 1 0 3 -2 -1 0 1", intervals: 0
+zplay "s (0 0 1 1 -1 2 3)+(1 -2)", scale: :chromatic, intervals: 0
+z1 "s 3 -3 4 4 -9 2 4 2 -4 6 2 -9 3 -5", scale: :chromatic, intervals: 0
 ```
