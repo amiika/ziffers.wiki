@@ -429,7 +429,7 @@ zplay "A 'A ''A '''A", A: :ambi_choir
 
 # Slide
 
-**~** starts the slide. Remeber to add slide speed or/and space after the first slide marker.
+**~** slides trough the "chord". Use <0.0-1.0> to adjust the slide curve.
 
 Slides the next note to next note or group of notes, for example:
 ```
