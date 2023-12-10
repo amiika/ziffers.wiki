@@ -245,7 +245,7 @@ Triplets can be defined using note characters or by list notation, for example:
 zplay "q 2 6 a 1 3 2 q 5 1 a 4 3 2"
 
 # Triplets with list notation
-zplay "q 2 6 h [1 3 2] q 5 1 h [4 3 2]"
+zplay "q 2 6 [1 3 2] q 5 1 [4 3 2]"
 ```
 
 ## Parameters
